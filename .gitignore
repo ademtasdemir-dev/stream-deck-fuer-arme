@@ -70,3 +70,6 @@ _site/
 
 # Bauergebnis des PC-Programms
 /out/
+
+# Signaturschlüssel, bleibt nur auf dem eigenen Rechner
+/signatur/

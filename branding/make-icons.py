@@ -40,6 +40,7 @@ open(f"{H}/icon.svg", "w").write(full); png(full, 1024).save(f"{H}/icon.png")
 A = f"{R}/agent/PhoneBox.Agent"
 ims = {n: png(tiny if n <= 32 else full, n) for n in (16, 24, 32, 48, 64, 128, 256)}
 ims[256].save(f"{A}/phonebox.ico", sizes=[(n, n) for n in ims], append_images=[ims[n] for n in ims if n != 256]); ims[32].save(f"{A}/favicon-32.png")
+for n in (180, 192, 512): png(svg(card() + art(), False) if n == 180 else full, n).save(f"{R}/android/app/src/main/assets/www/icon-{n}.png")
 res = f"{R}/android/app/src/main/res"
 fg = svg(f'<g transform="translate(256 256) scale(.62) translate(-256 -256)">{art()}</g>', False); bg = svg(card(), False)
 for d, n in (("mdpi", 48), ("hdpi", 72), ("xhdpi", 96), ("xxhdpi", 144), ("xxxhdpi", 192)):

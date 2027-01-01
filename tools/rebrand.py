@@ -10,7 +10,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NAME, ASCII, FILE = "Stream Deck für Arme", "Stream Deck fuer Arme", "StreamDeckFuerArme"
 OLD_ID, NEW_ID = "net.oxog.phonebox.deskpanel", "dev.ademtasdemir.streamdeckarm"
 REPO = "ademtasdemir-dev/stream-deck-fuer-arme"
-EXT = {".cs", ".kt", ".kts", ".xml", ".js", ".mjs", ".cjs", ".html", ".css", ".json", ".resx", ".csproj", ".iss", ".ps1", ".sh", ".pro", ".py", ".txt", ".properties"}
+EXT = {".cs", ".kt", ".kts", ".xml", ".js", ".mjs", ".cjs", ".html", ".css", ".json", ".resx", ".csproj", ".iss", ".ps1", ".sh", ".pro", ".py", ".txt", ".properties", ".webmanifest"}
 DIRS = ["agent", "android", "scripts", "tools", "packaging/windows", "tests", "extras"]
 SKIP = {"THIRD-PARTY-NOTICES.txt", "rebrand.py"}
 

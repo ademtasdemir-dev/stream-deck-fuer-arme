@@ -1,7 +1,7 @@
 {
-  "name": "PhoneBox",
-  "short_name": "PhoneBox",
-  "description": "The PhoneBox desk panel for your computer",
+  "name": "Stream Deck für Arme",
+  "short_name": "Deck für Arme",
+  "description": "Touch-Bedienfeld für deinen PC",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
