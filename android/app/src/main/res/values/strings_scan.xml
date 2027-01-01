@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="pair_scan">Scan the QR code</string>
+    <string name="scan_hint">Point the camera at the QR code on the computer</string>
+    <string name="scan_denied">The camera is needed to scan. Allow it, or go back and use “Paste a pairing link”.</string>
+    <string name="scan_allow">Allow the camera</string>
+    <string name="scan_no_camera">The camera cannot be used right now. Go back and use “Paste a pairing link”.</string>
+    <string name="scan_other">This is a different QR code. On the computer, open Stream Deck für Arme and click “Connect a device”</string>
+</resources>

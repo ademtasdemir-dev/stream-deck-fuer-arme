@@ -755,58 +755,6 @@ test('the landing page embeds the panel', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test('the pairing page hands a checked link to the app and clears it from the address bar', async ({ browser, baseURL }) => {
-  const ctx = await browser.newContext({ baseURL, userAgent: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Chrome/130 Mobile' });
-  const page = await ctx.newPage();
-  const fp = 'ab'.repeat(32);
-  await page.goto(`/pair/#v=1&pc=Desk%20PC&fp=${fp}&port=8766&h=192.168.1.10,100.64.0.7&c=${'A'.repeat(22)}&extra=%23x;y`);
-  await expect(page.locator('#pc')).toHaveText('Desk PC');
-  await expect(page.locator('#hosts')).toHaveText('192.168.1.10, 100.64.0.7 (port 8766)');
-  await expect(page.locator('#check')).toHaveText('ABAB ABAB');
-  const href = await page.locator('#open').getAttribute('href');
-  expect(href).toBe(`intent://pair?v=1&pc=Desk%20PC&fp=${fp}&port=8766&h=192.168.1.10%2C100.64.0.7&c=${'A'.repeat(22)}`
-    + '#Intent;scheme=phonebox;package=dev.ademtasdemir.streamdeckarm;S.browser_fallback_url=https%3A%2F%2Fersinkoc.github.io%2Fphonebox%2Fpair%2F%3Fcannot-open%3D1;end');
-  // the button stays pinned to the app's package; the plain link is a separate choice for browsers that open a store (#175)
-  await expect(page.locator('#plainWrap')).toBeVisible();
-  expect(await page.locator('#plain').getAttribute('href')).toBe(`phonebox://pair?v=1&pc=Desk%20PC&fp=${fp}&port=8766&h=192.168.1.10%2C100.64.0.7&c=${'A'.repeat(22)}`);
-  expect(new URL(page.url()).hash).toBe('');
-  // Follow the intent's fallback in the tab that already shows the pairing card.
-  const fallback = new URL(decodeURIComponent(href.match(/S\.browser_fallback_url=([^;]+)/)[1]));
-  await page.goto(`/pair/${fallback.search}${fallback.hash}`);
-  await expect(page.locator('#cannotOpen')).toBeVisible();
-  await expect(page.locator('#bad')).toBeHidden();
-  await expect(page.locator('#ok')).toBeHidden();
-  expect(page.url()).toBe(new URL('/pair/', baseURL).href);
-  await page.goto('about:blank'); // a hash-only change would not run the page again
-  await page.goto(`/pair/#v=1&pc=x&fp=${fp}&port=8766&h=8.8.8.8&c=${'A'.repeat(22)}`); // not a local address
-  await expect(page.locator('#bad')).toBeVisible();
-  await page.goto('about:blank');
-  await page.goto(`/pair/#v=1&pc=x&fp=${fp}&port=99999&h=192.168.1.10&c=${'A'.repeat(22)}`); // no such port
-  await expect(page.locator('#bad')).toBeVisible();
-  await page.goto('about:blank');
-  await page.goto(`/pair/#v=1&pc=x&fp=${fp}&port=8766&h=192.168.1.10,8.8.8.8&c=${'A'.repeat(22)}`); // a public address is dropped
-  await expect(page.locator('#hosts')).toHaveText('192.168.1.10 (port 8766)');
-  expect(await page.locator('#open').getAttribute('href')).toContain('&h=192.168.1.10&');
-  await page.goto('about:blank');
-  await page.goto(`/pair/#v=1&pc=x&fp=${fp}&port=8766&h=8.8.8.8&c=${'A'.repeat(22)}`);
-  await expect(page.locator('#bad')).toBeVisible();
-  await page.goto('about:blank');
-  await page.goto('/pair/#v=1&fp=nope');
-  await expect(page.locator('#bad')).toBeVisible();
-  await expect(page.locator('#ok')).toBeHidden();
-  // A fresh tab following the fallback also gets guidance for an app that is missing or already installed.
-  await page.goto('about:blank');
-  await page.goto(`/pair/${fallback.search}${fallback.hash}`);
-  await expect(page.locator('#cannotOpen')).toBeVisible();
-  await expect(page.getByRole('heading', { name: "The Stream Deck für Arme app didn't open" })).toBeVisible();
-  await expect(page.locator('#cannotOpen')).toContainText("If Stream Deck für Arme isn't installed yet");
-  await expect(page.getByRole('link', { name: 'Download the app' })).toBeVisible();
-  await expect(page.locator('#bad')).toBeHidden();
-  await expect(page.locator('#ok')).toBeHidden();
-  expect(page.url()).toBe(new URL('/pair/', baseURL).href);
-  await ctx.close();
-});
-
 test('interface chrome uses inline SVG icons instead of emoji', async ({ page }) => {
   const errors = watchErrors(page);
   // Sheet close, nav chip, offline pill and the WebView notice all carry inline icons.

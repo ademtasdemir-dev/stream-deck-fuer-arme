@@ -999,6 +999,30 @@ class MainActivity : Activity(), SensorEventListener {
         }
     }
 
+    /** „QR-Code scannen“: der eingebaute Scanner, unabhängig von der Kamera-App des Geräts. */
+    private fun scanPairingCode() {
+        if (isFinishing || isDestroyed) return
+        @Suppress("DEPRECATION")
+        try { startActivityForResult(Intent(this, ScanActivity::class.java), ScanActivity.REQUEST) } catch (_: Exception) {}
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        @Suppress("DEPRECATION")
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == ScanActivity.REQUEST && resultCode == RESULT_OK) AgentLink.PairLink.parse(data?.data)?.let(::confirmPairing)
+    }
+
+    private var pairingOffered = false
+
+    /** Noch nie gekoppelt und auch kein USB-Kabel: einmal pro Start von selbst zeigen, wie es geht. */
+    private val offerPairing = Runnable {
+        if (!resumed || pairingOffered || isFinishing || isDestroyed) return@Runnable
+        if (link.connectionInfo() != null || link.route != AgentLink.Route.NONE) return@Runnable
+        pairingOffered = true
+        showConnectionSettings()
+    }
+
     /** Asks before pairing: the computer, its addresses and the check code the computer shows, from a QR code or a pasted link. */
     private fun confirmPairing(pairing: AgentLink.PairLink) {
         if (isFinishing || isDestroyed) return
@@ -1029,7 +1053,8 @@ class MainActivity : Activity(), SensorEventListener {
         val info = link.connectionInfo()
         if (info == null) {
             AlertDialog.Builder(this).setTitle(context.getString(R.string.conn_title)).setMessage(context.getString(R.string.conn_not_paired))
-                .setPositiveButton(context.getString(R.string.ok), null)
+                .setPositiveButton(context.getString(R.string.pair_scan)) { _, _ -> scanPairingCode() }
+                .setNegativeButton(context.getString(R.string.pair_negative), null)
                 .setNeutralButton(context.getString(R.string.pair_paste)) { _, _ -> pastePairingLink() }
                 .setOnDismissListener { hideSystemUi() }.show().pairingButtons(context)
                 .also { it.getButton(AlertDialog.BUTTON_NEUTRAL)?.isAllCaps = false }
@@ -1086,6 +1111,11 @@ class MainActivity : Activity(), SensorEventListener {
         })
         val reconnect = { stream.stop(); if (resumed) stream.start() }
         var settings: AlertDialog? = null
+        body.addView(android.widget.Button(this).apply {
+            text = context.getString(R.string.pair_scan)
+            isAllCaps = false
+            setOnClickListener { settings?.dismiss(); scanPairingCode() }
+        })
         // pairing another computer without a camera: the buttons of this dialog are all taken, so this one sits in the body
         body.addView(android.widget.Button(this).apply {
             text = context.getString(R.string.pair_paste)
@@ -1560,6 +1590,8 @@ class MainActivity : Activity(), SensorEventListener {
         notifySystemTheme(web) // the phone's light/dark setting may have changed meanwhile
         link.searchesAutomatically = true // the automatic Wi-Fi search runs from here only, while the panel is on screen
         stream.start()
+        standbyHandler.removeCallbacks(offerPairing)
+        if (!pairingOffered) standbyHandler.postDelayed(offerPairing, 4000) // erst dem USB-Kabel eine Chance geben
         if (otherPcsWatchLazy.isInitialized()) otherPcsWatch.update()
         // the phone's own music for the Now playing widget: told about every change while the panel is on screen, and
         // handed what is playing now (the page also asks once when it starts)

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="pair_scan">QR-Code scannen</string>
+    <string name="scan_hint">Halte die Kamera auf den QR-Code am PC</string>
+    <string name="scan_denied">Zum Scannen braucht die App die Kamera. Erlaube sie oder geh zurück und nimm „Link einfügen“.</string>
+    <string name="scan_allow">Kamera erlauben</string>
+    <string name="scan_no_camera">Die Kamera geht gerade nicht. Geh zurück und nimm „Link einfügen“.</string>
+    <string name="scan_other">Das ist ein anderer QR-Code. Klick am PC in „Stream Deck für Arme“ oben auf „Gerät verbinden“</string>
+</resources>

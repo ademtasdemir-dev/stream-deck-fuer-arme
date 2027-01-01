@@ -253,6 +253,10 @@ button.pic-crop:hover { border-color: var(--accent); }
 #picCrop:active { cursor: grabbing; }
 #picCrop:focus-visible { outline: var(--ring-w) solid var(--ring); outline-offset: 2px; }
 .pair-qrs { display: flex; flex-wrap: wrap; gap: 18px; margin: 12px 0; }
+.pair-steps { flex: 1 1 280px; margin: 0; padding: 0; list-style: none; counter-reset: s; display: flex; flex-direction: column; gap: 20px; justify-content: center; }
+.pair-steps li { counter-increment: s; position: relative; padding-left: 48px; display: flex; flex-direction: column; gap: 4px; min-height: 34px; }
+.pair-steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-weight: 700; color: #fff; background: #e11d2a; }
+.pair-steps span { color: var(--muted); font-size: 13.5px; line-height: 1.45; }
 .pair-qr { flex: 1 1 260px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
 .pair-qr img { width: min(260px, 100%); aspect-ratio: 1; background: #fff; border-radius: 12px; padding: 6px; }
 .pair-qr.expired img { opacity: .15; }
@@ -820,6 +824,7 @@ body.solo #general > h2, body.solo #general > .lead { display: none; }
   <h1>Stream Deck für Arme</h1><span class="ver" id="ver"></span>
   <span class="pill" id="phone"><i></i><span data-i18n="s.phoneStatus">Phone…</span></span>
   <button class="btn sm upd-top" id="updTop" hidden></button>
+  <button class="btn sm primary" id="pairTop" type="button" data-i18n="s.pair.open">Connect a device</button>
   <div class="spacer"></div>
   <label class="hdr-field"><span data-i18n="s.display.theme">Theme</span>
     <select id="themeSel" class="hdr-sel" data-i18n-title="s.display.theme" data-i18n-aria="s.display.theme" title="Theme" aria-label="Theme">
@@ -2449,6 +2454,7 @@ for (const { id, label } of window.PhoneBoxThemes.slice(1)) {
 <script src="../panel/locale-zz-clock-layout.js"></script>
 <script src="../panel/locale-zz-media-look.js"></script>
 <script src="../panel/locale-zz-pair-code.js"></script>
+<script src="../panel/locale-zz-pair-scan.js"></script>
 <script src="../panel/locale-zz-usb-reconnect.js"></script>
 <script src="../panel/locale-zz-usb-trust.js"></script>
 <script src="../panel/locale-zz-processes-group.js"></script>
@@ -5607,19 +5613,15 @@ async function pairOverWifi() {
   const svg = (markup) => 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(markup)));
   const left = h('b', {}, '');
   const pairBox = h('div', { class: 'pair-qr' },
-    h('b', {}, t('s.wifi.step2')),
     h('img', { src: svg(r.qr), alt: t('s.pair.qr') }),
-    h('small', { class: 'hint' }, t('s.wifi.step2Hint'), h('b', {}, r.check), '. ', left));
+    h('small', { class: 'hint' }, t('s.pair.check'), h('b', {}, r.check), ' · ', left));
   runModalClose(); // displaced dialog cleanup runs before replacing the modal body (#1656 review note)
   mine = ++pairAttempt; // an earlier pairing dialog's cleanup has just ended the current attempt
   $('modalBody').replaceChildren(
     h('h3', {}, t('s.pair.title', { pc: r.pc })),
-    h('p', { class: 'hint', style: 'margin:0' }, t('s.wifi.noCableHint')),
     h('div', { class: 'pair-qrs' },
-      h('div', { class: 'pair-qr' },
-        h('b', {}, t('s.wifi.step1')),
-        h('img', { src: svg(r.appQr), alt: t('s.pair.downloadQr') }),
-        h('small', { class: 'hint' }, t('s.wifi.step1Hint'))),
+      h('ol', { class: 'pair-steps' },
+        ...[1, 2, 3].map((n) => h('li', {}, h('b', {}, t('s.pair.do' + n)), h('span', {}, t('s.pair.do' + n + 'Hint'))))),
       pairBox),
     h('p', { class: 'hint', style: 'margin:0' }, r.hosts.length
       ? t('s.pair.hosts', { hosts: r.hosts.join(', '), port: r.port })
@@ -13163,6 +13165,7 @@ $('customFontFile').onchange = (e) => {
 refreshCustomFont();
 $('modalClose').onclick = closeModal;
 $('lanPair').onclick = pairOverWifi;
+$('pairTop').onclick = pairOverWifi;
 $('browserAdd').onclick = addBrowser;
 loadBrowsers();
 loadPlugins(false); // the page reads the catalog itself while it loads

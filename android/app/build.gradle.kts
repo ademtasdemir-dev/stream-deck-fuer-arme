@@ -29,8 +29,8 @@ android {
         applicationId = "dev.ademtasdemir.streamdeckarm"
         minSdk = 21 // Android 5.0; see CONTRIBUTING.md before changing it
         targetSdk = 36
-        versionCode = 3
-        versionName = "1.1.1"
+        versionCode = 4
+        versionName = "1.1.2"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -129,6 +129,8 @@ tasks.register<JacocoReport>("jacocoDebugUnitTestReport") {
 
 dependencies {
     implementation("androidx.webkit:webkit:1.12.1")
+    // liest den Kopplungs-QR-Code (Apache-2.0). Nicht 3.4 oder neuer: die brauchen Android 7
+    implementation("com.google.zxing:core:3.3.3")
     androidTestImplementation("androidx.test:runner:1.6.2")
     androidTestImplementation("androidx.test.ext:junit:1.2.1")
     testImplementation("junit:junit:4.13.2")

@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="pair_title">Mit einem Computer koppeln?</string>
-    <string name="pair_message">„%1$s“ unter %2$s (Port %3$d).\n\nPrüfen Sie, ob im Kopplungsfenster des Computers der Code %4$s angezeigt wird.\n\nFahren Sie nur fort, wenn Sie die Kopplung auf diesem Computer gestartet haben.</string>
-    <string name="pair_positive">Pair</string>
+    <string name="pair_title">Mit diesem PC verbinden?</string>
+    <string name="pair_message">„%1$s“ unter %2$s (Port %3$d).\n\nSteht am PC neben dem QR-Code derselbe Prüfcode: %4$s?\n\nVerbinde nur, wenn du das am PC selbst gestartet hast.</string>
+    <string name="pair_positive">Verbinden</string>
     <string name="pair_negative">Abbrechen</string>
-    <string name="pair_progress">Kopplung mit %1$s …</string>
-    <string name="pair_done">%1$s</string>
-    <string name="pair_failed_title">Die Kopplung funktionierte nicht</string>
-    <string name="pair_failed_unreachable">Konnte nicht erreichen %1$s at %2$s. Das Telefon und der Computer müssen sich im selben Netzwerk befinden (oder beide Tailscale), und die Firewall des Computers muss Stream Deck für Arme.</string>
-    <string name="pair_failed_code">%1$s hat den Code nicht akzeptiert: Er funktioniert einmal und für 5 Minuten.Starten Sie die Kopplung erneut auf dem Computer.</string>
-    <string name="pair_failed_answer">%1$s antwortete auf %2$d .</string>
-    <string name="pair_failed_certificate">Der Computer verfügt über ein anderes Zertifikat als den Code QR. Starten Sie die Kopplung erneut.</string>
-    <string name="pair_paste">Pairing-Link einfügen</string>
-    <string name="pair_paste_empty">In der Zwischenablage liegt kein Pairing-Link. Wählen Sie am Computer „Kopieren Sie den Pairing-Link“, senden Sie den Link an dieses Telefon, kopieren Sie ihn hier und versuchen Sie es erneut.</string>
-    <string name="pair_paste_invalid">Die Zwischenablage enthält keinen vollständigen Stream Deck für Arme-Pairing-Link. Kopieren Sie den ganzen Link erneut und versuchen Sie es noch einmal.</string>
+    <string name="pair_progress">Verbinde mit %1$s …</string>
+    <string name="pair_done">Verbunden mit %1$s</string>
+    <string name="pair_failed_title">Das hat nicht geklappt</string>
+    <string name="pair_failed_unreachable">%1$s ist unter %2$s nicht erreichbar.\n\n• Handy und PC müssen im selben WLAN oder Netzwerk sein.\n• Hat Windows nach der Firewall gefragt, muss „Zugriff zulassen“ gewählt sein.\n• Ein VPN am Handy oder PC kurz ausschalten.</string>
+    <string name="pair_failed_code">%1$s hat den Code nicht angenommen. Er gilt nur einmal und 5 Minuten lang. Klick am PC auf „Neuer Code“.</string>
+    <string name="pair_failed_answer">%1$s hat mit Fehler %2$d geantwortet.</string>
+    <string name="pair_failed_certificate">Der PC passt nicht zu diesem QR-Code. Starte das Verbinden am PC neu.</string>
+    <string name="pair_paste">Link einfügen</string>
+    <string name="pair_paste_empty">Es ist kein Link kopiert. Klick am PC auf „Link kopieren“, schick ihn dir aufs Handy, kopier ihn dort und versuch es noch einmal.</string>
+    <string name="pair_paste_invalid">Der kopierte Text ist kein vollständiger Link. Kopier den ganzen Link und versuch es noch einmal.</string>
     <string name="ok">OK</string>
     <string name="webview_failed">Das Panel läuft auf diesem Telefon nicht: Android konnte sein WebView nicht starten. Manche Android-5-Telefone können die WebView-Versionen, die Stream Deck für Arme braucht, nicht ausführen.</string>
     <string name="bridge_title">Telefonbrücke</string>

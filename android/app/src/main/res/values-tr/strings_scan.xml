@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="pair_scan">QR kodunu tara</string>
+    <string name="scan_hint">Kamerayı bilgisayardaki QR koduna tut</string>
+    <string name="scan_denied">Taramak için kamera gerekli. İzin ver ya da geri dönüp bağlantıyı yapıştır.</string>
+    <string name="scan_allow">Kameraya izin ver</string>
+    <string name="scan_no_camera">Kamera şu anda kullanılamıyor. Geri dönüp bağlantıyı yapıştır.</string>
+    <string name="scan_other">Bu başka bir QR kodu. Bilgisayarda Stream Deck für Arme ayarlarındaki kodu tara.</string>
+</resources>

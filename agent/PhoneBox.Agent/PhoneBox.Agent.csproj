@@ -13,7 +13,7 @@
     <Product>Stream Deck für Arme</Product>
     <Company>Stream Deck für Arme</Company>
     <Description>Stream Deck für Arme desktop agent: feeds the Stream Deck für Arme Android desk panel over USB or Wi-Fi.</Description>
-    <Version>1.1.1</Version>
+    <Version>1.1.2</Version>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
     <!-- a background app on a desktop: the Web SDK's server GC keeps a heap per core, gigabytes on a 10-core Mac (#1048) -->
     <ServerGarbageCollection>false</ServerGarbageCollection>

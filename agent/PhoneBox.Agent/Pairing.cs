@@ -91,11 +91,11 @@ public sealed class PairingCodes
     }
 
     /// <summary>
-    /// The link in the QR code. Everything is in the fragment (after <c>#</c>), which browsers never send to a server,
-    /// so opening the link in a browser instead of the app does not leak the code to the web page's host.
+    /// The link in the QR code. An own scheme that only the app Stream Deck für Arme answers to: an https link of the
+    /// original project would open the original PhoneBox app instead, and no web page ever sees the code.
     /// </summary>
     public static string Link(string pc, string fingerprint, int port, IEnumerable<string> hosts, string code) =>
-        "https://ersinkoc.github.io/phonebox/pair/#v=1"
+        "streamdeckarm://pair?v=1"
         + "&pc=" + Uri.EscapeDataString(pc)
         + "&fp=" + fingerprint
         + "&port=" + port

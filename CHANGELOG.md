@@ -1,5 +1,11 @@
 # Änderungen
 
+## 1.1.2 (2027-01-01)
+
+- Verbinden per WLAN repariert: Der QR-Code führte zur Original-App PhoneBox statt zu dieser App.
+- Neuer Knopf „QR-Code scannen“ mit eingebautem Scanner. Ohne Kopplung zeigt die App das Fenster von selbst.
+- Am PC oben der Knopf „Gerät verbinden“ mit drei kurzen Schritten.
+
 ## 1.1.1 (2027-01-01)
 
 - Rund 160 verunglückte deutsche Übersetzungen in den Widget-Einstellungen und in der Automatik ersetzt (zum Beispiel „Second Hand“ statt Sekundenzeiger).
