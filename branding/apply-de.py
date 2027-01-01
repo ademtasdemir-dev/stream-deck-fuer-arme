@@ -72,6 +72,13 @@ for w in raw['w']:
 for t in raw['t']:
     if t['en'] in TPL and t['de'] != TPL[t['en']] and t['en'] not in missing.get('catalog', {}): put(t['en'], t['de'], TPL[t['en']], True)
 for k, v in CAT.items(): missing.setdefault('catalog', {}).setdefault(k, v)
+# Kataloge aus katalog-de.txt. Der englische Text kann selbst ein | enthalten, darum gilt: linke und rechte Seite haben gleich viele.
+for l in open(H / 'katalog-de.txt', encoding='utf-8'):
+    l = l.rstrip('\n')
+    if not l or l[0] == '#': continue
+    t = l.split('|'); m = len(t) // 2
+    assert len(t) % 2 == 0, l
+    missing.setdefault('catalog', {}).setdefault('|'.join(t[:m]), '|'.join(t[m:]))
 for k, v in UI.items():
     missing.setdefault('strings', {})[k] = v
 missing['panel'] = {k: v for k, v in PANEL.items()}

@@ -1,5 +1,9 @@
 # Änderungen
 
+## 1.1.1 (2027-01-01)
+
+- Rund 160 verunglückte deutsche Übersetzungen in den Widget-Einstellungen und in der Automatik ersetzt (zum Beispiel „Second Hand“ statt Sekundenzeiger).
+
 ## 1.1.0 (2027-01-01)
 
 - Neue Oberfläche am PC im Stil von LAGZERO Pad Studio: rote Reiter oben, Gerät groß in der Mitte, Seiten darunter, Speichern fest unten.

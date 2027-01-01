@@ -71,3 +71,10 @@ test('englische Oberfläche bleibt benutzbar', async ({ browser, baseURL }) => {
   const page = await (await browser.newContext({ locale: 'en-US', baseURL, storageState: { cookies: [], origins: [] }, viewport: { width: 1500, height: 950 } })).newPage();
   await open(page); await expect(page.locator('#stTabs a.on')).toHaveText('Layout'); await expect(page.locator('.pal').first()).toBeVisible();
 });
+
+test('deutsche Texte aus katalog-de.txt kommen in der Oberfläche an', async ({ page }) => {
+  await page.goto('/settings/#pages');
+  await page.waitForFunction(() => cfg !== null);
+  const t = await page.evaluate(() => { const o = [...document.querySelectorAll('*')].filter((e) => !e.children.length && e.tagName !== 'SCRIPT' && e.tagName !== 'STYLE').map((e) => e.textContent); return o.filter((x) => /Antigravitation|Resonanzboden|Second Hand|Spurweite|Auf der Luft|nach Preis/.test(x)); });
+  expect(t).toEqual([]);
+});
