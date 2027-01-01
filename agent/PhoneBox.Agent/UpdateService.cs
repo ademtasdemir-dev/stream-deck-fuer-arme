@@ -12,7 +12,7 @@ public sealed record UpdateStatus(string AgentVersion, string? AppVersion, strin
 
 /// <summary>
 /// Keeps the agent and the phone app up to date from GitHub releases (PhoneBox-&lt;v&gt;.apk and
-/// PhoneBoxAgent-&lt;v&gt;-&lt;rid&gt;.zip, rid = win-x64, win-arm64, linux-x64, linux-arm64, osx-arm64 or osx-x64):
+/// StreamDeckFuerArme-&lt;v&gt;-&lt;rid&gt;.zip, rid = win-x64, win-arm64, linux-x64, linux-arm64, osx-arm64 or osx-x64):
 ///  - phone: installed with "adb install -r" while the phone is on USB (no prompt on the phone). Android refuses
 ///    an APK signed with a different key, and the agent never uninstalls to force it.
 ///  - agent: files are swapped in place, all or nothing (running files are renamed to *.old, which Windows allows; AgentSwap) and the agent
@@ -22,7 +22,7 @@ public sealed record UpdateStatus(string AgentVersion, string? AppVersion, strin
 public sealed class UpdateService(ConfigStore cfg, AdbReverse adb, IHostApplicationLifetime life, ILogger<UpdateService> log) : BackgroundService
 {
     private static readonly string InstallDir = AppPaths.InstallDir;
-    private static readonly string ExeName = OperatingSystem.IsWindows() ? "PhoneBoxAgent.exe" : "PhoneBoxAgent";
+    private static readonly string ExeName = OperatingSystem.IsWindows() ? "StreamDeckFuerArme.exe" : "StreamDeckFuerArme";
     private static readonly string Downloads = Path.Combine(AppPaths.LocalDir, "updates");
     internal string DownloadsDir { get; init; } = Downloads;
     private readonly HttpClient _http = new() { Timeout = TimeSpan.FromMinutes(5) };
@@ -152,7 +152,7 @@ public sealed class UpdateService(ConfigStore cfg, AdbReverse adb, IHostApplicat
         CleanupOldFiles();
         // a packaged agent's files belong to its package manager: nothing next to it is removed
         if (PackageMarker.ManagedBy is { } manager)
-            log.LogInformation("installed by a package manager ({Manager}): it updates the agent, PhoneBox only the phone app", manager);
+            log.LogInformation("installed by a package manager ({Manager}): it updates the agent, Stream Deck für Arme only the phone app", manager);
         else
         {
             if (RunningInBundle) CleanupBundleLeftovers(BundleDir(AppContext.BaseDirectory)!);
@@ -313,7 +313,7 @@ public sealed class UpdateService(ConfigStore cfg, AdbReverse adb, IHostApplicat
             _state = "installing the phone app";
             if (_latest is null) { await CheckCoreAsync(ct); _state = "installing the phone app"; } // not CheckAsync: this method already holds the gate
             if (_latest?.Apk is null) return "could not find the phone app in the GitHub releases";
-            var apk = await VerifiedDownloadAsync(_latest.Apk, $"PhoneBox-{_latest.Version}.apk", ct);
+            var apk = await VerifiedDownloadAsync(_latest.Apk, $"StreamDeckFuerArme-{_latest.Version}.apk", ct);
             var adbExe = AdbReverse.FindAdb(cfg.Get().AdbPath) ?? throw new InvalidOperationException("adb not found");
             var failed = new List<string>();
             var attempted = false;
@@ -431,7 +431,7 @@ public sealed class UpdateService(ConfigStore cfg, AdbReverse adb, IHostApplicat
                 version = latest.Version;
                 using var deadline = CancellationTokenSource.CreateLinkedTokenSource(ct);
                 deadline.CancelAfter(PhoneApkDeadline);
-                var path = await VerifiedDownloadAsync(latest.Apk, $"PhoneBox-{latest.Version}.apk", deadline.Token);
+                var path = await VerifiedDownloadAsync(latest.Apk, $"StreamDeckFuerArme-{latest.Version}.apk", deadline.Token);
                 string sha;
                 using (var stream = File.OpenRead(path)) sha = Convert.ToHexStringLower(SHA256.HashData(stream));
                 _phoneApk = new PhoneApk(latest.Version, path, sha);
@@ -465,7 +465,7 @@ public sealed class UpdateService(ConfigStore cfg, AdbReverse adb, IHostApplicat
         var (state, path, version) = upd.PhoneApkFor(req.Headers["X-PhoneBox-App"].ToString());
         return state switch
         {
-            PhoneApkState.Ready => Results.File(path!, "application/vnd.android.package-archive", $"PhoneBox-{version}.apk"),
+            PhoneApkState.Ready => Results.File(path!, "application/vnd.android.package-archive", $"StreamDeckFuerArme-{version}.apk"),
             PhoneApkState.Failed => Results.Json(new { error = "The computer could not prepare the update; it will try again later.", preparing = false },
                 statusCode: StatusCodes.Status503ServiceUnavailable),
             PhoneApkState.Preparing => Results.Json(new { error = "The computer is preparing the update; try again in a minute.", preparing = true },
@@ -494,7 +494,7 @@ public sealed class UpdateService(ConfigStore cfg, AdbReverse adb, IHostApplicat
         // decided before the download: a phone that already has the new app can report it while the APK downloads,
         // and must not turn this into a retry that skips the phones that never got it
         var appCurrent = AppVersion is not null && !Newer(_latest!.Version, AppVersion);
-        var apk = await VerifiedDownloadAsync(_latest!.Apk!, $"PhoneBox-{_latest.Version}.apk", ct);
+        var apk = await VerifiedDownloadAsync(_latest!.Apk!, $"StreamDeckFuerArme-{_latest.Version}.apk", ct);
         var adbExe = AdbReverse.FindAdb(cfg.Get().AdbPath) ?? throw new InvalidOperationException("adb not found");
         var connected = adb.Devices.Split(", ", StringSplitOptions.RemoveEmptyEntries);
         var retry = _phoneRetryFor == _latest.Version ? _phoneRetry : [];
@@ -540,20 +540,20 @@ public sealed class UpdateService(ConfigStore cfg, AdbReverse adb, IHostApplicat
                 if (installed == false && AppInstalledOn(dump) == true)
                 {
                     withoutApp.Add(serial);
-                    SkipOnce(serial, $"the PhoneBox app is installed only in another Android user or profile, not for user {user}; it is left alone");
+                    SkipOnce(serial, $"the Stream Deck für Arme app is installed only in another Android user or profile, not for user {user}; it is left alone");
                     continue;
                 }
                 if (installed == false)
                 {
                     withoutApp.Add(serial);
-                    SkipOnce(serial, "the PhoneBox app is not installed there, and an update never installs it (Settings › General › Install the phone app does)");
+                    SkipOnce(serial, "the Stream Deck für Arme app is not installed there, and an update never installs it (Settings › General › Install the phone app does)");
                     continue;
                 }
                 // Google Play updates the app it installed. Its release can come later than GitHub's, so the version says nothing here.
                 if (AppFromPlayOn(dump))
                 {
                     _phoneFailures.TryRemove(adb.StableIdOf(serial), out _);
-                    SkipOnce(serial, "the PhoneBox app there comes from Google Play, which updates it");
+                    SkipOnce(serial, "the Stream Deck für Arme app there comes from Google Play, which updates it");
                     continue;
                 }
                 // updated another way meanwhile (by hand, or from a store): nothing to install, and no retry left (#353)
@@ -661,7 +661,7 @@ public sealed class UpdateService(ConfigStore cfg, AdbReverse adb, IHostApplicat
         {
             throw new InvalidOperationException($"{parent} is not writable, so PhoneBox.app cannot update itself there; move it to ~/Applications or install the new version by hand");
         }
-        var dmg = await VerifiedDownloadAsync(_latest!.AgentDmg!, $"PhoneBox-{_latest.Version}-{AppPaths.Rid}.dmg", ct);
+        var dmg = await VerifiedDownloadAsync(_latest!.AgentDmg!, $"StreamDeckFuerArme-{_latest.Version}-{AppPaths.Rid}.dmg", ct);
         try
         {
             await ExtractAppAsync(dmg, staging, ct);
@@ -792,7 +792,7 @@ public sealed class UpdateService(ConfigStore cfg, AdbReverse adb, IHostApplicat
     private async Task UpdateAgentAsync(CancellationToken ct)
     {
         _state = "updating agent";
-        var zip = await VerifiedDownloadAsync(_latest!.AgentZip!, $"PhoneBoxAgent-{_latest.Version}.zip", ct);
+        var zip = await VerifiedDownloadAsync(_latest!.AgentZip!, $"StreamDeckFuerArme-{_latest.Version}.zip", ct);
         var staging = Path.Combine(DownloadsDir, "agent-" + _latest.Version);
         if (Directory.Exists(staging)) Directory.Delete(staging, true);
         ZipFile.ExtractToDirectory(zip, staging);
@@ -1019,7 +1019,7 @@ public sealed class UpdateService(ConfigStore cfg, AdbReverse adb, IHostApplicat
     /// </summary>
     internal static readonly string[] FrameworkDependentFiles =
     [
-        "PhoneBoxAgent.dll", "PhoneBoxAgent.deps.json", "PhoneBoxAgent.runtimeconfig.json",
+        "StreamDeckFuerArme.dll", "StreamDeckFuerArme.deps.json", "StreamDeckFuerArme.runtimeconfig.json",
         "NAudio.dll", "NAudio.Core.dll", "NAudio.Midi.dll", "NAudio.Wasapi.dll", "NAudio.WinMM.dll",
         "WinRT.Runtime.dll", "Microsoft.Windows.SDK.NET.dll", "System.Numerics.Tensors.dll",
     ];
@@ -1159,7 +1159,7 @@ public sealed class UpdateService(ConfigStore cfg, AdbReverse adb, IHostApplicat
 
     /// <summary>
     /// The phone app, this machine's agent zip and disk image and the checksum file of a GitHub release
-    /// (PhoneBox-&lt;v&gt;.apk, PhoneBoxAgent-&lt;v&gt;-&lt;rid&gt;.zip, PhoneBox-&lt;v&gt;-&lt;rid&gt;.dmg, SHA256SUMS-&lt;v&gt;.txt, as release.yml names them).
+    /// (PhoneBox-&lt;v&gt;.apk, StreamDeckFuerArme-&lt;v&gt;-&lt;rid&gt;.zip, PhoneBox-&lt;v&gt;-&lt;rid&gt;.dmg, SHA256SUMS-&lt;v&gt;.txt, as release.yml names them).
     /// </summary>
     internal static Release SelectAssets(JsonElement release, string rid)
     {
@@ -1168,9 +1168,9 @@ public sealed class UpdateService(ConfigStore cfg, AdbReverse adb, IHostApplicat
         {
             var name = a.GetProperty("name").GetString() ?? "";
             var url = a.GetProperty("browser_download_url").GetString();
-            if (name.StartsWith("PhoneBox-", StringComparison.OrdinalIgnoreCase) && name.EndsWith(".apk", StringComparison.OrdinalIgnoreCase)) apk = url;
-            if (name.StartsWith("PhoneBoxAgent-", StringComparison.OrdinalIgnoreCase) && name.EndsWith($"-{rid}.zip", StringComparison.OrdinalIgnoreCase)) zip = url;
-            if (name.StartsWith("PhoneBox-", StringComparison.OrdinalIgnoreCase) && name.EndsWith($"-{rid}.dmg", StringComparison.OrdinalIgnoreCase)) dmg = url;
+            if (name.StartsWith("StreamDeckFuerArme-", StringComparison.OrdinalIgnoreCase) && name.EndsWith(".apk", StringComparison.OrdinalIgnoreCase)) apk = url;
+            if (name.StartsWith("StreamDeckFuerArme-", StringComparison.OrdinalIgnoreCase) && name.EndsWith($"-{rid}.zip", StringComparison.OrdinalIgnoreCase)) zip = url;
+            if (name.StartsWith("StreamDeckFuerArme-", StringComparison.OrdinalIgnoreCase) && name.EndsWith($"-{rid}.dmg", StringComparison.OrdinalIgnoreCase)) dmg = url;
             if (name.StartsWith("SHA256SUMS-", StringComparison.OrdinalIgnoreCase) && name.EndsWith(".txt", StringComparison.OrdinalIgnoreCase)) sums = url;
         }
         var tag = release.GetProperty("tag_name").GetString() ?? "";
@@ -1206,7 +1206,7 @@ public sealed class UpdateService(ConfigStore cfg, AdbReverse adb, IHostApplicat
     /// <summary>"dumpsys package" for the app; empty when the phone does not answer (the install then goes ahead).</summary>
     private static async Task<string> InstalledDumpAsync(string adbExe, string serial, CancellationToken ct)
     {
-        try { return await Run(adbExe, ["-s", serial, "shell", "dumpsys", "package", "net.oxog.phonebox.deskpanel"], ct, TimeSpan.FromSeconds(20)); }
+        try { return await Run(adbExe, ["-s", serial, "shell", "dumpsys", "package", "dev.ademtasdemir.streamdeckarm"], ct, TimeSpan.FromSeconds(20)); }
         catch (Exception ex) when (ex is not OperationCanceledException || !ct.IsCancellationRequested) { return ""; }
     }
 
@@ -1501,7 +1501,7 @@ internal static class AgentSwap
 
     private static bool IsExecutable(string staging, string src) =>
         Path.GetDirectoryName(Path.GetRelativePath(staging, src)) is "" or null
-        && Path.GetFileName(src) is "PhoneBoxAgent.exe" or "PhoneBoxAgent";
+        && Path.GetFileName(src) is "StreamDeckFuerArme.exe" or "StreamDeckFuerArme";
 
     /// <summary>
     /// [dst].old, or [dst].1.old, [dst].2.old... when that is still there and cannot be removed (in use). Every one ends in

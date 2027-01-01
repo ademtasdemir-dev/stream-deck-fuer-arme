@@ -30,7 +30,7 @@ public static class AntigravityHook
         if (ClaudeHook.TooLongForPhone(request))
         {
             approvals.Skipped("Antigravity", "the request is too long for the phone's card; Antigravity asks");
-            return new { decision = "force_ask", reason = "PhoneBox: this request is too long to be shown whole on the phone." };
+            return new { decision = "force_ask", reason = "Stream Deck für Arme: this request is too long to be shown whole on the phone." };
         }
         var decision = await ClaudeHook.DecideAsync(request, cfg, approvals, sessions, aborted, "Antigravity", "antigravity:", allowQuestions: false);
         return Output(decision);
@@ -49,7 +49,7 @@ public static class AntigravityHook
         "deny" => new
         {
             decision = "deny",
-            reason = "Denied from the PhoneBox panel.",
+            reason = "Denied from the Stream Deck für Arme panel.",
         },
         _ => null,
     };

@@ -1,4 +1,4 @@
-package net.oxog.phonebox.deskpanel
+package dev.ademtasdemir.streamdeckarm
 
 import java.io.ByteArrayInputStream
 import java.util.concurrent.CopyOnWriteArrayList

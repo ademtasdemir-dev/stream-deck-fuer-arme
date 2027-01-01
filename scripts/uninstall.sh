@@ -22,7 +22,7 @@ if [ "$(uname -s)" = Darwin ]; then
   plist="$HOME/Library/LaunchAgents/net.oxog.phonebox.agent.plist"
   launchctl unload "$plist" 2>/dev/null || true
   rm -f "$plist" "$(dirname "$plist")/net.oxog.phonebox.app.plist"   # and PhoneBox.app's "Start at Login"
-  base="$HOME/Library/Application Support/PhoneBox"
+  base="$HOME/Library/Application Support/StreamDeckFuerArme"
   conf="$base"
 else
   if command -v systemctl >/dev/null; then
@@ -33,8 +33,8 @@ else
   base="${XDG_DATA_HOME:-$HOME/.local/share}/PhoneBox"
   conf="${XDG_CONFIG_HOME:-$HOME/.config}/PhoneBox"
 fi
-pkill -x PhoneBoxAgent 2>/dev/null || true
+pkill -x StreamDeckFuerArme 2>/dev/null || true
 rm -rf "$base/app" "$base/updates"
 if [ "$purge" = 1 ]; then rm -rf "$base" "$conf"; fi
-if [ "$apk" = 1 ] && command -v adb >/dev/null; then adb uninstall net.oxog.phonebox.deskpanel || true; fi
-echo "PhoneBox removed."
+if [ "$apk" = 1 ] && command -v adb >/dev/null; then adb uninstall dev.ademtasdemir.streamdeckarm || true; fi
+echo "Stream Deck fuer Arme removed."

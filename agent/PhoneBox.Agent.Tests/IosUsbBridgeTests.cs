@@ -36,7 +36,7 @@ public sealed class IosUsbBridgeTests
     [Theory]
     [InlineData("PhoneBox-USB 1 " + "0123456789abcdef" + "0123456789abcdef" + "0123456789abcdef" + "0123456789abcdef", true)]
     [InlineData("PhoneBox-USB 1 " + "ABCDEF" + "0123456789abcdef" + "0123456789abcdef" + "0123456789abcdef" + "0123456789", true)]
-    [InlineData("PhoneBox-USB 2 " + "0123456789abcdef" + "0123456789abcdef" + "0123456789abcdef" + "0123456789abcdef", false)]
+    [InlineData("Stream Deck für Arme-USB 2 " + "0123456789abcdef" + "0123456789abcdef" + "0123456789abcdef" + "0123456789abcdef", false)]
     [InlineData("PhoneBox-USB 1 short", false)]
     [InlineData("AUTH " + "0123456789abcdef" + "0123456789abcdef" + "0123456789abcdef" + "0123456789abcdef", false)]
     [InlineData("PhoneBox-USB 1 " + "g123456789abcdef" + "0123456789abcdef" + "0123456789abcdef" + "0123456789abcdef", false)]

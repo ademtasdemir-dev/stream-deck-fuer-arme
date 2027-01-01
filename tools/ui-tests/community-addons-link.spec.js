@@ -21,7 +21,7 @@ async function gallery(page, language = 'en') {
 test('the line stands under the templates and says who is behind the add-ons', async ({ page }) => {
   await gallery(page);
   const line = page.locator('#modalBody .tpl-more');
-  await expect(line).toHaveText('More pages by other people: community add-ons (not checked by PhoneBox)');
+  await expect(line).toHaveText('More pages by other people: community add-ons (not checked by Stream Deck für Arme)');
   await expect(page.locator('#modalBody > *').last()).toHaveClass(/tpl-more/);
   const link = line.locator('a');
   await expect(link).toHaveText('community add-ons');
@@ -64,7 +64,7 @@ test('every interface language has its own words, with the link inside the sente
   const english = texts.find(([code]) => code === 'en');
   for (const [code, line, link] of texts) {
     expect(line?.split('{link}').length, `${code}: {link} once`).toBe(2);
-    expect(line, `${code}: names PhoneBox`).toContain('PhoneBox');
+    expect(line, `${code}: names Stream Deck für Arme`).toContain('Stream Deck für Arme');
     expect(link?.trim(), `${code}: the link has words`).toBeTruthy();
     if (code !== 'en') expect([line, link], `${code}: translated`).not.toEqual(english.slice(1));
   }

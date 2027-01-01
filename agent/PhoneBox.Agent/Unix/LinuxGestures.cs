@@ -510,7 +510,7 @@ internal static class LinuxGestures
                 var abs = new UinputAbsSetup { Code = code, Maximum = max, Resolution = resolution };
                 if (ioctl(fd, UI_ABS_SETUP, ref abs) < 0) throw Failed("UI_ABS_SETUP");
             }
-            var setup = new UinputSetup { BusType = 0x18 /* BUS_I2C, as a laptop's touchpad */, Vendor = 0x1209, Product = 0x7070, Version = 1, Name = "PhoneBox Trackpad" };
+            var setup = new UinputSetup { BusType = 0x18 /* BUS_I2C, as a laptop's touchpad */, Vendor = 0x1209, Product = 0x7070, Version = 1, Name = "Stream Deck für Arme Trackpad" };
             if (ioctl(fd, UI_DEV_SETUP, ref setup) < 0) throw Failed("UI_DEV_SETUP");
             if (ioctl(fd, UI_DEV_CREATE, 0) < 0) throw Failed("UI_DEV_CREATE");
         }

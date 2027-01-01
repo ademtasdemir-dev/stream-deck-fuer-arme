@@ -663,8 +663,8 @@ public sealed partial class ControlDeck : BackgroundService
             // the ones it left out stay closed and recorded for a later tap, so this tap is not a full success
             var leftOut = _micsToReopen.Count > mics.Length;
             if (mics.Length == 0)
-                return leftOut ? new(false, "A microphone muted by PhoneBox could not be read", Mics: "failed")
-                    : new(false, "No microphone muted by PhoneBox to unmute", Mics: "none");
+                return leftOut ? new(false, "A microphone muted by Stream Deck für Arme could not be read", Mics: "failed")
+                    : new(false, "No microphone muted by Stream Deck für Arme to unmute", Mics: "none");
             var all = !leftOut;
             var reopened = 0; // counted here: an incomplete listing keeps the records of the ones it left out
             foreach (var mic in mics)
@@ -756,10 +756,10 @@ public sealed partial class ControlDeck : BackgroundService
                     return new(false, "A microphone is still waiting to be muted",
                         Mics: "pending", Outputs: outputsLeftOut ? "failed" : "none");
                 return micsLeftOut || outputsLeftOut
-                    ? new(false, "An audio device muted by PhoneBox could not be read",
+                    ? new(false, "An audio device muted by Stream Deck für Arme could not be read",
                         Mics: micsLeftOut ? "failed" : "none",
                         Outputs: outputsLeftOut ? "failed" : "none")
-                    : new(false, "No audio device muted by PhoneBox to unmute", Mics: "none", Outputs: "none");
+                    : new(false, "No audio device muted by Stream Deck für Arme to unmute", Mics: "none", Outputs: "none");
             }
             var micsOk = !micsLeftOut && pendingMics == 0;
             var reopenedMics = 0;

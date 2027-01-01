@@ -1,10 +1,10 @@
 <#
 .SYNOPSIS
-  Installs (or updates) PhoneBox on this computer and, optionally, on the connected phone.
+  Installs (or updates) Stream Deck fuer Arme on this computer and, optionally, on the connected phone.
 
 .DESCRIPTION
   1. Publishes the agent to a temporary staging folder.
-  2. Stops a running agent and installs the staged build in %LOCALAPPDATA%\PhoneBox\app.
+  2. Stops a running agent and installs the staged build in %LOCALAPPDATA%\StreamDeckFuerArme\app.
   3. Optionally adds a Start-with-Windows shortcut.
   4. Optionally installs the panel APK on the connected phone: the newest of dist\ and the last build, rebuilt
      first when the app's sources are newer (or with -BuildApk).
@@ -23,8 +23,8 @@ param(
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
 . (Join-Path $PSScriptRoot 'install-apk.ps1')
-$app = Join-Path $env:LOCALAPPDATA 'PhoneBox\app'
-$exe = Join-Path $app 'PhoneBoxAgent.exe'
+$app = Join-Path $env:LOCALAPPDATA 'Stream Deck fuer Arme\app'
+$exe = Join-Path $app 'StreamDeckFuerArme.exe'
 
 if (-not (Get-Command dotnet -ErrorAction SilentlyContinue)) { throw '.NET 10 SDK is required: winget install Microsoft.DotNet.SDK.10' }
 $stage = Join-Path ([IO.Path]::GetTempPath()) ('phonebox-publish-' + [guid]::NewGuid().ToString('N'))
@@ -32,12 +32,12 @@ try {
     Write-Host '==> Publishing agent'
     dotnet publish (Join-Path $root 'agent\PhoneBox.Agent') -c Release -f net10.0-windows10.0.19041.0 -o $stage --nologo -v q --disable-build-servers
     if ($LASTEXITCODE) { throw "dotnet publish failed (exit code $LASTEXITCODE); the installed agent was not updated" }
-    if (-not (Test-Path -LiteralPath (Join-Path $stage 'PhoneBoxAgent.exe') -PathType Leaf)) {
+    if (-not (Test-Path -LiteralPath (Join-Path $stage 'StreamDeckFuerArme.exe') -PathType Leaf)) {
         throw 'publish failed: staged agent executable not found'
     }
 
     Write-Host '==> Stopping running agent'
-    Get-Process PhoneBoxAgent, DeskAgent -ErrorAction SilentlyContinue | Stop-Process -Force
+    Get-Process StreamDeckFuerArme, DeskAgent -ErrorAction SilentlyContinue | Stop-Process -Force
     Start-Sleep -Milliseconds 500
 
     Write-Host "==> Installing to $app"
@@ -62,7 +62,7 @@ if ($programs -and (Test-Path $programs)) {
         $lnk = $shell.CreateShortcut((Join-Path $programs 'PhoneBox.lnk'))
         $lnk.TargetPath = $exe
         $lnk.WorkingDirectory = $app
-        $lnk.Description = 'PhoneBox agent'
+        $lnk.Description = 'Stream Deck fuer Arme agent'
         $lnk.Save()
     } catch {
         Write-Warning "Could not create the Start Menu shortcut: $($_.Exception.Message)"
@@ -75,7 +75,7 @@ if ($Autostart) {
     $lnk = $shell.CreateShortcut((Join-Path $startup 'PhoneBox.lnk'))
     $lnk.TargetPath = $exe
     $lnk.WorkingDirectory = $app
-    $lnk.Description = 'PhoneBox agent'
+    $lnk.Description = 'Stream Deck fuer Arme agent'
     $lnk.Save()
 }
 
@@ -103,8 +103,8 @@ if (-not $launchError) {
         Start-Sleep -Milliseconds 700
         try { Invoke-RestMethod "$settingsUrl/api/info" -TimeoutSec 2 | Out-Null; $up = $true } catch { }
     }
-    if ($up) { Write-Host "PhoneBox is running. Settings: $settingsUrl  (or the tray icon)" }
-    else { Write-Warning "The agent did not respond; see $env:LOCALAPPDATA\PhoneBox\agent.log" }
+    if ($up) { Write-Host "Stream Deck fuer Arme is running. Settings: $settingsUrl  (or the tray icon)" }
+    else { Write-Warning "The agent did not respond; see $env:LOCALAPPDATA\StreamDeckFuerArme\agent.log" }
 }
 
 if ($Apk) {
@@ -118,7 +118,7 @@ if ($Apk) {
     if (-not $adb) { throw 'adb not found: winget install Google.PlatformTools' }
 
     $built = Join-Path $root 'android\app\build\outputs\apk\github\release\app-github-release.apk'
-    $apkFile = @(Get-ChildItem (Join-Path $root 'dist') -Filter 'PhoneBox-*.apk' -ErrorAction SilentlyContinue) +
+    $apkFile = @(Get-ChildItem (Join-Path $root 'dist') -Filter 'StreamDeckFuerArme-*.apk' -ErrorAction SilentlyContinue) +
         @(Get-Item $built -ErrorAction SilentlyContinue) | Sort-Object LastWriteTime -Descending | Select-Object -First 1
     if (Test-Path (Join-Path $root 'android\gradlew.bat')) {
         # in a source checkout, an APK from an older release must not win over newer app sources
@@ -141,7 +141,7 @@ if ($Apk) {
     $target = @('-s', $Serial)
     $out = Install-PhoneBoxApk -Adb $adb -ApkPath $apkFile.FullName -Serial $Serial
     $out | Select-Object -Last 1
-    & $adb @target shell am start -n net.oxog.phonebox.deskpanel/.MainActivity | Out-Null
+    & $adb @target shell am start -n dev.ademtasdemir.streamdeckarm/.MainActivity | Out-Null
 }
 
 # the agent could not be started (see above): the phone step ran, the install still failed

@@ -4964,8 +4964,8 @@ function renderAppVersion() {
   const agent = typeof D.state?.agentVersion === 'string' ? D.state.agentVersion.trim() : '';
   const drift = !!v && !!agent && plain(agent) !== plain(v);
   el.hidden = !v;
-  el.dir = drift ? 'auto' : 'ltr'; // translated words may read right to left; "PhoneBox 0.12.0" is always left to right
-  el.textContent = !v ? '' : drift ? t('panel.appAgentVersion', { app: `\u2068${v}\u2069`, agent: `\u2068${agent}\u2069` }) : `PhoneBox ${v}`;
+  el.dir = drift ? 'auto' : 'ltr'; // translated words may read right to left; "Stream Deck für Arme 0.12.0" is always left to right
+  el.textContent = !v ? '' : drift ? t('panel.appAgentVersion', { app: `\u2068${v}\u2069`, agent: `\u2068${agent}\u2069` }) : `Stream Deck für Arme ${v}`;
 }
 
 export function openOverview() {

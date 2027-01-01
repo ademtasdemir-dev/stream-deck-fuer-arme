@@ -25,9 +25,9 @@ internal static class NotifierBundle
         <plist version="1.0"><dict>
         <key>CFBundleExecutable</key><string>PhoneBoxNotifier</string>
         <key>CFBundleIdentifier</key><string>{BundleId}</string>
-        <key>CFBundleName</key><string>PhoneBox</string>
-        <key>CFBundleDisplayName</key><string>PhoneBox</string>
-        <key>CFBundleIconFile</key><string>PhoneBox</string>
+        <key>CFBundleName</key><string>Stream Deck für Arme</string>
+        <key>CFBundleDisplayName</key><string>Stream Deck für Arme</string>
+        <key>CFBundleIconFile</key><string>Stream Deck für Arme</string>
         <key>CFBundlePackageType</key><string>APPL</string>
         <key>CFBundleVersion</key><string>{version}</string>
         <key>CFBundleShortVersionString</key><string>1.0</string>

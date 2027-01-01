@@ -371,7 +371,7 @@ internal sealed class PortableDeckNative(
     internal static IReadOnlyList<string> ListenArgs(string monitor) =>
     [
         "--raw", "--format=s16le", $"--rate={ListenRate}", "--channels=2", "--latency-msec=40",
-        "--client-name=PhoneBox", "--stream-name=PhoneBox listening",
+        "--client-name=Stream Deck für Arme", "--stream-name=Stream Deck für Arme listening",
         "--property=node.dont-reconnect=true", "--property=node.dont-fallback=true", $"--device={monitor}",
     ];
 
@@ -379,7 +379,7 @@ internal sealed class PortableDeckNative(
     [
         "--record", "--raw", "--format=s16", $"--rate={ListenRate}", "--channels=2", "--latency=40ms",
         $"--target={sinkName}",
-        "-P", "{ stream.capture.sink=true node.dont-reconnect=true node.dont-fallback=true application.name=\"PhoneBox\" node.description=\"PhoneBox listening\" }",
+        "-P", "{ stream.capture.sink=true node.dont-reconnect=true node.dont-fallback=true application.name=\"Stream Deck für Arme\" node.description=\"Stream Deck für Arme listening\" }",
         "-",
     ];
 

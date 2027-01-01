@@ -81,7 +81,7 @@ test('the install button shows progress, elapsed time and a completion state whi
   await expect(card.locator('#dshPluginBtn')).toHaveText('Install plugin…');
   await expect(card.locator('#dshPluginBtn')).toHaveAttribute('aria-disabled', 'true');
   await expect(card.locator('#dshPluginState')).toContainText('Install plugin…');
-  await expect(card.locator('#dshPluginHint')).toContainText('Keep PhoneBox and DeepSeek Harness open');
+  await expect(card.locator('#dshPluginHint')).toContainText('Keep Stream Deck für Arme and DeepSeek Harness open');
   await expect(card.locator('#dshPluginState')).toContainText(/Install plugin… · [1-9]\d*s/);
   await expect(card.locator('#dshPluginState')).toHaveText('Installed in this profile', { timeout: 5000 });
   await expect(card.locator('#dshPluginBtn')).toHaveText('Remove plugin');
@@ -103,7 +103,7 @@ test('a failed install is shown in the card instead of silently returning to the
     };
   });
   await card.locator('#dshPluginBtn').click();
-  await expect(card.locator('#dshPluginState')).toHaveText('Could not install or remove the plugin. Check the PhoneBox log and try again.');
+  await expect(card.locator('#dshPluginState')).toHaveText('Could not install or remove the plugin. Check the Stream Deck für Arme log and try again.');
   await expect(card.locator('#dshPluginBtn')).toHaveText('Install plugin');
   await expect(card.locator('#dshPluginBtn')).toHaveAttribute('aria-disabled', 'false');
 });

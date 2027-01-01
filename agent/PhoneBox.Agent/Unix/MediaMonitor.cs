@@ -420,7 +420,7 @@ public sealed class MediaMonitor : BackgroundService
         OperatingSystem.IsLinux()
             ? (line, ended) => Sh.Which("playerctl") is { } path
                 ? DesktopNotifications.WatchLines(path, PlayerctlReadArgs("--all-players", "--follow", "metadata", "--format", PlayerctlFormat),
-                    line, ended, "PhoneBox media follow", exited: PlayerctlFollowerExited)
+                    line, ended, "Stream Deck für Arme media follow", exited: PlayerctlFollowerExited)
                 : null
             : null;
 

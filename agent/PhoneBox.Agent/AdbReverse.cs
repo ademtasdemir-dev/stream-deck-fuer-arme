@@ -31,8 +31,8 @@ public sealed partial class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log,
 
     private bool? _lastAtConsole;
 
-    public const string PanelActivity = "net.oxog.phonebox.deskpanel/.MainActivity";
-    private const string HomeAlias = "net.oxog.phonebox.deskpanel/.HomeAlias";
+    public const string PanelActivity = "dev.ademtasdemir.streamdeckarm/.MainActivity";
+    private const string HomeAlias = "dev.ademtasdemir.streamdeckarm/.HomeAlias";
     private readonly HashSet<string> _homeSet = [];
     private readonly HashSet<string> _awakeSet = [];
     /// <summary>
@@ -1513,9 +1513,9 @@ public sealed partial class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log,
                 continue;
             }
             // is the app there at all? (the agent may have been installed on its own, with winget or Scoop)
-            var installed = (await Adb(adb, ["-s", d, "shell", "pm", "path", "net.oxog.phonebox.deskpanel"], ct, anyExit: true)).Contains("package:");
+            var installed = (await Adb(adb, ["-s", d, "shell", "pm", "path", "dev.ademtasdemir.streamdeckarm"], ct, anyExit: true)).Contains("package:");
             _missingApp = installed ? _missingApp.Where(x => x != d).ToArray() : _missingApp.Union([d]).ToArray();
-            if (!installed) { Report($"{d}: the PhoneBox app is not installed (Settings › General › Install the phone app)"); continue; }
+            if (!installed) { Report($"{d}: the Stream Deck für Arme app is not installed (Settings › General › Install the phone app)"); continue; }
             // Discovery can block. Do it before claiming the port, without changing the phone's pin.
             // Reclaiming a port can also mean another account changed the pin within KeyRefreshMs.
             var reclaim = !ruled && atConsole is not null && usb?.HasKey(d) == true;
@@ -1634,7 +1634,7 @@ public sealed partial class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log,
                 if (!r.Contains("Success")) { NoteStepRefused(d, "home"); continue; }
                 _stepRefused.Remove($"{d}:home");
                 _homeSet.Add(d);
-                log.LogInformation("{Device}: PhoneBox is now the home app", d);
+                log.LogInformation("{Device}: Stream Deck für Arme is now the home app", d);
             }
         }
         else _homeSet.Clear();
@@ -1783,7 +1783,7 @@ public sealed partial class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log,
         _keyTriedAt[d] = Clock();
         usb.Forget(d);
         if (!_oldApp.Add(d)) return null;
-        log.LogWarning("{Device}: the PhoneBox app on the phone is too old for this agent's USB connection; update it from the settings page", d);
+        log.LogWarning("{Device}: the Stream Deck für Arme app on the phone is too old for this agent's USB connection; update it from the settings page", d);
         // it can't report its version over USB any more, so the update check takes it from here
         if (UsbLink.ParseVersionName(dump) is { } version && !UpdateService.AppFromPlayOn(dump)) UpdateService.AppVersion ??= version;
         return null;

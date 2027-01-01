@@ -89,7 +89,7 @@ async function micsOn() {
   let r;
   try { r = await deckCommand('mics-on'); }
   catch (e) { if (!e.result?.mics) throw e; r = e.result; }
-  const text = r.mics === 'unmuted' ? tp('Microphones unmuted') : r.mics === 'none' ? tp('No microphone muted by PhoneBox to unmute')
+  const text = r.mics === 'unmuted' ? tp('Microphones unmuted') : r.mics === 'none' ? tp('No microphone muted by Stream Deck für Arme to unmute')
     : tp('A microphone could not be unmuted');
   toast(text, r.ok ? 'ok' : 'err', '', 4);
   return r.mics;
@@ -98,7 +98,7 @@ async function micsOn() {
 function panicOnText(r) {
   const m = r.mics, o = r.outputs;
   if (m === 'pending') return tp('A microphone could not be muted; retrying');
-  if (m === 'none' && o === 'none') return tp('No audio device muted by PhoneBox to unmute');
+  if (m === 'none' && o === 'none') return tp('No audio device muted by Stream Deck für Arme to unmute');
   if (m === 'failed' && o === 'failed') return tp('Audio and microphones could not be unmuted');
   if (m === 'failed') return tp('A microphone could not be unmuted');
   if (o === 'failed') return tp('An output could not be unmuted');

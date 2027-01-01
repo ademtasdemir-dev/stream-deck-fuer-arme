@@ -1,4 +1,4 @@
-package net.oxog.phonebox.deskpanel
+package dev.ademtasdemir.streamdeckarm
 
 // JVM checks for the power standby's small decisions: StandbyPolicy.kt. Run with: python3 tools/test-bridge-checks.py
 

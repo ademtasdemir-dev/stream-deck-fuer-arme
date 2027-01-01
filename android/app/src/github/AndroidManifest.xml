@@ -15,7 +15,7 @@
         <!-- Fallback when an OEM package installer never delivers PackageInstaller's status broadcast (#1274) -->
         <provider
             android:name="androidx.core.content.FileProvider"
-            android:authorities="net.oxog.phonebox.deskpanel.appupdate"
+            android:authorities="dev.ademtasdemir.streamdeckarm.appupdate"
             android:exported="false"
             android:grantUriPermissions="true">
             <meta-data

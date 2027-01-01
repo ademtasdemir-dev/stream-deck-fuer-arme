@@ -466,8 +466,8 @@ public sealed class AudioEqualizer
                 { name = libpipewire-module-adapter }
                 { name = libpipewire-module-filter-chain
                   args = {
-                    node.description = "PhoneBox EQ"
-                    media.name = "PhoneBox EQ"
+                    node.description = "Stream Deck für Arme EQ"
+                    media.name = "Stream Deck für Arme EQ"
                     filter.graph = {
                         nodes = [
                             {{string.Join("\n                ", nodes)}}

@@ -12,7 +12,7 @@ namespace PhoneBox.Agent;
 /// </summary>
 internal sealed class PipeWireMic : IPcmOutput
 {
-    public const string Name = "PhoneBox Mic";
+    public const string Name = "Stream Deck für Arme Mic";
     internal const string NodeName = "phonebox_mic";
     /// <summary>10 ms, written at a time.</summary>
     internal const int ChunkMs = 10;
@@ -37,7 +37,7 @@ internal sealed class PipeWireMic : IPcmOutput
     [
         "--playback", "--raw", "--format=s16", $"--rate={ScrcpyAudio.SampleRate}", $"--channels={ScrcpyAudio.Channels}",
         $"--latency={Math.Clamp(latencyMs / 2, 10, 40)}ms", "--target=0",
-        "-P", $"{{ media.class=Audio/Source node.name=\"{node}\" node.description=\"{name}\" node.always-process=true application.name=\"PhoneBox\" }}",
+        "-P", $"{{ media.class=Audio/Source node.name=\"{node}\" node.description=\"{name}\" node.always-process=true application.name=\"Stream Deck für Arme\" }}",
         "-",
     ];
 

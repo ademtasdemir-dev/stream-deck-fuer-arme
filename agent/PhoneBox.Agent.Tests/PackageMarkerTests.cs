@@ -91,7 +91,7 @@ public class PackageMarkerTests : IDisposable
         Directory.CreateDirectory(installDir);
         Directory.CreateDirectory(downloadsDir);
 
-        var current = Path.Combine(installDir, "PhoneBoxAgent.exe");
+        var current = Path.Combine(installDir, "StreamDeckFuerArme.exe");
         var oldCopy = current + ".old";
         var orphanOld = Path.Combine(installDir, "missing.dll.old");
         File.WriteAllText(current, "new");
@@ -99,8 +99,8 @@ public class PackageMarkerTests : IDisposable
         File.WriteAllText(orphanOld, "orphan");
 
         var staleDownload = Path.Combine(downloadsDir, "PhoneBox-old.apk");
-        var boundaryDownload = Path.Combine(downloadsDir, "PhoneBox-boundary.apk");
-        var freshDownload = Path.Combine(downloadsDir, "PhoneBox-fresh.apk");
+        var boundaryDownload = Path.Combine(downloadsDir, "Stream Deck für Arme-boundary.apk");
+        var freshDownload = Path.Combine(downloadsDir, "Stream Deck für Arme-fresh.apk");
         var staleSubDir = Path.Combine(downloadsDir, "extracted-old");
         Directory.CreateDirectory(staleSubDir);
         File.WriteAllText(Path.Combine(staleSubDir, "nested.txt"), "old");

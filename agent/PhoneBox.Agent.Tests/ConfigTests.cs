@@ -1865,7 +1865,7 @@ public class ConfigConcurrencyTests
     [InlineData("\"zh-hant\"", "zh-Hant")]
     [InlineData("\"AR\"", "ar")]
     [InlineData("\"FA\"", "fa")]
-    [InlineData("\"xx\"", "auto")]     // a language PhoneBox does not have
+    [InlineData("\"xx\"", "auto")]     // a language Stream Deck für Arme does not have
     [InlineData("null", "auto")]
     [InlineData("\"\"", "auto")]
     public void ADisplayLanguageItDoesNotKnowFollowsThePhone(string json, string expected)

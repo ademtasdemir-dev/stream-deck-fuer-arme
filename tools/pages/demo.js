@@ -993,7 +993,7 @@
     else if (kind === 'mics-on') {
       // ControlDeck.MicsOn: only the microphones panic or "Mics off" closed
       const mics = deckDevices().filter((d) => d.direction === 'input' && deckReopen.has(d.id));
-      if (!mics.length || basicDeckAudio()) return { ok: false, error: 'No microphone muted by PhoneBox to unmute', mics: 'none' };
+      if (!mics.length || basicDeckAudio()) return { ok: false, error: 'No microphone muted by Stream Deck für Arme to unmute', mics: 'none' };
       mics.forEach((d) => { d.muted = false; deckReopen.delete(d.id); });
       return { ok: true, mics: 'unmuted' };
     }
@@ -1003,7 +1003,7 @@
       const mics = devices.filter((d) => d.direction === 'input' && d.canControl !== false && deckReopen.has(d.id));
       const outputs = devices.filter((d) => d.direction === 'output' && d.canControl !== false && deckOutputsReopen.has(d.id));
       if ((!mics.length && !outputs.length) || basicDeckAudio())
-        return { ok: false, error: 'No audio device muted by PhoneBox to unmute', mics: 'none', outputs: 'none' };
+        return { ok: false, error: 'No audio device muted by Stream Deck für Arme to unmute', mics: 'none', outputs: 'none' };
       mics.forEach((d) => { d.muted = false; deckReopen.delete(d.id); });
       outputs.forEach((d) => { d.muted = false; deckOutputsReopen.delete(d.id); });
       if (outputs.includes(deck.audio.devices[0])) audio.muted = false;
@@ -2273,7 +2273,7 @@
       // runs the rule's action once, like the agent's Test button
       const r = parse(body) || {};
       if (r.then === 'goto' && r.page) emit('goto', { page: r.page, rule: r.id || 'test', name: r.name || null, priority: r.priority ?? 5, countdown: r.countdownSec ?? null, hold: false });
-      else if (r.then === 'notify') emit('notify', { title: r.name || 'PhoneBox', text: (r.text || 'test').replace('{detail}', 'test'), level: r.level || 'info', sound: r.sound === true ? true : null });
+      else if (r.then === 'notify') emit('notify', { title: r.name || 'Stream Deck für Arme', text: (r.text || 'test').replace('{detail}', 'test'), level: r.level || 'info', sound: r.sound === true ? true : null });
       else if (r.then === 'push' && r.key) {
         const value = r.pushValue ?? true;
         setPush(r.key, value);

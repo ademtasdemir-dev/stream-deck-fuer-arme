@@ -26,7 +26,7 @@ internal sealed class MicrosoftTodo(string file, IDataProtector protector, HttpC
     }
 
     internal static void ConfigureProtection(IServiceCollection services) =>
-        services.AddDataProtection().SetApplicationName("PhoneBox");
+        services.AddDataProtection().SetApplicationName("Stream Deck für Arme");
 
     private Login? SavedLogin()
     {

@@ -8,21 +8,21 @@ namespace PhoneBox.Agent;
 /// <summary>File locations. The install folder is replaced on update; settings and logs are kept.</summary>
 public static class AppPaths
 {
-    public const string AppName = "PhoneBox";
+    public const string AppName = "StreamDeckFuerArme";
 
     private static string Home => Environment.GetFolderPath(Environment.SpecialFolder.UserProfile, Environment.SpecialFolderOption.DoNotVerify);
     private static string Xdg(string variable, string fallback) =>
         Environment.GetEnvironmentVariable(variable) is { Length: > 0 } v ? v : Path.Combine(Home, fallback);
 
-    /// <summary>%APPDATA%\PhoneBox — user settings (config.json).</summary>
-    /// <summary>Windows: %APPDATA%\PhoneBox. Linux: ~/.config/PhoneBox. macOS: ~/Library/Application Support/PhoneBox.</summary>
+    /// <summary>%APPDATA%\StreamDeckFuerArme — user settings (config.json).</summary>
+    /// <summary>Windows: %APPDATA%\StreamDeckFuerArme. Linux: ~/.config/StreamDeckFuerArme. macOS: ~/Library/Application Support/StreamDeckFuerArme.</summary>
     public static readonly string ConfigDir = Path.Combine(
         OperatingSystem.IsWindows() ? Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData)
         : OperatingSystem.IsMacOS() ? Path.Combine(Home, "Library", "Application Support")
         : Xdg("XDG_CONFIG_HOME", ".config"), AppName);
 
-    /// <summary>%LOCALAPPDATA%\PhoneBox — logs and the installed binaries.</summary>
-    /// <summary>Windows: %LOCALAPPDATA%\PhoneBox. Linux: ~/.local/share/PhoneBox. macOS: same folder as the settings.</summary>
+    /// <summary>%LOCALAPPDATA%\StreamDeckFuerArme — logs and the installed binaries.</summary>
+    /// <summary>Windows: %LOCALAPPDATA%\StreamDeckFuerArme. Linux: ~/.local/share/StreamDeckFuerArme. macOS: same folder as the settings.</summary>
     public static readonly string LocalDir = Path.Combine(
         OperatingSystem.IsWindows() ? Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData)
         : OperatingSystem.IsMacOS() ? Path.Combine(Home, "Library", "Application Support")

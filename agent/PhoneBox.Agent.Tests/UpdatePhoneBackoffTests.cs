@@ -17,7 +17,7 @@ public class UpdatePhoneBackoffTests
     private static readonly DateTime T0 = new(2026, 12, 1, 17, 9, 29, DateTimeKind.Utc);
 
     private const string UserRestricted = "Performing Streamed Install\n"
-        + "adb: failed to install PhoneBox-0.10.4.apk: Failure [INSTALL_FAILED_USER_RESTRICTED: Install canceled by user]\n";
+        + "adb: failed to install StreamDeckFuerArme-0.10.4.apk: Failure [INSTALL_FAILED_USER_RESTRICTED: Install canceled by user]\n";
 
     [Fact]
     public void TheWaitGrowsWithEachFailureAndStopsAt6Hours()
@@ -305,7 +305,7 @@ public class UpdatePhoneBackoffTests
         var rig = new Rig();
         rig.Plug("SERA");
         rig.MissingApp("SERA");
-        rig.Dumpsys("Unable to find package net.oxog.phonebox.deskpanel");
+        rig.Dumpsys("Unable to find package dev.ademtasdemir.streamdeckarm");
         return rig;
     }
 
@@ -344,7 +344,7 @@ public class UpdatePhoneBackoffTests
     {
         // "pm path" (user 0 only) said missing, but "dumpsys" says the user on the screen (0 here) has it
         using var rig = MissingPhone();
-        rig.Dumpsys("Package [net.oxog.phonebox.deskpanel] (x):\n  versionName=0.0.1\n  User 0: installed=true\n");
+        rig.Dumpsys("Package [dev.ademtasdemir.streamdeckarm] (x):\n  versionName=0.0.1\n  User 0: installed=true\n");
 
         Assert.Null(await rig.Svc.InstallAppAsync());
         Assert.Empty(rig.Installs());
@@ -454,13 +454,13 @@ public class UpdatePhoneBackoffTests
             Adb = new AdbReverse(cfg, NullLogger<AdbReverse>.Instance);
 
             var apkBytes = "apk-v-test"u8.ToArray();
-            var sums = $"{Convert.ToHexStringLower(SHA256.HashData(apkBytes))}  PhoneBox-{Version}.apk\n";
+            var sums = $"{Convert.ToHexStringLower(SHA256.HashData(apkBytes))}  StreamDeckFuerArme-{Version}.apk\n";
             var relJson = $$"""
                 {
                   "tag_name": "v{{Version}}",
                   "html_url": "https://example.invalid/release",
                   "assets": [
-                    { "name": "PhoneBox-{{Version}}.apk", "browser_download_url": "https://example.invalid/PhoneBox-{{Version}}.apk" },
+                    { "name": "StreamDeckFuerArme-{{Version}}.apk", "browser_download_url": "https://example.invalid/StreamDeckFuerArme-{{Version}}.apk" },
                     { "name": "SHA256SUMS-{{Version}}.txt", "browser_download_url": "https://example.invalid/SHA256SUMS-{{Version}}.txt" }
                   ]
                 }

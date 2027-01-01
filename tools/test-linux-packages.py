@@ -17,7 +17,7 @@ repo = pathlib.Path(__file__).resolve().parent.parent
 sha = lambda data: hashlib.sha256(data).hexdigest()
 
 agent_files = {f.name: f for f in out.iterdir() if f.is_file()}
-assert 'PhoneBoxAgent' in agent_files and 'packaged' not in agent_files, sorted(agent_files)
+assert 'StreamDeckFuerArme' in agent_files and 'packaged' not in agent_files, sorted(agent_files)
 extra = {  # what the packages add around the agent, with its expected content (None: checked on its own)
     'usr/bin/phonebox-agent': None,
     'usr/lib/systemd/user/phonebox.service': (repo / 'packaging/linux/phonebox.service').read_bytes(),
@@ -40,10 +40,10 @@ with tarfile.open(fileobj=io.BytesIO(tree)) as archive:
         m = members[f'usr/lib/phonebox/{name}']
         assert sha(archive.extractfile(m).read()) == sha(path.read_bytes()), f'{name} differs from out/ in the .deb'
         assert (m.mode & 0o100) == (path.stat().st_mode & 0o100), f'{name} has another run bit in the .deb'
-    assert members['usr/lib/phonebox/PhoneBoxAgent'].mode & 0o111 == 0o111
+    assert members['usr/lib/phonebox/StreamDeckFuerArme'].mode & 0o111 == 0o111
     assert archive.extractfile(members['usr/lib/phonebox/packaged']).read() == b'deb\n'
     link = members['usr/bin/phonebox-agent']
-    assert link.issym() and link.linkname == '/usr/lib/phonebox/PhoneBoxAgent', link.linkname
+    assert link.issym() and link.linkname == '/usr/lib/phonebox/StreamDeckFuerArme', link.linkname
     for name, content in extra.items():
         if content is not None: assert archive.extractfile(members[name]).read() == content, name
     assert all(m.uid == 0 and m.gid == 0 for m in members.values())
@@ -82,10 +82,10 @@ for name, path in agent_files.items():
     e = entries[f'usr/lib/phonebox/{name}']
     assert stat.S_ISREG(e['mode']) and e['digest'] == sha(path.read_bytes()), f'{name} differs from out/ in the .rpm'
     assert (e['mode'] & 0o100) == (path.stat().st_mode & 0o100), f'{name} has another run bit in the .rpm'
-assert entries['usr/lib/phonebox/PhoneBoxAgent']['mode'] & 0o111 == 0o111
+assert entries['usr/lib/phonebox/StreamDeckFuerArme']['mode'] & 0o111 == 0o111
 assert entries['usr/lib/phonebox/packaged']['digest'] == sha(b'rpm\n')
 link = entries['usr/bin/phonebox-agent']
-assert stat.S_ISLNK(link['mode']) and link['link'] == '/usr/lib/phonebox/PhoneBoxAgent', link
+assert stat.S_ISLNK(link['mode']) and link['link'] == '/usr/lib/phonebox/StreamDeckFuerArme', link
 for name, content in extra.items():
     if content is not None: assert entries[name]['digest'] == sha(content) and entries[name]['mode'] & 0o777 == 0o644, name
 assert all(e['owner'] == ('root', 'root') for e in entries.values())

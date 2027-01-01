@@ -44,7 +44,7 @@ prompt = no
 distinguished_name = dn
 x509_extensions = ext
 [dn]
-CN = PhoneBox Agent (self-signed)
+CN = Stream Deck fuer Arme Agent (self-signed)
 [ext]
 basicConstraints = critical,CA:FALSE
 keyUsage = critical,digitalSignature
@@ -58,7 +58,7 @@ PHONEBOX_P12_PASSWORD="$(openssl rand -base64 24 | tr -d '\r\n')"
 export PHONEBOX_P12_PASSWORD
 printf '%s' "$PHONEBOX_P12_PASSWORD" > "$pwfile"
 # SHA1-3DES: the format macOS's "security import" reads (OpenSSL 3's default AES one is often refused)
-openssl pkcs12 -export -inkey "$work/key.pem" -in "$work/cert.pem" -name "PhoneBox Agent" \
+openssl pkcs12 -export -inkey "$work/key.pem" -in "$work/cert.pem" -name "Stream Deck fuer Arme Agent" \
   -keypbe PBE-SHA1-3DES -certpbe PBE-SHA1-3DES -macalg sha1 \
   -passout env:PHONEBOX_P12_PASSWORD -out "$p12"
 

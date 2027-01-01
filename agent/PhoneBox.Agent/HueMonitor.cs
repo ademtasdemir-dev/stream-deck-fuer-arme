@@ -208,7 +208,7 @@ public sealed class HueMonitor : BackgroundService
         lock (_lock)
         {
             if (link is null) { if (GrantIsOurs()) File.Delete(GrantPath); }
-            else if (!GrantIsOurs()) throw new IOException("the file for the key is not PhoneBox's");
+            else if (!GrantIsOurs()) throw new IOException("the file for the key is not Stream Deck für Arme's");
             else
             {
                 var temp = $"{GrantPath}.{Guid.NewGuid():N}.tmp"; // a name of its own: nothing else is replaced

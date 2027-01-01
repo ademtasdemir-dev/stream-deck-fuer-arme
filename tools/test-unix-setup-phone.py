@@ -15,16 +15,16 @@ SETUP = Path(__file__).resolve().parents[1] / 'setup.sh'
 class SetupPhoneTests(unittest.TestCase):
     def install(self, mode, root, expected_code=0, options=(), port='', up='8765', save='', other=''):
         """port: the agent's --write-port answer as space-separated key=value ('' for an agent from before the port
-        setting); up: the ports something answers /api/info on, the PhoneBox agent unless the port is also in other,
+        setting); up: the ports something answers /api/info on, the Stream Deck fuer Arme agent unless the port is also in other,
         another program's; save: 'fail' to make --save-port refuse."""
         bin_dir = root / 'bin'
         bin_dir.mkdir()
         agent = root / 'PhoneBox/app'
-        archive = root / 'PhoneBoxAgent-0.0.1-linux-x64.zip'
-        apk = root / 'PhoneBox-0.0.1.apk'
+        archive = root / 'StreamDeckFuerArme-0.0.1-linux-x64.zip'
+        apk = root / 'StreamDeckFuerArme-0.0.1.apk'
         apk.write_bytes(b'fixture APK')
         with ZipFile(archive, 'w') as bundle:
-            bundle.writestr('PhoneBoxAgent', '''#!/bin/sh
+            bundle.writestr('StreamDeckFuerArme', '''#!/bin/sh
 if [ "$2" = --write-ignored-usb ]; then
     case "$PHONEBOX_TEST_MODE" in
       unreadable) exit 1 ;;
@@ -88,7 +88,7 @@ esac''')
         # lsof -nP +c 0 -iTCP:<port> -sTCP:LISTEN -Fc: the program listening on the port, as setup names it
         stub('lsof', '''for a in "$@"; do case "$a" in -iTCP:*) p="${a#-iTCP:}" ;; esac; done
 case " $PHONEBOX_TEST_OTHER " in *" $p "*) printf 'p1\ncnginx\n'; exit 0 ;; esac
-case " $PHONEBOX_TEST_UP " in *" $p "*) printf 'p1\ncPhoneBoxAgent\n'; exit 0 ;; esac
+case " $PHONEBOX_TEST_UP " in *" $p "*) printf 'p1\ncStreamDeckFuerArme\n'; exit 0 ;; esac
 exit 1''')
         stub('nohup', 'touch "$PHONEBOX_TEST_ROOT/agent-started"')
         for name in ('gh', 'systemctl', 'pgrep', 'ldd'):
@@ -105,7 +105,7 @@ exit 1''')
             env=env, capture_output=True, text=True, timeout=20,
         )
         self.assertEqual(result.returncode, expected_code, result.stdout + result.stderr)
-        self.assertEqual((agent / 'PhoneBoxAgent').exists(), expected_code == 0)
+        self.assertEqual((agent / 'StreamDeckFuerArme').exists(), expected_code == 0)
         self.assertEqual((root / 'agent-started').exists(), expected_code == 0,
                          result.stdout + result.stderr)
         return result
@@ -116,7 +116,7 @@ exit 1''')
                 root = Path(directory)
                 result = self.install(mode, root)
                 self.assertIn('Phone app skipped', result.stdout)
-                self.assertIn('PhoneBox is running', result.stdout)
+                self.assertIn('Stream Deck fuer Arme is running', result.stdout)
                 self.assertFalse((root / 'phone-installed').exists())
 
     def test_unverified_agent_still_blocks_installation(self):
@@ -156,7 +156,7 @@ exit 1''')
                        r'{"ignoredDevice\u0053erials":["fixture-phone"]}', '{'):
             with self.subTest(policy=policy), tempfile.TemporaryDirectory() as directory:
                 root = Path(directory)
-                config = root / '.config/PhoneBox/config.json'
+                config = root / '.config/StreamDeckFuerArme/config.json'
                 config.parent.mkdir(parents=True)
                 config.write_text(policy, encoding='utf-8')
                 result = self.install('valid', root)
@@ -170,9 +170,9 @@ exit 1''')
             root = Path(directory)
             result = self.install('valid', root, port='saved=8765 port=8765 problem=in-use free=8767', up='8767')
             self.assertIn('Port 8765 is used by another program', result.stdout)
-            self.assertIn('Use port 8767 for PhoneBox instead?', result.stdout)
+            self.assertIn('Use port 8767 for Stream Deck fuer Arme instead?', result.stdout)
             self.assertEqual((root / 'saved-port').read_text(), '8767')
-            self.assertIn('PhoneBox is running: settings at http://127.0.0.1:8767', result.stdout)
+            self.assertIn('Stream Deck fuer Arme is running: settings at http://127.0.0.1:8767', result.stdout)
 
     def test_the_running_agent_on_the_saved_port_is_kept(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -180,7 +180,7 @@ exit 1''')
             result = self.install('valid', root, port='saved=8770 port=8770 problem=in-use free=8767', up='8770')
             self.assertNotIn('Use port', result.stdout)
             self.assertFalse((root / 'saved-port').exists())
-            self.assertIn('PhoneBox is running: settings at http://127.0.0.1:8770', result.stdout)
+            self.assertIn('Stream Deck fuer Arme is running: settings at http://127.0.0.1:8770', result.stdout)
 
     def test_another_program_that_answers_on_the_saved_port_keeps_the_conflict(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -189,17 +189,17 @@ exit 1''')
             result = self.install('valid', root, port='saved=8770 port=8770 problem=in-use free=8767', up='8770 8767',
                                   other='8770')
             self.assertIn('Port 8770 is used by another program', result.stdout)
-            self.assertIn('Use port 8767 for PhoneBox instead?', result.stdout)
+            self.assertIn('Use port 8767 for Stream Deck fuer Arme instead?', result.stdout)
             self.assertEqual((root / 'saved-port').read_text(), '8767')
-            self.assertIn('PhoneBox is running: settings at http://127.0.0.1:8767', result.stdout)
+            self.assertIn('Stream Deck fuer Arme is running: settings at http://127.0.0.1:8767', result.stdout)
 
     def test_another_program_on_the_port_is_not_taken_for_the_started_agent(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             result = self.install('valid', root, options=('--port', '8770'),
                                   port='saved=8770 port=8770 problem=in-use free=8767', up='8770', other='8770')
-            self.assertIn('PhoneBox will not start until it is free (--port 8770)', result.stdout)
-            self.assertNotIn('PhoneBox is running', result.stdout)
+            self.assertIn('Stream Deck fuer Arme will not start until it is free (--port 8770)', result.stdout)
+            self.assertNotIn('Stream Deck fuer Arme is running', result.stdout)
             self.assertIn('The agent did not answer', result.stdout)
 
     def test_port_option_is_asked_about_and_saved(self):
@@ -236,13 +236,13 @@ exit 1''')
             self.assertIn('The new agent did not say which port it uses (Could not write', result.stdout)
             self.assertIn('--port 8770 is not saved', result.stdout)
             self.assertFalse((root / 'saved-port').exists())
-            self.assertIn('PhoneBox is running: settings at http://127.0.0.1:8765', result.stdout)
+            self.assertIn('Stream Deck fuer Arme is running: settings at http://127.0.0.1:8765', result.stdout)
 
     def test_a_port_that_was_not_saved_keeps_the_saved_one(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             result = self.install('valid', root, port='saved=8765 port=8765 problem=in-use free=8767', up='', save='fail')
-            self.assertIn('Port 8767 was not saved: Port 8767 is the Wi-Fi port. PhoneBox stays on port 8765.', result.stdout)
+            self.assertIn('Port 8767 was not saved: Port 8767 is the Wi-Fi port. Stream Deck fuer Arme stays on port 8765.', result.stdout)
             self.assertIn('Its log:', result.stdout)
 
 
