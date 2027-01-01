@@ -7,7 +7,7 @@ const dashConfig = (options, homeAssistant = { url: null, token: null }) => ({ n
 
 async function open(page, url, options, homeAssistant) {
   await page.goto(url);
-  await page.evaluate((c) => { localStorage.clear(); localStorage.setItem('pb-demo-config', JSON.stringify(c)); }, dashConfig(options, homeAssistant));
+  await page.evaluate((c) => { localStorage.clear(); localStorage.setItem('ansicht', 'klassisch'); localStorage.setItem('pb-demo-config', JSON.stringify(c)); }, dashConfig(options, homeAssistant));
   await page.reload();
 }
 
@@ -128,7 +128,7 @@ test('a dashboard on a neighbouring page does not ask Home Assistant until its p
   const server = new URL(baseURL).origin;
   const asked = []; page.on('request', (r) => { if (r.url().endsWith('/manifest.json')) asked.push(r.url()); });
   await page.goto('/panel/');
-  await page.evaluate((c) => { localStorage.clear(); localStorage.setItem('pb-demo-config', JSON.stringify(c)); }, {
+  await page.evaluate((c) => { localStorage.clear(); localStorage.setItem('ansicht', 'klassisch'); localStorage.setItem('pb-demo-config', JSON.stringify(c)); }, {
     night: { enabled: false }, shortcuts: [], homeAssistant: { url: server, token: null }, pages: [
       { id: 'home', title: 'Home', enabled: true, widgets: [{ id: 'n', type: 'note', x: 0, y: 0, w: 6, h: 5, options: { text: 'Home' } }] },
       { id: 'ha', title: 'HA', enabled: true, widgets: [{ id: 'dash', type: 'hadash', x: 0, y: 0, w: 12, h: 6, options: { dashboard: 'desk-panel/home' } }] },

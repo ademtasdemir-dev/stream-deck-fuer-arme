@@ -13,7 +13,7 @@ async function open(page, options, current = { relative_humidity_2m: 78.4 }) {
   await page.route('https://api.open-meteo.com/**', (route) => { page.asked.push(route.request().url()); return route.fulfill({ json: FORECAST(current) }); });
   await page.goto('/panel/style.css');
   await page.evaluate((options) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({
       night: { enabled: false }, rules: [], shortcuts: [], display: { idleReturnSec: 0 },
       weather: { city: 'Testville', lat: 1.5, lon: 2.5, unit: 'celsius', model: '' },

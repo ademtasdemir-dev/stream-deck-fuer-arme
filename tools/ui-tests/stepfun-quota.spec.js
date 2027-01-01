@@ -15,7 +15,7 @@ const QUOTAS = {
 async function panel(page, options, shared, width = 12, quotas = QUOTAS) {
   await page.goto('/panel/style.css');
   await page.evaluate(({ options, shared, width }) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     const cfg = { night: { enabled: false }, rules: [], shortcuts: [], display: { idleReturnSec: 0 },
       pages: [{ id: 'p', title: 'P', widgets: [{ id: 'w', x: 0, y: 0, w: width, h: 6, type: 'quotas', options: { rotate: false, pageSize: 0, ...options } }] }] };
     if (shared !== undefined) cfg.codexBar = { providers: shared, rotate: false, pageSize: 0, rotateInterval: 8 };

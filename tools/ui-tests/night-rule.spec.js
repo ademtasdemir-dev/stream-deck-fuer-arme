@@ -233,7 +233,7 @@ test('a night screen turned off in the settings goes as soon as they arrive, not
   await page.clock.pauseAt(new Date('2026-01-01T03:00:00Z'));
   await page.goto('/panel/style.css');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, display: { language: 'en', idleReturnSec: 0 } }));
   });
   await page.goto('/panel/');

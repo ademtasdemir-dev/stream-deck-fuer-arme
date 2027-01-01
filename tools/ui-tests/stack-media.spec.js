@@ -5,7 +5,7 @@ async function layout(page, media, stack = {}) {
   await page.clock.install();
   await page.goto('/panel/style.css');
   await page.evaluate(({ media, stack }) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [], display: { language: 'en' }, pages: [{ id: 'test', title: 'Test', enabled: true,
       widgets: [{ id: 's', type: 'stack', x: 0, y: 0, w: 6, h: 4, options: { interval: 0, ...stack,
         widgets: [{ id: 'cpu', type: 'stat', options: { metric: 'cpu' } }, { id: 'm', type: 'media', options: { source: 'pc' }, ...media }, { id: 'c', type: 'clock' }] } }] }] }));
@@ -51,7 +51,7 @@ test('without the choice a playing card neither comes to the front nor stops the
 test('Settings offers the choice on a Now playing card and saves it', async ({ page }) => {
   await page.goto('/panel/style.css');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ display: { language: 'en' }, pages: [{ id: 'p', title: 'P', widgets: [{ id: 's', type: 'stack', x: 0, y: 0, w: 6, h: 4,
       options: { widgets: [{ id: 'm', type: 'media', options: {} }, { id: 'c', type: 'clock', options: {} }] } }] }] }));
   });

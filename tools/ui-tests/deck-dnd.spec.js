@@ -4,7 +4,7 @@ const { test, expect } = require('@playwright/test');
 test('a do-not-disturb binding shows on Focus profiles with its state and can be pressed', async ({ page }) => {
   await page.goto('/panel/style.css');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [],
       controls: { actions: [{ id: 'quiet', label: 'Quiet desk', kind: 'dnd', enabled: true }] },
       pages: [{ id: 'controls', title: 'Controls', widgets: [{ id: 'focus', type: 'focus-profile', x: 0, y: 0, w: 12, h: 6 }] }] }));

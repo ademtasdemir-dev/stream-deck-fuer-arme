@@ -5,7 +5,7 @@ const { test, expect } = require('@playwright/test');
 async function show(page, settings = {}) {
   await page.goto('/panel/style.css');
   await page.evaluate((settings) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [], ...settings,
       pages: [{ id: 'controls', title: 'Controls', widgets: [
         { id: 'privacy', type: 'mics-camera-off', x: 0, y: 0, w: 6, h: 6, options: {} },

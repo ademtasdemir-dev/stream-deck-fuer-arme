@@ -54,7 +54,7 @@ function stubApp(page) {
 async function open(page, state, { clear = false } = {}) {
   await page.goto('/panel/style.css');
   await page.evaluate(({ state, clear }) => {
-    if (clear) localStorage.clear();
+    if (clear) localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     for (const [k, v] of Object.entries(state)) {
       if (v === null) localStorage.removeItem(k);
       else localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v));

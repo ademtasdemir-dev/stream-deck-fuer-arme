@@ -13,7 +13,7 @@
     <Product>Stream Deck für Arme</Product>
     <Company>Stream Deck für Arme</Company>
     <Description>Stream Deck für Arme desktop agent: feeds the Stream Deck für Arme Android desk panel over USB or Wi-Fi.</Description>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
     <!-- a background app on a desktop: the Web SDK's server GC keeps a heap per core, gigabytes on a 10-core Mac (#1048) -->
     <ServerGarbageCollection>false</ServerGarbageCollection>
@@ -85,6 +85,7 @@
     <EmbeddedResource Include="..\..\android\app\src\main\assets\www\*.*" LogicalName="www/%(Filename)%(Extension)" />
     <EmbeddedResource Include="..\..\android\app\src\main\assets\www\widgets\**\*.*" LogicalName="www/widgets/$([System.String]::Copy('%(RecursiveDir)').Replace('\','/'))%(Filename)%(Extension)" />
     <EmbeddedResource Include="..\..\android\app\src\main\assets\www\fonts\*.*" LogicalName="www/fonts/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\..\android\app\src\main\assets\www\bilder\*.webp" LogicalName="www/bilder/%(Filename)%(Extension)" />
   </ItemGroup>
 
   <ItemGroup>

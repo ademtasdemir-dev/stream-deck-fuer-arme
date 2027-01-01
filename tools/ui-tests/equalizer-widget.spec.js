@@ -7,7 +7,7 @@ async function show(page, os, { control = true, language = 'en', on = false } = 
   await page.addInitScript(([os, on]) => { window.__demoOs = os; window.__demoEqOn = on; }, [os, on]);
   await page.goto('/panel/style.css');
   await page.evaluate(([control, language]) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [], display: { language },
       pages: [{ id: 'controls', title: 'Controls', widgets: [{ id: 'eq', type: 'equalizer', x: 0, y: 0, w: 12, h: 6, options: control ? { control: true } : {} }] }] }));
   }, [control, language]);

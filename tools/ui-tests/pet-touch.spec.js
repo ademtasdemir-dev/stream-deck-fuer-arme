@@ -9,7 +9,7 @@ const FULL = { ...QUIET, look: 'screen', tap: 'fullscreen' };
 async function layout(page, pages) {
   await page.goto('/panel/');
   await page.evaluate((pages) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [], pages }));
   }, pages);
   await page.reload();

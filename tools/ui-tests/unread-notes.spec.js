@@ -7,7 +7,7 @@ const inbox = (options = {}) => ({ id: 'n', type: 'inbox', x: 0, y: 0, w: 6, h: 
 async function open(page, options, notes) {
   await page.goto('/panel/style.css');
   await page.evaluate(([widget, notes]) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     if (notes) localStorage.setItem('notes', JSON.stringify(notes));
     localStorage.setItem('pb-demo-config', JSON.stringify({
       night: { enabled: false }, rules: [], shortcuts: [], display: { language: 'en', idleReturnSec: 0, notifySound: false },

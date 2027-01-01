@@ -49,7 +49,7 @@ for (const [scheme, theme] of [['light', 'white'], ['dark', 'default']]) {
     await page.emulateMedia({ colorScheme: scheme });
     await page.goto('/panel/style.css');
     await page.evaluate(() => {
-      localStorage.clear();
+      localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
       localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [], display: { idleReturnSec: 0, theme: 'system' },
         pages: [{ id: 'p', title: 'P', widgets: [{ id: 'note', type: 'note', x: 0, y: 0, w: 6, h: 6, options: { text: 'Hi' } }] }] }));
     });
@@ -73,7 +73,7 @@ async function openPanel(page, { theme, media = 'dark', native, widgets }) {
     }, native);
   }
   await page.goto('/panel/style.css');
-  await page.evaluate((config) => { localStorage.clear(); localStorage.setItem('pb-demo-config', JSON.stringify(config)); }, {
+  await page.evaluate((config) => { localStorage.clear(); localStorage.setItem('ansicht', 'klassisch'); localStorage.setItem('pb-demo-config', JSON.stringify(config)); }, {
     night: { enabled: false }, shortcuts: [], display: { idleReturnSec: 0, theme },
     pages: [{ id: 'p', title: 'P', widgets: widgets || [{ id: 'note', type: 'note', x: 0, y: 0, w: 6, h: 6, options: { text: 'Hi' } }] }],
   });

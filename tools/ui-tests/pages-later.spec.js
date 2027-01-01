@@ -4,7 +4,7 @@ const { test, expect } = require('@playwright/test');
 async function open(page, extra = {}) {
   await page.goto('/panel/style.css');
   await page.evaluate((display) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, rules: [], shortcuts: [], display: { language: 'en', phoneCardEdit: true, ...display },
       pages: [1, 2, 3, 4, 5, 6].map((n) => ({ id: 'p' + n, title: 'P' + n, widgets: [{ id: 'c' + n, type: 'clock', x: 0, y: 0, w: 6, h: 4 }] })) }));
   }, extra);

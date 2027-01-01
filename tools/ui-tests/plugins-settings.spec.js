@@ -472,7 +472,7 @@ test('a placed plugin widget whose plugin is not announced to the phone says so,
   });
   await page.goto('/panel/');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, rules: [], shortcuts: [], display: { language: 'en' },
       pages: [{ id: 'one', title: 'One', widgets: [
         { id: 'a', type: 'plugin:weather-station:outdoor', x: 0, y: 0, w: 3, h: 2, options: {} },

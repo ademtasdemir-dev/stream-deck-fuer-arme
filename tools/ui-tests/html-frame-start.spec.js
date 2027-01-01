@@ -5,7 +5,7 @@ const { test, expect } = require('@playwright/test');
 test('a Custom HTML frame has the color scheme of an empty page until its own page is there', async ({ page }) => {
   await page.goto('/panel/style.css');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [], display: { idleReturnSec: 0 },
       pages: [{ id: 'p', title: 'P', widgets: [{ id: 'own', type: 'html', x: 0, y: 0, w: 6, h: 6, options: { html: '<p>Hello</p>' } }] }] }));
   });

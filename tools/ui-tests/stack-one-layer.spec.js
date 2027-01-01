@@ -7,7 +7,7 @@ async function layout(page, display = {}, stackAppearance = undefined) {
   await page.setViewportSize({ width: 900, height: 520 });
   await page.goto('/panel/style.css');
   await page.evaluate(({ display, stackAppearance }) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [], display,
       pages: [{ id: 'test', title: 'Test', enabled: true, widgets: [
         { id: 's', type: 'stack', x: 0, y: 0, w: 4, h: 3,
@@ -99,7 +99,7 @@ for (const theme of ['dark', 'white']) {
       await page.setViewportSize({ width: 900, height: 520 });
       await page.goto('/panel/style.css');
       await page.evaluate((theme) => {
-        localStorage.clear();
+        localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
         localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [], display: { theme },
           pages: [{ id: 'test', title: 'Test', enabled: true, widgets: [{ id: 's', type: 'stack', x: 0, y: 0, w: 4, h: 3,
             options: { interval: 0, widgets: [{ id: 'p', type: 'photos', options: { interval: 3600 } }, { id: 'c', type: 'clock' }] } }] }] }));

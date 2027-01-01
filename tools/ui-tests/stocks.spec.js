@@ -107,7 +107,7 @@ test('the market-names option shows the market-local name, and is off by default
 async function stocksConfig(page, widgets) {
   await page.goto('/panel/style.css');
   await page.evaluate((widgets) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({
       night: { enabled: false }, rules: [], shortcuts: [], display: { language: 'en' },
       pages: [{ id: 'markets', title: 'Markets', enabled: true, widgets }],

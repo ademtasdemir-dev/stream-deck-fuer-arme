@@ -4,7 +4,7 @@ const { test, expect } = require('@playwright/test');
 async function show(page, options = {}, { w = 12, h = 1 } = {}) {
   await page.goto('/panel/style.css');
   await page.evaluate(({ options, w, h }) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [],
       pages: [{ id: 'strip', title: 'Strip', widgets: [{ id: 'remote', type: 'media-remote', x: 0, y: 0, w, h, options }] }] }));
   }, { options, w, h });

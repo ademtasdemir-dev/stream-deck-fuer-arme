@@ -3,7 +3,7 @@ const { test, expect } = require('@playwright/test');
 async function show(page, view) {
   await page.goto('/panel/');
   await page.evaluate(view => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({
       night: { enabled: false }, rules: [], shortcuts: [], display: { language: 'en' },
       pages: [{ id: 'one', title: 'One', widgets: [{ id: 'tb', type: 'trello', x: 0, y: 0, w: 6, h: 5,
@@ -37,7 +37,7 @@ for (const [view, count] of [['today', 1], ['important', 1], ['planned', 3], ['c
 test('Microsoft reads wait for the board to come on screen', async ({ page }) => {
   await page.goto('/panel/');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({
       night: { enabled: false }, rules: [], shortcuts: [], display: { language: 'en', homePage: 'one' },
       pages: [

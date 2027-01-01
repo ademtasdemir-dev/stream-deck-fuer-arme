@@ -10,7 +10,7 @@ const loaded = (page) => page.evaluate(() => [...document.fonts].some((f) => f.f
 async function show(page, { display = {}, customFont, widgets = [] } = {}) {
   await page.goto('/panel/style.css');
   await page.evaluate(({ display, customFont, widgets }) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [], customFont,
       display: { idleReturnSec: 0, ...display },
       pages: [{ id: 'quiet', title: 'Quiet', widgets: [

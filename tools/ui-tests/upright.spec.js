@@ -15,7 +15,7 @@ const OWN = { ...AUTO, upright: true, widgets: [
 async function seed(page, pages) {
   await page.goto('/panel/style.css');
   await page.evaluate((pages) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-editor-screen', 'phone');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [],
       display: { idleReturnSec: 0 }, pages }));
@@ -199,7 +199,7 @@ const LAYOUTS = {
 async function seedWith(page, widgets, tabletRows) {
   await page.goto('/panel/style.css');
   await page.evaluate(({ widgets, tabletRows }) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-editor-screen', 'upright');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [],
       display: { idleReturnSec: 0, tabletRows }, pages: [{ id: 'p', title: 'P', enabled: true, widgets }] }));

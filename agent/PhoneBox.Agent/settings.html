@@ -8,6 +8,13 @@
 <link rel="icon" href="/favicon.ico">
 <script>
 // Apply the saved color scheme before the first paint so the page doesn't flash the wrong one.
+try {
+  // neue Oberfläche (studio.css, studio.js); beim ersten Mal dunkel wie Pad Studio
+  if (localStorage.getItem('ansicht') !== 'klassisch') {
+    document.documentElement.classList.add('studio');
+    if (!localStorage.getItem('st-design')) { localStorage.setItem('st-design', '1'); if (!localStorage.getItem('pb-color-scheme')) localStorage.setItem('pb-color-scheme', 'dark'); }
+  }
+} catch (_) { document.documentElement.classList.add('studio'); }
 try { const t = localStorage.getItem('pb-color-scheme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (_) {}
 </script>
 <style>
@@ -805,6 +812,7 @@ body.solo #general > h2, body.solo #general > .lead { display: none; }
 .usb-untrusted-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 6px 0; }
 .usb-untrusted-row b { flex: 1 1 220px; overflow-wrap: anywhere; font-weight: 600; }
 </style>
+<link rel="stylesheet" href="../panel/studio.css">
 </head>
 <body>
 <header id="hdr">
@@ -2483,6 +2491,7 @@ for (const { id, label } of window.PhoneBoxThemes.slice(1)) {
 <script src="../panel/locale-zz-dnd.js"></script>
 <script src="../panel/locale-zz-gauge-look.js"></script>
 <script src="../panel/locale-zz-theme-dotmatrix.js"></script>
+<script src="../panel/locale-zz-deutsch.js"></script>
 <script src="../panel/i18n.js"></script>
 <script src="../panel/translation-notes.js"></script>
 <script src="../panel/appearance.js"></script>
@@ -13960,5 +13969,7 @@ load();
 setInterval(loadInfo, 5000);
 $('ignoredDeviceSerials').addEventListener('input', renderIgnoredNames);
 </script>
+<script src="../panel/studio-daten.js"></script>
+<script src="../panel/studio.js"></script>
 </body>
 </html>

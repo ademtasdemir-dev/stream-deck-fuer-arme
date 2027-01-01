@@ -349,7 +349,7 @@ test('an agenda row opens its event on the computer only when the widget allows 
   });
   // off by default: no row is tappable and nothing is asked of the computer
   await page.goto('/panel/style.css');
-  await page.evaluate((c) => { localStorage.clear(); localStorage.setItem('pb-demo-config', c); }, config(false));
+  await page.evaluate((c) => { localStorage.clear(); localStorage.setItem('ansicht', 'klassisch'); localStorage.setItem('pb-demo-config', c); }, config(false));
   await page.goto('/panel/');
   await record();
   await expect(page.locator('.w-agenda .ag-row').first()).toBeVisible();

@@ -35,7 +35,7 @@ function attachErrorCollector(page) {
 async function show(page, display = {}, cpuAppearance, { pages, shortcuts = [], wallpaperRev } = {}) {
   await page.goto('/panel/style.css');
   await page.evaluate(({ display, pages, shortcuts, wallpaperRev }) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     const cfg = {
       night: { enabled: false },
       shortcuts,

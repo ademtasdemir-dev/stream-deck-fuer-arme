@@ -5,7 +5,7 @@ const { test, expect } = require('@playwright/test');
 async function open(page, hash, pictures) {
   await page.goto('/panel/style.css');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, rules: [], shortcuts: [], display: { idleReturnSec: 0 },
       pages: [{ id: 'bg', title: 'Background', enabled: true, photoBg: { enabled: true, dim: 45, blur: 0, source: 'image', cropX: 20, cropY: 50, cropZoom: 200 },
         widgets: [{ id: 'note', type: 'note', x: 0, y: 0, w: 6, h: 6, options: { text: 'Sample' } }] }] }));

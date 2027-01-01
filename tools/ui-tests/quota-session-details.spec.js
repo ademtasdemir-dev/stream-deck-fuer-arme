@@ -19,7 +19,7 @@ async function load(page, options) {
   await page.setViewportSize({ width: 780, height: 360 });
   await page.goto('/panel/style.css');
   await page.evaluate((o) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [], display: { idleReturnSec: 0 },
       pages: [{ id: 'q', title: 'Quotas', widgets: [{ id: 'q1', type: 'quotas', x: 0, y: 0, w: 12, h: 6, options: o }] }] }));
   }, options);

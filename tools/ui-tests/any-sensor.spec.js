@@ -6,7 +6,7 @@ const FAN = '/lpc/nct6798d/0/fan/1', TEMP = '/lpc/nct6798d/0/temperature/2';
 async function show(page, widgets, display = {}) {
   await page.goto('/panel/style.css');
   await page.evaluate(({ widgets, display }) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [], display: { language: 'en', ...display },
       pages: [{ id: 's', title: 'Sensors', widgets }] }));
   }, { widgets, display });
@@ -68,7 +68,7 @@ test('a chart draws a sensor beside another series', async ({ page }) => {
 const settings = async (page, sensor) => {
   await page.goto('/panel/style.css');
   await page.evaluate((sensor) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [], display: { language: 'en' },
       pages: [{ id: 's', title: 'Sensors', widgets: [{ id: 'a', type: 'stat', x: 0, y: 0, w: 3, h: 2, options: { metric: 'sensor', sensor } }] }] }));
   }, sensor);

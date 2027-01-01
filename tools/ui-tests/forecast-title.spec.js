@@ -13,7 +13,7 @@ async function open(page, w, max = DAYS.map(() => 14), display = {}) {
   await page.route('https://api.open-meteo.com/**', (route) => route.fulfill({ json: FORECAST(max) }));
   await page.goto('/panel/style.css');
   await page.evaluate(([w, display]) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({
       night: { enabled: false }, rules: [], shortcuts: [], display: { idleReturnSec: 0, ...display },
       weather: { city: 'Testville', lat: 1.5, lon: 2.5, unit: 'celsius', model: '' },

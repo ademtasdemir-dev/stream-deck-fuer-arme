@@ -23,7 +23,7 @@ const defaultPages = (cpuAppearance) => {
 async function show(page, display = {}, cpuAppearance, { pages, shortcuts = [] } = {}) {
   await page.goto('/panel/style.css');
   await page.evaluate(({ display, pages, shortcuts }) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts,
       display: { idleReturnSec: 0, theme: 'depth', ...display }, pages }));
   }, { display, pages: pages || defaultPages(cpuAppearance), shortcuts });

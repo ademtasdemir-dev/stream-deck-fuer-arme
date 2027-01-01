@@ -5,7 +5,7 @@ const { test, expect } = require('@playwright/test');
 async function show(page) {
   await page.goto('/panel/style.css');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [],
       pages: [{ id: 'controls', title: 'Controls', widgets: [{ id: 'mixer', type: 'audio-mixer', x: 0, y: 0, w: 12, h: 6, options: {} }] }] }));
   });

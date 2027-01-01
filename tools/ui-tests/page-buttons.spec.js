@@ -8,7 +8,7 @@ const note = (id) => ({ id: 'n' + id, type: 'note', x: 0, y: 2, w: 12, h: 4, opt
 async function show(p, pages) {
   await p.goto('/panel/style.css');
   await p.evaluate((pages) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({
       night: { enabled: false }, rules: [], shortcuts: [], pages,
       display: { idleReturnSec: 0, minDwellSec: 0, switchCountdownSec: 0 },

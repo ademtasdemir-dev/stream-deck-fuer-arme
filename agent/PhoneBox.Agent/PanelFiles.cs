@@ -4,12 +4,12 @@ namespace PhoneBox.Agent;
 
 /// <summary>The panel files the <c>/panel/</c> route serves for the live preview in the layout editor and for the browser
 /// panel (#41): the files at the top of the panel (index.html, main.js, style.css…, the web app manifest and its icons),
-/// the widget modules in <c>widgets/</c>, the scripts and styles in a widget family's folder there, and, in <c>fonts/</c>, only font files (the Terminal theme's). Anything else,
+/// the widget modules in <c>widgets/</c>, the scripts and styles in a widget family's folder there, and, in <c>fonts/</c>, only font files (the Terminal theme's), and the widget pictures of the settings page in <c>bilder/</c>. Anything else,
 /// <c>..</c> included, is not served.</summary>
 internal static class PanelFiles
 {
     private static readonly Regex Allowed = new(
-        @"^(?:[A-Za-z0-9_.-]+|widgets/[A-Za-z0-9_.-]+|widgets/[A-Za-z0-9_-]+/[A-Za-z0-9_-]+\.(?:js|css)|fonts/[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*\.(?:ttf|woff2))\z",
+        @"^(?:[A-Za-z0-9_.-]+|widgets/[A-Za-z0-9_.-]+|widgets/[A-Za-z0-9_-]+/[A-Za-z0-9_-]+\.(?:js|css)|bilder/[a-z0-9-]+\.webp|fonts/[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*\.(?:ttf|woff2))\z",
         RegexOptions.CultureInvariant);
 
     /// <summary>The content type to serve <paramref name="file"/> with, or null when the route must not serve it.</summary>
@@ -24,6 +24,7 @@ internal static class PanelFiles
             ".ttf" => "font/ttf",
             ".woff2" => "font/woff2",
             ".png" => "image/png",
+            ".webp" => "image/webp",
             ".webmanifest" => "application/manifest+json",
             _ => "application/octet-stream",
         };

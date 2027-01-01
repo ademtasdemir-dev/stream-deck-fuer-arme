@@ -10,7 +10,7 @@ const WIDGETS = [
 async function open(page, path, widgets = WIDGETS) {
   await page.goto('/panel/style.css');
   await page.evaluate((widgets) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({
       night: { enabled: false }, rules: [], shortcuts: [],
       display: { language: 'en', theme: 'default', idleReturnSec: 0 },

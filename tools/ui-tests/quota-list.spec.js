@@ -32,7 +32,7 @@ async function panel(page, type, options, quotas = QUOTAS) {
   await blockQuotas(page);
   await page.goto('/panel/style.css');
   await page.evaluate(({ type, options }) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, rules: [], shortcuts: [], display: { idleReturnSec: 0 },
       pages: [{ id: 'p', title: 'P', widgets: [{ id: 'w', x: 0, y: 0, w: 12, h: 6, type, options }] }] }));
   }, { type, options });

@@ -7,7 +7,7 @@ const { test, expect } = require('@playwright/test');
 test('the listen request names the widget as page/widget', async ({ page }) => {
   await page.goto('/panel/style.css');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [],
       pages: [{ id: 'deck', title: 'Deck', widgets: [{ id: 'ears', type: 'pc-listen', x: 0, y: 0, w: 6, h: 4, options: {} }] }] }));
   });
@@ -76,7 +76,7 @@ test('in the settings preview iframe the Listen button stays disabled and starts
   });
   await page.goto('/panel/style.css');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [],
       pages: [{ id: 'deck', title: 'Deck', widgets: [{ id: 'ears', type: 'pc-listen', x: 0, y: 0, w: 6, h: 4, options: {} }] }] }));
   });
@@ -123,7 +123,7 @@ async function showListenPages(page, deckOptions) {
   const listenPage = (id, options = {}) => ({ id, title: id, widgets: [{ id: 'ears', type: 'pc-listen', x: 0, y: 0, w: 6, h: 4, options }] });
   await page.goto('/panel/style.css');
   await page.evaluate((pages) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [],
       display: { idleReturnSec: 0, minDwellSec: 0, switchCountdownSec: 0 }, pages }));
   }, [listenPage('deck', deckOptions), listenPage('music')]);
@@ -237,7 +237,7 @@ test('by default (Keep playing off), switching pages still stops listening', asy
 test('by default, rotating the Listen card away in a Smart Stack stops listening', async ({ page }) => {
   await page.goto('/panel/style.css');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [],
       display: { idleReturnSec: 0, minDwellSec: 0, switchCountdownSec: 0 },
       pages: [{ id: 'deck', title: 'Deck', widgets: [{ id: 'stk', type: 'stack', x: 0, y: 0, w: 12, h: 6,
@@ -257,7 +257,7 @@ test('by default, rotating the Listen card away in a Smart Stack stops listening
 test('a media widget names itself to the agent and keeps an opaque listening sign on white e-ink', async ({ page }) => {
   await page.goto('/panel/style.css');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [],
       display: { theme: 'white', eInk: true, idleReturnSec: 0, minDwellSec: 0, switchCountdownSec: 0 },
       pages: [
@@ -286,7 +286,7 @@ test('a narrow media widget hides the volume row but keeps its Listen button', a
   await page.setViewportSize({ width: 592, height: 360 });
   await page.goto('/panel/style.css');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [],
       pages: [{ id: 'home', title: 'Home', widgets: [
         { id: 'clock', type: 'clock', x: 0, y: 0, w: 8, h: 4, options: {} },
@@ -390,7 +390,7 @@ test('a media widget with silenceSpeakers routes volume and mute to the phone wh
   });
   await page.goto('/panel/style.css');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [],
       pages: [{ id: 'deck', title: 'Deck', widgets: [
         { id: 'player', type: 'media', x: 0, y: 0, w: 8, h: 6, options: { listen: true, silenceSpeakers: true } },
@@ -451,7 +451,7 @@ test('Listen controls phone volume only while a stream is accepted, even with pa
   });
   await page.goto('/panel/style.css');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [], display: { volumeKeys: true },
       pages: [{ id: 'deck', title: 'Deck', widgets: [{ id: 'ears', type: 'pc-listen', x: 0, y: 0, w: 2, h: 2, options: {} }] }] }));
   });

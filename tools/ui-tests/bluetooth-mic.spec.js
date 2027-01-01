@@ -11,7 +11,7 @@ async function openPanel(page, phoneMic) {
   }, phoneMic);
   await page.goto('/panel/style.css');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, rules: [], shortcuts: [], display: { language: 'en' },
       pages: [{ id: 'one', title: 'One', enabled: true, widgets: [{ id: 'n', type: 'note', x: 0, y: 0, w: 6, h: 3, options: { text: 'loaded' } }] }] }));
   });

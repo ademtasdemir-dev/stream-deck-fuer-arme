@@ -6,7 +6,7 @@ const ARABIC = 'أغنية طويلة جدًا عن المطر والمدينة 
 
 async function open(page, w, h, language = 'en') {
   await page.goto('/panel/style.css');
-  await page.evaluate((cfg) => { localStorage.clear(); localStorage.setItem('pb-demo-config', JSON.stringify(cfg)); }, {
+  await page.evaluate((cfg) => { localStorage.clear(); localStorage.setItem('ansicht', 'klassisch'); localStorage.setItem('pb-demo-config', JSON.stringify(cfg)); }, {
     night: { enabled: false }, rules: [], shortcuts: [], display: { language, idleReturnSec: 0 },
     pages: [{ id: 'one', title: 'One', widgets: [{ id: 'm', type: 'media', x: 0, y: 0, w, h, options: {} }] }],
   });
@@ -69,7 +69,7 @@ test('the Control Deck\'s media remote does the same on its one line', async ({ 
     });
   });
   await page.goto('/panel/style.css');
-  await page.evaluate(() => { localStorage.clear(); localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, rules: [], shortcuts: [], display: { language: 'en', idleReturnSec: 0 },
+  await page.evaluate(() => { localStorage.clear(); localStorage.setItem('ansicht', 'klassisch'); localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, rules: [], shortcuts: [], display: { language: 'en', idleReturnSec: 0 },
     pages: [{ id: 'one', title: 'One', widgets: [{ id: 'r', type: 'media-remote', x: 0, y: 0, w: 5, h: 3, options: {} }] }] })); });
   await page.goto('/panel/');
   const track = page.locator('.w-media-remote .deck-track');

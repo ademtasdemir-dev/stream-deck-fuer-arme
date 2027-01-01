@@ -4,7 +4,7 @@ const { test, expect } = require('@playwright/test');
 async function show(page, display = {}) {
   await page.goto('/panel/style.css');
   await page.evaluate((display) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false },
       display: { idleReturnSec: 0, theme: 'tiles', ...display },
       pages: [{ id: 'a', title: 'A', widgets: [
@@ -118,7 +118,7 @@ test('by the sun: the place the phone reports comes before the saved city', asyn
 
 for (const themeMode of ['dark', 'light']) test(`the start button of the timer and a ticked box are easy to see: ${themeMode}`, async ({ page }) => {
   await page.goto('/panel/style.css');
-  await page.evaluate((themeMode) => { localStorage.clear(); localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, display: { idleReturnSec: 0, theme: 'tiles', themeMode },
+  await page.evaluate((themeMode) => { localStorage.clear(); localStorage.setItem('ansicht', 'klassisch'); localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, display: { idleReturnSec: 0, theme: 'tiles', themeMode },
     pages: [{ id: 'a', title: 'A', widgets: [{ id: 'p', type: 'pomodoro', x: 0, y: 0, w: 4, h: 6, options: {} }, { id: 'c', type: 'checklist', x: 4, y: 0, w: 4, h: 6, options: { items: 'One\nTwo' } }] }] })); }, themeMode);
   await page.goto('/panel/');
   await page.locator('.w-checklist .cl-i').first().click();
@@ -148,7 +148,7 @@ async function showKeys(page, theme = 'tiles', display = {}) {
   await page.setViewportSize({ width: 850, height: 410 });
   await page.goto('/panel/style.css');
   const at = (id, x, y, w, h) => ({ id: 'b' + x + y, type: 'button', x, y, w, h, options: { id } });
-  await page.evaluate((config) => { localStorage.clear(); localStorage.setItem('pb-demo-config', JSON.stringify(config)); }, {
+  await page.evaluate((config) => { localStorage.clear(); localStorage.setItem('ansicht', 'klassisch'); localStorage.setItem('pb-demo-config', JSON.stringify(config)); }, {
     night: { enabled: false }, shortcuts: KEYS, display: { idleReturnSec: 0, theme, ...display },
     pages: [{ id: 'a', title: 'A', widgets: [at('code', 0, 0, 3, 3), at('mute', 3, 0, 3, 3), at('none', 6, 0, 3, 3), at('code', 0, 3, 5, 1), at('code', 6, 3, 1, 1)] }],
   });

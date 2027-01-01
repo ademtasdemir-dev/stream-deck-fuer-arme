@@ -32,7 +32,7 @@ const activeDot = (page) => page.locator('#dots i').evaluateAll((dots) => dots.f
 test.beforeEach(async ({ page }) => {
   // every test starts from the demo's default layout
   await page.goto('/panel/');
-  await page.evaluate(() => { try { localStorage.clear(); } catch (_) {} });
+  await page.evaluate(() => { try { localStorage.clear(); localStorage.setItem('ansicht', 'klassisch'); } catch (_) {} });
 });
 
 test('the panel starts without errors and shows its pages', async ({ page }) => {
@@ -845,7 +845,7 @@ test('a gauge keeps its ring while the value does not change, and redraws it whe
 test('an empty CPU temperature tile names both Windows sensor sources in the panel\'s language (#1735)', async ({ page }) => {
   await page.goto('/panel/style.css');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [], display: { language: 'de' },
       pages: [{ id: 't', title: 'T', widgets: [{ id: 't', type: 'stat', x: 0, y: 0, w: 4, h: 2, options: { metric: 'cputemp' } }] }] }));
   });

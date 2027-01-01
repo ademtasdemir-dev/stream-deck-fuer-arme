@@ -6,7 +6,7 @@ const { test, expect } = require('@playwright/test');
 async function show(page, options = {}) {
   await page.goto('/panel/style.css');
   await page.evaluate((options) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({
       night: { enabled: false }, rules: [], shortcuts: [],
       pages: [{ id: 'games-page', title: 'Games', widgets: [{ id: 'games', type: 'games', x: 0, y: 0, w: 12, h: 6, options }] }],
@@ -59,7 +59,7 @@ test('a playing game shows its name, FPS, lows and session time', async ({ page 
 test('a narrow widget switches sections with tabs', async ({ page }) => {
   await page.goto('/panel/style.css');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({
       night: { enabled: false }, rules: [], shortcuts: [],
       pages: [{ id: 'games-page', title: 'Games', widgets: [{ id: 'games', type: 'games', x: 0, y: 0, w: 4, h: 6, options: {} }] }],
@@ -130,7 +130,7 @@ test('a pushed cover from an unknown host is never loaded, an approved one is', 
 test('a narrow idle widget shows the last session only on the Session tab', async ({ page }) => {
   await page.goto('/panel/style.css');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({
       night: { enabled: false }, rules: [], shortcuts: [],
       pages: [{ id: 'games-page', title: 'Games', widgets: [{ id: 'games', type: 'games', x: 0, y: 0, w: 4, h: 6, options: {} }] }],

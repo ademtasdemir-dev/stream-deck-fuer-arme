@@ -7,7 +7,7 @@ const pageConfig = (options) => ({ night: { enabled: false }, shortcuts: [],
 
 async function open(page, options) {
   await page.goto('/panel/');
-  await page.evaluate((c) => { localStorage.clear(); localStorage.setItem('pb-demo-config', JSON.stringify(c)); }, pageConfig(options));
+  await page.evaluate((c) => { localStorage.clear(); localStorage.setItem('ansicht', 'klassisch'); localStorage.setItem('pb-demo-config', JSON.stringify(c)); }, pageConfig(options));
   await page.reload();
 }
 
@@ -59,7 +59,7 @@ for (const exitFirst of [false, true]) {
     config.pages.push({ id: 'other', title: 'Other', enabled: true,
       widgets: [{ id: 'note', type: 'note', x: 0, y: 0, w: 12, h: 6, options: { text: 'Other page' } }] });
     await page.goto('/panel/');
-    await page.evaluate((c) => { localStorage.clear(); localStorage.setItem('pb-demo-config', JSON.stringify(c)); }, config);
+    await page.evaluate((c) => { localStorage.clear(); localStorage.setItem('ansicht', 'klassisch'); localStorage.setItem('pb-demo-config', JSON.stringify(c)); }, config);
     await page.reload();
     await expect(page.locator('#dots i')).toHaveCount(2);
     const playerSelector = `iframe[src="${address}"]`;
@@ -99,7 +99,7 @@ test('a panel resize does not destroy an active fullscreen web player', async ({
     });
   });
   await page.goto('/panel/');
-  await page.evaluate((c) => { localStorage.clear(); localStorage.setItem('pb-demo-config', JSON.stringify(c)); }, pageConfig({ url: address }));
+  await page.evaluate((c) => { localStorage.clear(); localStorage.setItem('ansicht', 'klassisch'); localStorage.setItem('pb-demo-config', JSON.stringify(c)); }, pageConfig({ url: address }));
   await page.reload();
   const frame = page.frameLocator(`iframe[src="${address}"]`);
   await frame.getByRole('button', { name: 'Full screen' }).click();

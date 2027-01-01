@@ -5,7 +5,7 @@ const { test, expect } = require('@playwright/test');
 async function show(page, type, options = {}) {
   await page.goto('/panel/style.css');
   await page.evaluate(({ type, options }) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [],
       pages: [{ id: 'controls', title: 'Controls', widgets: [{ id: 'privacy', type, x: 0, y: 0, w: 6, h: 6, options }] }] }));
   }, { type, options });
@@ -56,7 +56,7 @@ test('a microphone that was already muted is not this button\'s to open', async 
 test('the button and its answer are translated', async ({ page }) => {
   await page.goto('/panel/style.css');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [], display: { language: 'de' },
       pages: [{ id: 'controls', title: 'Controls', widgets: [{ id: 'privacy', type: 'panic-mute', x: 0, y: 0, w: 6, h: 6, options: {} }] }] }));
   });

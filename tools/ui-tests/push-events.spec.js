@@ -40,7 +40,7 @@ test('a break in the pushed-value version chain refetches the list', async ({ pa
 async function showPushWidgets(page, keys, style) {
   await page.goto('/panel/style.css');
   await page.evaluate(({ keys, style }) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({
       night: { enabled: false }, rules: [], shortcuts: [], display: { language: 'en', idleReturnSec: 0 },
       pages: [{ id: 'one', title: 'One', enabled: true, widgets: keys.map((key, i) => (
@@ -242,7 +242,7 @@ test('a pushed entry opens on the computer only when the widget allows it', asyn
   });
   // off by default: no row is tappable and nothing is asked of the computer
   await page.goto('/panel/style.css');
-  await page.evaluate((c) => { localStorage.clear(); localStorage.setItem('pb-demo-config', c); }, config(false));
+  await page.evaluate((c) => { localStorage.clear(); localStorage.setItem('ansicht', 'klassisch'); localStorage.setItem('pb-demo-config', c); }, config(false));
   await page.goto('/panel/');
   await expect.poll(async () => page.evaluate(async () => (await import('/panel/main.js')).pushVersion)).not.toBeNull();
   await pushList();

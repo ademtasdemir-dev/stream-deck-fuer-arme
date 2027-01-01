@@ -6,7 +6,7 @@ const { test, expect } = require('@playwright/test');
 async function openPanel(page, widgets) {
   await page.goto('/panel/style.css');
   await page.evaluate((widgets) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({
       night: { enabled: false },
       rules: [],

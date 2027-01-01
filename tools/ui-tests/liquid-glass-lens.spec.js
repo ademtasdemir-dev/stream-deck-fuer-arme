@@ -13,7 +13,7 @@ const CARDS = [
 async function show(page, display = {}, widgets = CARDS, wallpaperRev) {
   await page.goto('/panel/style.css');
   await page.evaluate(({ display, widgets, wallpaperRev }) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({
       night: { enabled: false }, display: { idleReturnSec: 0, theme: 'liquid-glass', artTint: false, ...display },
       pages: ['one', 'two', 'three', 'four'].map((id) => ({ id, title: id, widgets: widgets.map((w) => ({ ...w, id: id + w.id })) })), ...(wallpaperRev ? { wallpaperRev } : {}),

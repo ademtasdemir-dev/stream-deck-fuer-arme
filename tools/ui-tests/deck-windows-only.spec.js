@@ -9,7 +9,7 @@ async function show(page, type, os, pulse = false, options = {}) {
   await page.addInitScript(([os, pulse]) => { window.__demoOs = os; window.__demoPulse = pulse; }, [os, pulse]);
   await page.goto('/panel/style.css');
   await page.evaluate(([type, options]) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [],
       pages: [{ id: 'controls', title: 'Controls', widgets: [{ id: 'control', type, x: 0, y: 0, w: 12, h: 6, options }] }] }));
   }, [type, options]);

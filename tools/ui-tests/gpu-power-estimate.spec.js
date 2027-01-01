@@ -4,7 +4,7 @@ const { test, expect } = require('@playwright/test');
 test('the estimate is text only, and never replaces a reading', async ({ page }) => {
   await page.goto('/panel/style.css');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, rules: [], shortcuts: [], display: { language: 'en', idleReturnSec: 0 },
       pages: [{ id: 'p', title: 'P', widgets: [{ id: 'g', type: 'stat', x: 0, y: 0, w: 4, h: 3, options: { metric: 'gpu' } }, { id: 'w', type: 'stat', x: 4, y: 0, w: 4, h: 3, options: { metric: 'gpupower' } }] }] }));
   });

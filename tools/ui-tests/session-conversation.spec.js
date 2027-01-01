@@ -3,7 +3,7 @@ const { test, expect } = require('@playwright/test');
 async function layout(page, widgets, extra = {}) {
   await page.goto('/panel/style.css');
   await page.evaluate(({ widgets, extra }) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     // Widget interaction tests must not depend on the host's wall-clock night schedule.
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, ...extra, pages: [{ id: 'test', title: 'Test', enabled: true, widgets }], shortcuts: [] }));
   }, { widgets, extra });

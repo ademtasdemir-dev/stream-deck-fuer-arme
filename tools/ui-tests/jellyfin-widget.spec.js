@@ -12,7 +12,7 @@ const config = (widgets, jellyfin = server, language = 'en') => ({
 
 async function open(page, cfg, at = '/panel/') {
   await page.goto('/panel/');
-  await page.evaluate((c) => { localStorage.clear(); localStorage.setItem('pb-demo-config', JSON.stringify(c)); }, cfg);
+  await page.evaluate((c) => { localStorage.clear(); localStorage.setItem('ansicht', 'klassisch'); localStorage.setItem('pb-demo-config', JSON.stringify(c)); }, cfg);
   await page.goto(at);
   await page.reload();
 }

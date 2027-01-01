@@ -9,7 +9,7 @@ const NEXT_RULE = '/* dictation: a big microphone button'; // what followed the 
 async function styles(page, theme) {
   await page.goto('/panel/');
   await page.evaluate((theme) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     const numpad = (id, x, options) => ({ id, type: 'numpad', x, y: 0, w: 4, h: 5, options });
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, rules: [], shortcuts: [], display: { idleReturnSec: 0, theme },
       pages: [{ id: 'p', title: 'P', enabled: true, widgets: [numpad('on', 0, { control: true }), numpad('off', 4, {})] }] }));
@@ -52,7 +52,7 @@ for (const theme of THEMES) test(`the numpad looks the same as with its rules in
 test('the page overview shows the icon a widget brings itself', async ({ page }) => {
   await page.goto('/panel/');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, rules: [], shortcuts: [], display: { idleReturnSec: 0 },
       pages: [{ id: 'p', title: 'P', enabled: true, widgets: [{ id: 'n', type: 'numpad', x: 0, y: 0, w: 4, h: 5, options: {} }] }] }));
   });

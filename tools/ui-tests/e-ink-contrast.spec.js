@@ -14,7 +14,7 @@ const SHORTCUTS = [{ id: 'a', label: 'Editor', icon: '🧰', color: '#2dd4bf' },
 async function show(page, display) {
   await page.goto('/panel/style.css');
   await page.evaluate((config) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify(config));
   }, { night: { enabled: false }, shortcuts: SHORTCUTS, display: { idleReturnSec: 0, ...display }, pages: PAGES });
   await page.goto('/panel/');
@@ -71,7 +71,7 @@ test('high contrast draws black outlines without tints, and an approval card tha
 const leftovers = async (page, eInkContrast) => {
   await page.goto('/panel/style.css');
   await page.evaluate((display) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, display: { idleReturnSec: 0, ...display }, pages: [{ id: 'one', title: 'One', widgets: [
       { id: 'agenda', type: 'agenda', x: 0, y: 0, w: 4, h: 6 },
       { id: 'media', type: 'media', x: 4, y: 0, w: 4, h: 6 },

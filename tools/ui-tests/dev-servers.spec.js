@@ -11,7 +11,7 @@ const SERVERS = [
 async function show(page, options = {}) {
   await page.goto('/panel/style.css');
   await page.evaluate(({ options, actions }) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [], controls: { actions },
       pages: [{ id: 'dev', title: 'Dev', widgets: [{ id: 'servers', type: 'dev-servers', x: 0, y: 0, w: 12, h: 4, options }] }] }));
   }, { options, actions: SERVERS });

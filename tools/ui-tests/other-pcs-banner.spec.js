@@ -19,7 +19,7 @@ async function openPanel(page, { on = true } = {}) {
   });
   await page.goto('/panel/style.css');
   await page.evaluate((on) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({
       night: { enabled: false }, rules: [], shortcuts: [], display: { language: 'en', otherPcsAsking: on },
       pages: [{ id: 'one', title: 'One', enabled: true, widgets: [

@@ -5,7 +5,7 @@ const { test, expect } = require('@playwright/test');
 async function openRules(page, language, rules) {
   await page.goto('/panel/');
   await page.evaluate(async ({ language, rules }) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     const config = await (await fetch('/api/settings')).json();
     config.display.language = language;
     config.rules = rules;

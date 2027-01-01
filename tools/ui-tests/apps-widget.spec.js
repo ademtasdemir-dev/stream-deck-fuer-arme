@@ -9,7 +9,7 @@ async function show(page, options = {}) {
   }));
   await page.goto('/panel/style.css');
   await page.evaluate((options) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({
       night: { enabled: false }, rules: [], shortcuts: [],
       pages: [{ id: 'apps-page', title: 'Apps', widgets: [{ id: 'apps', type: 'apps', x: 0, y: 0, w: 12, h: 6, options }] }],

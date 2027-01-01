@@ -48,7 +48,7 @@ async function control(page, { width = 780, height = 360, native = false } = {})
   }, native);
   await page.goto('/panel/style.css');
   await page.evaluate((screen) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, rules: [], shortcuts: [],
       cameras: { ffmpeg: '', desktop: true, sources: [screen] },
       pages: [{ id: 'cams', title: 'Cams', enabled: true, widgets: [{ id: 'cam', type: 'camera', x: 0, y: 0, w: 6, h: 4,

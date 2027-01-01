@@ -10,7 +10,7 @@ async function open(page, pages) {
     return route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><rect width="256" height="256" fill="#287bca"/></svg>' }); });
   await page.clock.install();
   await page.goto('/panel/style.css');
-  await page.evaluate((pages) => { localStorage.clear(); localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [], rules: [], pages })); },
+  await page.evaluate((pages) => { localStorage.clear(); localStorage.setItem('ansicht', 'klassisch'); localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [], rules: [], pages })); },
     pages || [{ id: 'radar', title: 'Radar', widgets: [{ id: 'r', type: 'rain-radar', x: 0, y: 0, w: 8, h: 6, options: {} }] }]);
   await page.goto('/panel/');
   return net;

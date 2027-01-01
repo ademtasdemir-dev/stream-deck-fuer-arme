@@ -65,7 +65,7 @@ async function widget(page, options, first = []) {
   });
   await page.goto('/panel/style.css');
   await page.evaluate(({ options, first }) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [], rules: [],
       pages: [...first, { id: 'one', title: 'One', widgets: [{ id: 'b', type: 'brightness', x: 0, y: 0, w: 6, h: 4, options }] }] }));
   }, { options, first });

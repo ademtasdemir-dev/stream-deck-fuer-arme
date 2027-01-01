@@ -5,7 +5,7 @@ async function show(page, display) {
   await page.clock.install({ time: new Date('2026-01-01T12:00:05Z') });
   await page.goto('/panel/style.css');
   await page.evaluate((display) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({
       night: { enabled: false }, rules: [], shortcuts: [], display: { idleReturnSec: 0, ...display },
       pages: [

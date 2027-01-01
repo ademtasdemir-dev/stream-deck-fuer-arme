@@ -8,7 +8,7 @@ const config = (options = {}, { enabled = true, language = 'en', size = { w: 6, 
 });
 async function open(page, cfg, at = '/panel/', paired = 'on') {
   await page.goto('/panel/');
-  await page.evaluate(([c, p]) => { localStorage.clear(); localStorage.setItem('pb-demo-config', JSON.stringify(c)); localStorage.setItem('pb-demo-freebox', JSON.stringify(p)); }, [cfg, paired]);
+  await page.evaluate(([c, p]) => { localStorage.clear(); localStorage.setItem('ansicht', 'klassisch'); localStorage.setItem('pb-demo-config', JSON.stringify(c)); localStorage.setItem('pb-demo-freebox', JSON.stringify(p)); }, [cfg, paired]);
   await page.goto(at);
   await page.reload();
 }

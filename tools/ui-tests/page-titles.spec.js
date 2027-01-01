@@ -7,7 +7,7 @@ test('an unmarked page title stays as typed while a template title follows the l
   // the panel starts in zh-Hant, where "Clock" is a catalog word
   await page.goto('/panel/style.css');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({
       night: { enabled: false }, rules: [], shortcuts: [], display: { language: 'zh-Hant' },
       pages: [

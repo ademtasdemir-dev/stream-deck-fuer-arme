@@ -13,7 +13,7 @@ const widget = (repos, size = { w: 6, h: 6 }, options = {}) =>
 async function open(page, cfg) {
   await page.goto('/panel/');
   await page.evaluate((c) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify(c));
   }, cfg);
   await page.reload();

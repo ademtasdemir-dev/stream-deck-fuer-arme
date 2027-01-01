@@ -3,7 +3,7 @@ const { test, expect } = require('@playwright/test');
 async function openSettings(page) {
   await page.goto('/panel/style.css');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ display: { language: 'en', theme: 'default' }, pages: [], feeds: [] }));
   });
   await page.goto('/settings/#general');
@@ -99,7 +99,7 @@ test('importing bulk feeds through the modal preserves comma URLs and pipe title
 test('a feed moves up and down the list, and the buttons at the ends are off (#1967)', async ({ page }) => {
   await page.goto('/panel/style.css');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ display: { language: 'en', theme: 'default' }, pages: [], feeds: [
       { name: 'A', url: 'https://a.example/rss', category: 'News' },
       { name: 'B', url: 'https://b.example/rss', category: 'Tech' },
@@ -125,7 +125,7 @@ test('a feed moves up and down the list, and the buttons at the ends are off (#1
 test('a feed moved to either end keeps the keyboard on its row, and Add is off at 30 feeds', async ({ page }) => {
   await page.goto('/panel/style.css');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     const feeds = Array.from({ length: 30 }, (_, i) => ({ name: 'F' + i, url: `https://f${i}.example/rss`, category: '' }));
     localStorage.setItem('pb-demo-config', JSON.stringify({ display: { language: 'en', theme: 'default' }, pages: [], feeds }));
   });

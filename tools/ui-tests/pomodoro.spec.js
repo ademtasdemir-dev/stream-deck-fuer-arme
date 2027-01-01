@@ -11,7 +11,7 @@ async function show(page, options, state = null) {
   await page.clock.install({ time: NOON });
   await page.goto('/panel/style.css');
   await page.evaluate(({ options, state }) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({
       night: { enabled: false }, rules: [], shortcuts: [], display: { idleReturnSec: 0 },
       pages: [{ id: 'p', title: 'Focus', widgets: [{ id: 'pomo', type: 'pomodoro', x: 0, y: 0, w: 6, h: 6, options }] }],
@@ -205,7 +205,7 @@ test('the night screen keeps the chime silent, as it does the vibration', async 
   await page.clock.install({ time: NOON });
   await page.goto('/panel/style.css');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({
       night: { enabled: true, start: '11:00', end: '13:00' }, rules: [], shortcuts: [], display: { idleReturnSec: 0 },
       pages: [{ id: 'p', title: 'Focus', widgets: [{ id: 'pomo', type: 'pomodoro', x: 0, y: 0, w: 6, h: 6, options: { sound: true } }] }],
@@ -229,7 +229,7 @@ async function openWithExpiredStep(page, night) {
   await page.clock.install({ time: NOON });
   await page.goto('/panel/style.css');
   await page.evaluate((night) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({
       night: night ? { enabled: true, start: '11:00', end: '13:00' } : { enabled: false }, rules: [], shortcuts: [], display: { idleReturnSec: 0 },
       pages: [{ id: 'p', title: 'Focus', widgets: [{ id: 'pomo', type: 'pomodoro', x: 0, y: 0, w: 6, h: 6, options: { focus: 1, break: 1, sound: true } }] }],
@@ -321,7 +321,7 @@ test('Pomodoro widgets with the same sequence share one timer across pages, and 
   await page.clock.install({ time: NOON });
   await page.goto('/panel/style.css');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     const pomo = (id, options) => ({ id, type: 'pomodoro', x: 0, y: 0, w: 6, h: 6, options });
     localStorage.setItem('pb-demo-config', JSON.stringify({
       night: { enabled: false }, rules: [], shortcuts: [], display: { idleReturnSec: 0 },
@@ -403,7 +403,7 @@ test('a Pomodoro that waits for a tap and one that does not keep their own timer
   await page.clock.install({ time: NOON });
   await page.goto('/panel/style.css');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     const pomo = (id, x, options) => ({ id, type: 'pomodoro', x, y: 0, w: 6, h: 6, options });
     localStorage.setItem('pb-demo-config', JSON.stringify({
       night: { enabled: false }, rules: [], shortcuts: [], display: { idleReturnSec: 0 },

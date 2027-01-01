@@ -15,7 +15,7 @@ const config = (options = {}, mail = { enabled: true, accounts }, display = { la
 async function open(page, cfg) {
   await page.goto('/panel/');
   await page.evaluate((c) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify(c));
   }, cfg);
   await page.reload();
@@ -133,7 +133,7 @@ test('Settings: on a fresh load an unchanged account shows its saved password, n
   // the settings as the agent sends them, read by load() itself: the Mail rows are drawn before the page's baseline is taken
   const sent = config({}, { enabled: true, accounts: [{ name: 'Work', host: 'imap.example.test', port: 993, username: 'me@example.test', passwordSet: true }] });
   await page.goto('/panel/');
-  await page.evaluate((c) => { localStorage.clear(); localStorage.setItem('pb-demo-config', JSON.stringify(c)); }, sent);
+  await page.evaluate((c) => { localStorage.clear(); localStorage.setItem('ansicht', 'klassisch'); localStorage.setItem('pb-demo-config', JSON.stringify(c)); }, sent);
   await page.goto('/settings/');
   const row = page.locator('#mailAccounts .mail-account');
   await expect(row).toHaveCount(1);
@@ -218,7 +218,7 @@ test('how long ago a message came moves on without a new count', async ({ page }
 test('a card in a Smart Stack shows its own senders', async ({ page }) => {
   await page.goto('/panel/style.css');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [], rules: [], display: { language: 'en' }, mail: { enabled: true, accounts: [{ name: 'Work', host: 'x', username: 'u', folders: 'INBOX' }] },
       pages: [{ id: 'one', title: 'One', enabled: true, widgets: [{ id: 's', type: 'stack', x: 0, y: 0, w: 8, h: 4, options: { widgets: [{ id: 'm', type: 'mail', options: { latest: true, latestCount: 1 } }] } }] }] }));
   });

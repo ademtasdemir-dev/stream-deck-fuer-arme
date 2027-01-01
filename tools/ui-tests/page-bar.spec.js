@@ -10,7 +10,7 @@ async function show(page, display, clock = false) {
   if (clock) await page.clock.install();
   await page.goto('/panel/style.css');
   await page.evaluate(({ pages, display }) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, rules: [], shortcuts: [], pages,
       display: { idleReturnSec: 0, minDwellSec: 0, switchCountdownSec: 0, ...display } }));
   }, { pages: PAGES, display });

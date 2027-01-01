@@ -1,5 +1,14 @@
 # Änderungen
 
+## 1.1.0 (2027-01-01)
+
+- Neue Oberfläche am PC im Stil von LAGZERO Pad Studio: rote Reiter oben, Gerät groß in der Mitte, Seiten darunter, Speichern fest unten.
+- Alle 172 Widgets mit Bild, kurzer Erklärung und der Angabe, was beim Antippen passiert.
+- Beim Bearbeiten zeigt ein Live-Bild sofort, was eine Einstellung ändert.
+- Einstellungen mit viel mehr Abstand, jede mit Symbol und Erklärung.
+- Automatik mit Beispielen zum Anklicken und verständlichen Sätzen.
+- Hunderte deutsche Texte am PC und auf dem Gerät verbessert.
+
 ## 1.0.0 (2027-01-01)
 
 - Erste eigene Version auf Basis von PhoneBox 0.13.11.

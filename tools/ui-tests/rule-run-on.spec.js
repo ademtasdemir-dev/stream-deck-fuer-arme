@@ -6,7 +6,7 @@ const BISON = '3f9a1c0d7b2e', TABLET = 'c81e728d9d4c';
 async function openRules(page, rules, phones = []) {
   await page.goto('/panel/');
   await page.evaluate(async ({ rules, phones }) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     const config = await (await fetch('/api/settings')).json();
     config.rules = rules; config.phones = phones;
     localStorage.setItem('pb-demo-config', JSON.stringify(config));

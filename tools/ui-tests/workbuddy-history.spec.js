@@ -8,7 +8,7 @@ const { test, expect } = require('@playwright/test');
 async function load(page) {
   await page.goto('/panel/');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({
       night: { enabled: false }, rules: [], shortcuts: [], display: { language: 'en' },
       workBuddy: { sessions: true, showProgress: false },
@@ -426,7 +426,7 @@ test('a live-frame repaint keeps the focus on Load more', async ({ page }) => {
 test('workBuddyHistory option off hides the fold-out entirely', async ({ page }) => {
   await page.goto('/panel/');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({
       night: { enabled: false }, rules: [], shortcuts: [], display: { language: 'en' },
       workBuddy: { sessions: true, showProgress: false },

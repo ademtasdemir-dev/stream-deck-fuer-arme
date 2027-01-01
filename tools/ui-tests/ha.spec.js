@@ -6,7 +6,7 @@ const haConfig = (options, extra = {}) => ({ night: { enabled: false }, shortcut
 
 async function open(page, url, options, extra) {
   await page.goto(url);
-  await page.evaluate((c) => { localStorage.clear(); localStorage.setItem('pb-demo-config', JSON.stringify(c)); }, haConfig(options, extra));
+  await page.evaluate((c) => { localStorage.clear(); localStorage.setItem('ansicht', 'klassisch'); localStorage.setItem('pb-demo-config', JSON.stringify(c)); }, haConfig(options, extra));
   await page.reload();
 }
 

@@ -11,7 +11,7 @@ const page2 = () => ({ id: 'two', title: 'Two', enabled: true, widgets: [{ id: '
 async function open(page) {
   await page.goto('/panel/style.css');
   await page.evaluate((pages) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, rules: [], shortcuts: [], display: { idleReturnSec: 0, language: 'en' }, pages }));
   }, [page1(), page2()]);
   await page.goto('/panel/');

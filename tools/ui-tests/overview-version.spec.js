@@ -21,7 +21,7 @@ async function openOverview(page, { app = true, version, agent, language } = {})
   if (language) {
     await page.goto('/panel/style.css');
     await page.evaluate((l) => {
-      localStorage.clear();
+      localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
       localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, rules: [], shortcuts: [], display: { language: l },
         pages: [{ id: 'one', title: 'One', enabled: true, widgets: [] }] }));
     }, language);

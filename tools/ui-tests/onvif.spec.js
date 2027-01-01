@@ -5,7 +5,7 @@ const { test, expect } = require('@playwright/test');
 async function open(page, language) {
   await page.goto('/panel/style.css');
   await page.evaluate((language) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ pages: [], rules: [], shortcuts: [], display: language ? { language } : {}, cameras: { ffmpeg: '', sources: [] } }));
   }, language);
   await page.goto('/settings/#general');

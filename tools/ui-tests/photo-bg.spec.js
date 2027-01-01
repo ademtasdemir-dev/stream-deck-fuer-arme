@@ -9,7 +9,7 @@ const PAGE = (photoBg, id = 'bg') => ({ id, title: 'Background', enabled: true, 
 async function show(page, { pages } = {}) {
   await page.goto('/panel/style.css');
   await page.evaluate((pages) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, rules: [], shortcuts: [], display: { idleReturnSec: 0 }, pages }));
   }, pages);
   await page.goto('/panel/');

@@ -9,7 +9,7 @@ const note = (id, x, y, w, h) => ({ id, type: 'note', x, y, w, h, options: { tex
 async function show(page, widgets, { discord = { chat: true }, display = {}, more = [] } = {}) {
   await page.goto('/panel/');
   await page.evaluate(({ pages, discord, display }) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, rules: [], shortcuts: [], discord, display, pages }));
   }, { pages: [{ id: 'home', title: 'Home', enabled: true, widgets }, ...more], discord, display });
   await page.reload();
@@ -268,7 +268,7 @@ test('clear state is isolated per page when two pages reuse the same widget ID',
   });
   await page.goto('/panel/');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({
       night: { enabled: false }, rules: [], shortcuts: [], discord: { chat: false },
       pages: [

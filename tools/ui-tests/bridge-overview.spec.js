@@ -17,7 +17,7 @@ async function openPanel(page, { app = true, bridge } = {}) {
   }
   await page.goto('/panel/style.css');
   await page.evaluate((b) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({
       night: { enabled: false }, rules: [], shortcuts: [], display: { language: 'en' },
       ...(b === undefined ? {} : { bridge: b }),

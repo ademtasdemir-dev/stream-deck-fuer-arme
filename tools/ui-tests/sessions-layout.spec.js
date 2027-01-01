@@ -9,7 +9,7 @@ async function show(page, options) {
   await page.setViewportSize({ width: 780, height: 360 });
   await page.goto('/panel/');
   await page.evaluate((options) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({
       night: { enabled: false }, rules: [], shortcuts: [], display: { language: 'en' },
       pages: [{ id: 'one', title: 'One', widgets: [{ id: 's', type: 'sessions', x: 0, y: 0, w: 12, h: 6, options }] }],

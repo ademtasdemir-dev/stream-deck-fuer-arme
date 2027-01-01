@@ -3,7 +3,7 @@ const { test, expect } = require('@playwright/test');
 async function show(page, type, options = {}, { w = 12, h = 6, x = 0, y = 0, widgets = [] } = {}) {
   await page.goto('/panel/style.css');
   await page.evaluate(({ type, options, w, h, x, y, widgets }) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [],
       pages: [{ id: 'controls', title: 'Controls', widgets: [{ id: 'control', type, x, y, w, h, options }, ...widgets] }] }));
   }, { type, options, w, h, x, y, widgets });
@@ -649,7 +649,7 @@ test('a remote with no player chosen follows only the apps that count for Now pl
   const showOut = async (options) => {
     await page.goto('/panel/style.css');
     await page.evaluate((options) => {
-      localStorage.clear();
+      localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
       localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [], mediaApps: { mode: 'except', apps: ['Spotify.exe'] },
         pages: [{ id: 'controls', title: 'Controls', widgets: [{ id: 'control', type: 'media-remote', x: 0, y: 0, w: 12, h: 6, options }] }] }));
     }, options);
@@ -1282,7 +1282,7 @@ test('Plex queue shows the reason when the player plays from another server',asy
 test('Plex playlists lists the configured Plex playlists',async({page})=>{
   await page.goto('/panel/style.css');
   await page.evaluate(()=>{
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config',JSON.stringify({night:{enabled:false},shortcuts:[],
       controls:{actions:[{id:'plex-chill',label:'Chill',kind:'plex-playlist',target:'12',enabled:true},{id:'plex-focus',label:'Focus',kind:'plex-playlist',target:'13',enabled:true},
         {id:'spotify-one',label:'Spotify one',kind:'playlist',target:'spotify:playlist:37i9dQZF1DX4WYpdgoIcn6',enabled:true}],profiles:[]},
@@ -1374,7 +1374,7 @@ for(const viewport of [{width:780,height:360},{width:360,height:780}]){
 test('radio cards ignore overlapping taps while a station toggle command is in flight', async ({ page }) => {
   await page.goto('/panel/');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({
       night: { enabled: false },
       shortcuts: [],
@@ -1491,7 +1491,7 @@ test('deckCommand discards an in-flight deckState request so stale data is not r
 test('meeting-status renders live on-air state and out-of-order work/push polls or cancelled volume drags do not regress', async ({ page }) => {
   await page.goto('/panel/style.css');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({
       night: { enabled: false }, rules: [], shortcuts: [],
       display: { language: 'en', idleReturnSec: 0 },
@@ -1628,7 +1628,7 @@ test('power buttons in a small widget do not lie on top of each other', async ({
   await page.setViewportSize({ width: 800, height: 360 });
   await page.goto('/panel/style.css');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [],
       pages: [{ id: 'controls', title: 'Controls', widgets: [{ id: 'control', type: 'power-controls', x: 0, y: 0, w: 3, h: 2, options: {} }] }] }));
   });
@@ -1652,7 +1652,7 @@ test.describe('power buttons under a finger', () => {
     await page.setViewportSize({ width: 800, height: 360 });
     await page.goto('/panel/style.css');
     await page.evaluate(() => {
-      localStorage.clear();
+      localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
       localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [], controls: { allowPower: true },
         pages: [{ id: 'controls', title: 'Controls', widgets: [{ id: 'control', type: 'power-controls', x: 0, y: 0, w: 3, h: 2, options: {} }] }] }));
     });

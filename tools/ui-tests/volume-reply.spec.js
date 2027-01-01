@@ -5,7 +5,7 @@ const { test, expect } = require('@playwright/test');
 test('a done mute with no reading after it leaves Now playing\'s volume as it was', async ({ page }) => {
   await page.goto('/panel/style.css');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [],
       pages: [{ id: 'media', title: 'Media', widgets: [{ id: 'm', type: 'media', x: 0, y: 0, w: 8, h: 4, options: {} }] }] }));
   });

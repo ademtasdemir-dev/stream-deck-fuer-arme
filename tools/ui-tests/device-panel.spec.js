@@ -7,7 +7,7 @@ const headers = (page) => page.evaluate(async () => ({ ...(await import('/panel/
 async function load(page, url, config = {}) {
   await page.goto('/panel/style.css');
   await page.evaluate((config) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [],
       pages: [{ id: 'a', title: 'A', widgets: [] }, { id: 'b', title: 'B', widgets: [] }],
       ...config, display: { idleReturnSec: 0, ...(config.display || {}) } }));
@@ -52,7 +52,7 @@ test('the panel opens on the home page (#1017)', async ({ page }) => {
 test("the agent's home page wins over the cached one the app opened with (#1017)", async ({ page }) => {
   await page.goto('/panel/style.css');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     const pages = [{ id: 'a', title: 'A', widgets: [] }, { id: 'b', title: 'B', widgets: [] }];
     // what the panel kept from its last run names A; the agent now says B
     localStorage.setItem('cfg', JSON.stringify({ pages, shortcuts: [], night: { enabled: false }, homePage: 'a', display: { idleReturnSec: 0 } }));

@@ -7,7 +7,7 @@ const QUIET = { reactAi: false, reactPc: false, reactCi: false, reactMusic: fals
 async function layout(page, pages) {
   await page.goto('/panel/');
   await page.evaluate((pages) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [], pages }));
   }, pages);
   await page.reload();
@@ -418,7 +418,7 @@ for (const look of ['slime', 'screen']) {
     });
     await page.goto('/panel/style.css');
     await page.evaluate(([look, quiet]) => {
-      localStorage.clear();
+      localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
       localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [], rules: [], display: { language: 'en' },
         pages: [{ id: 'p', title: 'P', widgets: [{ id: 'w', type: 'pet', x: 0, y: 0, w: 6, h: 5, options: look === 'screen' ? { ...quiet, look } : quiet }] }] }));
     }, [look, QUIET]);

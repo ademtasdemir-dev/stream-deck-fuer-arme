@@ -11,7 +11,7 @@ async function show(page, { history = true, inStack = false, options = { focus: 
   await page.clock.install({ time: at });
   await page.goto('/panel/style.css');
   await page.evaluate(({ history, inStack, options, state, hist, language, stackCards, pageOn, fhH }) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     const widgets = [{ id: 'pomo', type: 'pomodoro', x: 0, y: 0, w: 5, h: 6, options }];
     if (history) {
       widgets.push(inStack

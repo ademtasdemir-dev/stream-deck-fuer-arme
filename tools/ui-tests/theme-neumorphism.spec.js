@@ -8,7 +8,7 @@ const LIGHT = 'rgb(57, 61, 68)';
 async function show(page, display = {}, widgetAppearance, extra = []) {
   await page.goto('/panel/style.css');
   await page.evaluate(({ display, widgetAppearance, extra }) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     const cpu = { id: 'cpu', type: 'stat', x: 0, y: 0, w: 4, h: 3, options: { metric: 'cpu' } };
     if (widgetAppearance) cpu.appearance = widgetAppearance;
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [],

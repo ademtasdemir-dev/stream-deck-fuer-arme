@@ -9,7 +9,7 @@ const config = () => ({
 async function open(page) {
   await page.goto('/panel/');
   await page.evaluate((c) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify(c));
   }, config());
   await page.reload();
@@ -233,7 +233,7 @@ test('a page without the widget never asks the agent for llama-swap data', async
   // D.llamaswap is set by loadLlamaSwap alone (the demo answers it as unavailable)
   const asked = () => page.evaluate(async () => !!(await import('/panel/main.js')).D.llamaswap);
   await page.goto('/panel/');
-  await page.evaluate((c) => { localStorage.clear(); localStorage.setItem('pb-demo-config', JSON.stringify(c)); },
+  await page.evaluate((c) => { localStorage.clear(); localStorage.setItem('ansicht', 'klassisch'); localStorage.setItem('pb-demo-config', JSON.stringify(c)); },
     { ...config(), pages: [{ id: 'one', title: 'One', widgets: [{ id: 'clock', type: 'clock', x: 0, y: 0, w: 4, h: 4, options: {} }] }] });
   await page.reload();
   await page.waitForTimeout(1200); // the boot asks (setOnline, then the config's first load) have their moment

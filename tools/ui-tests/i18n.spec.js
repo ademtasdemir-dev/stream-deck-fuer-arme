@@ -5,7 +5,7 @@ const { test, expect } = require('@playwright/test');
 async function show(page, widgets, display = { language: 'de' }) {
   await page.goto('/panel/');
   await page.evaluate(({ widgets, display }) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({
       night: { enabled: false }, rules: [], shortcuts: [],
       display,
@@ -361,7 +361,7 @@ test('translations preserve literal dollar tokens in session names', async ({ pa
 test('both settings language selectors stay in sync and Revert restores the saved language', async ({ page }) => {
   await page.goto('/panel/');
   await page.evaluate(async () => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     const config = await (await fetch('/api/settings')).json();
     config.display.language = 'en';
     config.controls.actions = [];
@@ -383,7 +383,7 @@ test('both settings language selectors stay in sync and Revert restores the save
 test('a widget title typed in Turkish uses Turkish capitals', async ({ page }) => {
   await page.goto('/panel/');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({
       night: { enabled: false }, rules: [], shortcuts: [],
       display: { language: 'tr' },
@@ -419,7 +419,7 @@ test('the saved Japanese preference reaches the settings and the phone panel', a
 test('Arabic pages still turn: the pager keeps scrolling left to right', async ({ page }) => {
   await page.goto('/panel/');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({
       night: { enabled: false }, rules: [], shortcuts: [],
       display: { language: 'ar' },

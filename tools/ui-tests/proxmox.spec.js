@@ -17,7 +17,7 @@ async function open(page, cfg, answer) {
     Object.defineProperty(window, 'fetch', { configurable: true, get: () => mine, set: (f) => { real = f; } });
   }, answer);
   await page.goto('/panel/style.css');
-  await page.evaluate((c) => { localStorage.clear(); localStorage.setItem('pb-demo-config', JSON.stringify(c)); }, cfg);
+  await page.evaluate((c) => { localStorage.clear(); localStorage.setItem('ansicht', 'klassisch'); localStorage.setItem('pb-demo-config', JSON.stringify(c)); }, cfg);
   await page.goto('/panel/');
 }
 const GB = 2 ** 30;

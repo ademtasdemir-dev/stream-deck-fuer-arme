@@ -4,7 +4,7 @@ const { test, expect } = require('@playwright/test');
 test('the title and the website are two conditions of their own, and either can be enough', async ({ page }) => {
   await page.goto('/panel/');
   await page.evaluate(async () => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     const config = await (await fetch('/api/settings')).json();
     config.display.language = 'en';
     config.rules = [{ id: 'nas', name: 'NAS', enabled: true, when: 'any', then: 'notify', whileActive: false,
@@ -25,7 +25,7 @@ test('the title and the website are two conditions of their own, and either can 
 test('what plays is a condition by title or artist', async ({ page }) => {
   await page.goto('/panel/');
   await page.evaluate(async () => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     const config = await (await fetch('/api/settings')).json();
     config.display.language = 'en';
     config.rules = [{ id: 'm', name: 'M', enabled: true, when: 'media-playing', then: 'notify', whileActive: false }];
@@ -42,7 +42,7 @@ test('what plays is a condition by title or artist', async ({ page }) => {
 test('the website condition is offered on Windows only, and a saved one stays', async ({ page }) => {
   await page.goto('/panel/');
   await page.evaluate(async () => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     const config = await (await fetch('/api/settings')).json();
     config.rules = [{ id: 'a', name: 'A', enabled: true, when: 'idle', value: 5, then: 'notify', whileActive: false },
       { id: 'b', name: 'B', enabled: true, when: 'url-in-front', match: 'example.com', then: 'notify', whileActive: false }];

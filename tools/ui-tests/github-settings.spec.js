@@ -15,6 +15,7 @@ for (const [scenario, github, expected, shownCount] of [
   test(`ordinary Settings save with ${scenario} GitHub selection`, async ({ page }) => {
     await page.goto('/settings/#general');
     await expect(page.locator('[data-bind="display.theme"]')).toBeVisible();
+    await page.waitForFunction(() => cfg !== null); // erst wenn die Einstellungen geladen sind
     await page.evaluate(({ scenario, github }) => {
       const original = window.fetch;
       window.fetch = (url, options) => {
@@ -51,6 +52,7 @@ for (const [scenario, github, expected, shownCount] of [
 test('saving another setting does not write github.hosts when boxes were not changed', async ({ page }) => {
   await page.goto('/settings/#general');
   await expect(page.locator('[data-bind="display.theme"]')).toBeVisible();
+  await page.waitForFunction(() => cfg !== null); // erst wenn die Einstellungen geladen sind
   await page.evaluate(() => {
     const original = window.fetch;
     window.fetch = (url, options) => {
@@ -77,6 +79,7 @@ test('saving another setting does not write github.hosts when boxes were not cha
 test('changing a box writes the checked hosts including a missing selected host', async ({ page }) => {
   await page.goto('/settings/#general');
   await expect(page.locator('[data-bind="display.theme"]')).toBeVisible();
+  await page.waitForFunction(() => cfg !== null); // erst wenn die Einstellungen geladen sind
   await page.evaluate(() => {
     const original = window.fetch;
     window.fetch = (url, options) => {

@@ -10,7 +10,7 @@ const config = (options = {}, computerTime = { enabled: true, idleMin: 5, ignore
 
 async function open(page, cfg, path = '/panel/') {
   await page.goto(path);
-  await page.evaluate((c) => { localStorage.clear(); localStorage.setItem('pb-demo-config', JSON.stringify(c)); }, cfg);
+  await page.evaluate((c) => { localStorage.clear(); localStorage.setItem('ansicht', 'klassisch'); localStorage.setItem('pb-demo-config', JSON.stringify(c)); }, cfg);
   await page.reload();
 }
 /** The widget with this answer (or status) from the agent instead of the demo's. */

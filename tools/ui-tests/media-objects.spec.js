@@ -5,7 +5,7 @@ const LOOKS = ['vinyl', 'ring', 'cassette'];
 async function open(page, look, w = 6, h = 3, { display = {}, options = {}, dir = '' } = {}) {
   await page.setViewportSize({ width: 900, height: 420 });
   await page.goto('/panel/style.css');
-  await page.evaluate((config) => { localStorage.clear(); localStorage.setItem('pb-demo-config', JSON.stringify(config)); }, {
+  await page.evaluate((config) => { localStorage.clear(); localStorage.setItem('ansicht', 'klassisch'); localStorage.setItem('pb-demo-config', JSON.stringify(config)); }, {
     night: { enabled: false }, rules: [], display: { idleReturnSec: 0, ...display },
     pages: [{ id: 'p', title: 'P', enabled: true, widgets: [{ id: 'w0', type: 'media', x: 0, y: 0, w, h, options: { look, ...options } }] },
       { id: 'q', title: 'Q', enabled: true, widgets: [{ id: 'n', type: 'note', x: 0, y: 0, w: 4, h: 3, options: { text: 'N' } }] }] });

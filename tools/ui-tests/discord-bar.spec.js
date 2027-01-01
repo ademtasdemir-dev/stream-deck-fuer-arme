@@ -9,7 +9,7 @@ const note = (id, x, y, w, h) => ({ id, type: 'note', x, y, w, h, options: { tex
 async function show(page, widgets, { discord = { screenShare: true, chat: true }, more = [] } = {}) {
   await page.goto('/panel/');
   await page.evaluate(({ pages, discord }) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, rules: [], shortcuts: [], discord, pages }));
   }, { pages: [{ id: 'home', title: 'Home', enabled: true, widgets }, ...more], discord });
   await page.reload();
@@ -70,7 +70,7 @@ test('a custom colour shows on every tile surface, not the surface\'s own backgr
 test('on the white theme a Theme tile bar draws its buttons in the theme\'s colours', async ({ page }) => {
   await page.goto('/panel/');
   await page.evaluate((widgets) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, rules: [], shortcuts: [], display: { theme: 'white' },
       discord: { screenShare: true, chat: true }, pages: [{ id: 'home', title: 'Home', enabled: true, widgets }] }));
   }, [bar('b', 0, 0, 12, 1, { backgroundMode: 'theme' })]);
@@ -95,7 +95,7 @@ test('on the white theme a Theme tile bar draws its buttons in the theme\'s colo
 async function themed(page, theme, widgets) {
   await page.goto('/panel/');
   await page.evaluate(({ widgets, theme }) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, rules: [], shortcuts: [], display: { theme },
       discord: { screenShare: true, chat: true }, pages: [{ id: 'home', title: 'Home', enabled: true, widgets }] }));
   }, { widgets, theme });

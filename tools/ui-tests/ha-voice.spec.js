@@ -114,7 +114,7 @@ async function layout(page, options, extraWidgets = [], size = { w: 12, h: 6 }, 
 
   await page.goto('/panel/');
   await page.evaluate(({ options, extraWidgets, size }) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({
       night: { enabled: false },
       display: { notifySpeak: true },

@@ -12,7 +12,7 @@ const list = (id, title, tasks = ['A task']) => ({ id, number: 1, title, done: 0
 async function open(page, { answer = null, cfg = config(), keep = false } = {}) {
   await page.goto('/panel/');
   await page.evaluate(([c, a, k]) => {
-    if (!k) localStorage.clear();
+    if (!k) localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify(c));
     if (a) localStorage.setItem('pb-demo-tasks', JSON.stringify(a)); else localStorage.removeItem('pb-demo-tasks');
   }, [cfg, answer, keep]);

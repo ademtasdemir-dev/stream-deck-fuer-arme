@@ -25,7 +25,7 @@ async function show(page, { counting = false, pages = ONE_PAGE } = {}) {
   }
   await page.goto('/panel/');
   await page.evaluate((pages) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, rules: [], shortcuts: [], pages }));
   }, pages);
   await page.reload();
@@ -130,7 +130,7 @@ test('push to talk without a key in Discord shows a warning', async ({ page }) =
 async function showWith(page, discord, widget) {
   await page.goto('/panel/');
   await page.evaluate(([discord, widget]) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, rules: [], shortcuts: [], discord,
       pages: [{ id: 'dc', title: 'Discord', enabled: true, widgets: [widget] }] }));
   }, [discord, widget]);
@@ -319,7 +319,7 @@ async function showShare(page, { screenShare = true, options = { control: true }
   }, answers);
   await page.goto('/panel/');
   await page.evaluate(([screenShare, options, allowControl]) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, rules: [], shortcuts: [], discord: { screenShare, allowControl },
       pages: [{ id: 'dc', title: 'Discord', enabled: true, widgets: [{ id: 'd', type: 'discord', x: 0, y: 0, w: 6, h: 5, options }] }] }));
   }, [screenShare, options, allowControl]);
@@ -461,7 +461,7 @@ async function showChat(page, { chat = true, options = { control: true }, answer
   }
   await page.goto('/panel/');
   await page.evaluate(([chat, options, allowControl, screenShare]) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, rules: [], shortcuts: [], discord: { chat, allowControl, screenShare },
       pages: [{ id: 'dc', title: 'Discord', enabled: true, widgets: [{ id: 'd', type: 'discord', x: 0, y: 0, w: 6, h: 5, options }] }] }));
   }, [chat, options, allowControl, screenShare]);
@@ -592,7 +592,7 @@ test('a large widget has larger buttons, names and avatars; a usual one keeps it
   const size = async (w, h) => {
     await page.goto('/panel/');
     await page.evaluate(([w, h]) => {
-      localStorage.clear();
+      localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
       localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, rules: [], shortcuts: [],
         pages: [{ id: 'dc', title: 'Discord', enabled: true, widgets: [{ id: 'd', type: 'discord', x: 0, y: 0, w, h, options: { control: true } }] }] }));
     }, [w, h]);

@@ -3,7 +3,7 @@ const { test, expect } = require('@playwright/test');
 async function openNote(page) {
   await page.goto('/panel/style.css');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({
       night: { enabled: false }, rules: [], shortcuts: [],
       display: { language: 'en' },
@@ -87,7 +87,7 @@ test('a Note save still reports a conflicting edit', async ({ page }) => {
 test('typing and Escape inside Note editor do not trigger global shortcuts and sibling Notes share cfgVersion', async ({ page }) => {
   await page.goto('/panel/style.css');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-version', '1');
     localStorage.setItem('pb-demo-config', JSON.stringify({
       night: { enabled: false }, rules: [], shortcuts: [],

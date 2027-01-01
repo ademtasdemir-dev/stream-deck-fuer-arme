@@ -14,7 +14,7 @@ async function setup(page, { on = true, widgets = WIDGETS, display = {} } = {}) 
   await page.clock.install({ time: new Date('2026-06-15T12:00:00') });
   await page.goto('/panel/style.css');
   await page.evaluate(({ on, widgets, display }) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-version', '1');
     localStorage.setItem('pb-demo-config', JSON.stringify({
       night: { enabled: false }, rules: [], shortcuts: [],
@@ -268,7 +268,7 @@ test('the first resize respects the catalog minimum', async ({ page }) => {
   await page.clock.install({ time: new Date('2026-06-15T12:00:00') });
   await page.goto('/panel/style.css');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-version', '1');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, rules: [], shortcuts: [],
       display: { language: 'en', idleReturnSec: 0, phoneCardEdit: true },

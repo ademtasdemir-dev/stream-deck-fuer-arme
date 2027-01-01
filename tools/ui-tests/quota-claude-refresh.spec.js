@@ -11,7 +11,7 @@ async function load(page, providers, { options = {}, w = 12, h = 6 } = {}) {
   await page.setViewportSize({ width: 780, height: 360 });
   await page.goto('/panel/style.css');
   await page.evaluate((widget) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [], display: { idleReturnSec: 0 },
       pages: [{ id: 'q', title: 'Quotas', widgets: [widget] }] }));
   }, { id: 'q1', type: 'quotas', x: 0, y: 0, w, h, options: { providers: ['claude', 'codex'], rotate: false, pageSize: 0, ...options } });

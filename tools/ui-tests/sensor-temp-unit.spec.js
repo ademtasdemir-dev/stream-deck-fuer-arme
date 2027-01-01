@@ -4,7 +4,7 @@ const { test, expect } = require('@playwright/test');
 async function show(page, weather, sensorTemperatureUnit) {
   await page.goto('/panel/style.css');
   await page.evaluate(({ weather, sensorTemperatureUnit }) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [], display: { sensorTemperatureUnit }, ...(weather ? { weather } : {}),
       pages: [{ id: 'temps', title: 'Temps', widgets: [
         { id: 't', type: 'stat', x: 0, y: 0, w: 3, h: 2, options: { metric: 'cputemp' } },

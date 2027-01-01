@@ -72,7 +72,7 @@ async function open(page, { pages = shippedPages(), language = 'en', local = {},
   await page.setViewportSize({ width, height: 1100 });
   await page.goto('/panel/style.css');
   await page.evaluate(({ pages, language, local, config }) => {
-    localStorage.clear(); sessionStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch'); sessionStorage.clear();
     for (const [k, v] of Object.entries(local)) localStorage.setItem(k, v);
     localStorage.setItem('pb-demo-config', JSON.stringify({ display: { language, theme: 'default', idleReturnSec: 0 }, pages, ...config }));
   }, { pages, language, local, config });
@@ -396,7 +396,7 @@ test('after a restart from General, Wi-Fi that stays off is said in General, not
 
 test('#resume=pair is read at the start, cleared, and the pairing codes open', async ({ page }) => {
   await page.goto('/panel/style.css');
-  await page.evaluate(() => { localStorage.clear(); sessionStorage.clear(); });
+  await page.evaluate(() => { localStorage.clear(); localStorage.setItem('ansicht', 'klassisch'); sessionStorage.clear(); });
   await page.goto('/settings/#resume=pair');
   await expect(page.locator('#modal .pair-qrs')).toBeVisible({ timeout: 15000 });
   // the fragment is gone, Pages is the section on (an unknown fragment would have turned every section off)

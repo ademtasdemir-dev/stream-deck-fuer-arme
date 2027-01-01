@@ -9,7 +9,7 @@ async function show(page, options = {}) {
   await page.setViewportSize({ width: 900, height: 1300 });
   await page.goto('/panel/style.css');
   await page.evaluate((options) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({
       night: { enabled: false }, shortcuts: [], display: { language: 'en', idleReturnSec: 0 },
       pages: [{ id: 'procs', title: 'Processes', enabled: true, widgets: [{ id: 'p', type: 'processes', x: 0, y: 0, w: 12, h: 6, options }] }],
@@ -84,7 +84,7 @@ test('Group by app also works for a Processes card inside a Smart Stack', async 
   await page.setViewportSize({ width: 900, height: 1300 });
   await page.goto('/panel/style.css');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({
       night: { enabled: false }, shortcuts: [], display: { language: 'en', idleReturnSec: 0 },
       pages: [{ id: 'procs', title: 'Processes', enabled: true, widgets: [{ id: 's', type: 'stack', x: 0, y: 0, w: 12, h: 6,
@@ -118,7 +118,7 @@ test('a Smart Stack card that allows ending processes still allows it next to a 
     ] }],
   });
   for (const [card, allowed] of [[{ enabled: true, options: { allowKill: true } }, true], [{ enabled: false, options: { allowKill: true } }, false]]) {
-    await page.evaluate((c) => { localStorage.clear(); localStorage.setItem('pb-demo-config', JSON.stringify(c)); }, config(card));
+    await page.evaluate((c) => { localStorage.clear(); localStorage.setItem('ansicht', 'klassisch'); localStorage.setItem('pb-demo-config', JSON.stringify(c)); }, config(card));
     await page.goto('/panel/');
     await page.locator('.tp-i').first().click();
     await expect(page.locator('#pSheet')).toBeVisible();
@@ -134,7 +134,7 @@ test('the settings box shows a hand-written kill value that is not true or false
   for (const [options, checked] of [[{}, true], [{ allowKill: 'false' }, false], [{ allowKill: true }, true]]) {
     await page.goto('/settings/#pages');
     await page.evaluate((o) => {
-      localStorage.clear();
+      localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
       localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [],
         pages: [{ id: 'procs', title: 'Processes', enabled: true, widgets: [{ id: 'p', type: 'processes', x: 0, y: 0, w: 12, h: 6, options: o }] }] }));
     }, options);

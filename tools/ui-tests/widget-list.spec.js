@@ -9,7 +9,7 @@ async function open(page, { pages = [PAGE], language = 'en', screen = 'phone', r
   await page.setViewportSize({ width: 1300, height: screen === 'upright' ? 3200 : 2000 });
   await page.goto('/panel/style.css');
   await page.evaluate(({ pages, language, screen, recent, display }) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-editor-screen', screen);
     if (recent) localStorage.setItem('pb-recent-widgets', JSON.stringify(recent));
     localStorage.setItem('pb-demo-config', JSON.stringify({ display: { language, theme: 'default', idleReturnSec: 0, ...display }, pages }));

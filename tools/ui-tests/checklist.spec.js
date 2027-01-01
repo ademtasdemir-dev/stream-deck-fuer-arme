@@ -5,7 +5,7 @@ const { test, expect } = require('@playwright/test');
 async function layout(page, widgets, extra = {}) {
   await page.goto('/panel/style.css');
   await page.evaluate(({ widgets, extra }) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, ...extra, pages: [{ id: 'test', title: 'Test', enabled: true, widgets }], shortcuts: [] }));
   }, { widgets, extra });
   await page.goto('/panel/');
@@ -37,7 +37,7 @@ test('two rows with the same text toggle on their own', async ({ page }) => {
 test('a list of done texts saved before the fix still means the same rows', async ({ page }) => {
   await page.goto('/panel/style.css');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, pages: [{ id: 'test', title: 'Test', enabled: true, widgets: [{ id: 'cl', type: 'checklist', x: 0, y: 0, w: 12, h: 6, options: { items: 'Stretch\nStretch\nWater the plants' } }] }], shortcuts: [] }));
     // saved by the old code, when done held the item texts
     localStorage.setItem('cl:test/cl', JSON.stringify({ day: new Date().toDateString(), done: ['Stretch', 'Water the plants'] }));

@@ -8,7 +8,7 @@ const html = (id, extra = {}) => ({ id, type: 'html', options: { html: `<p>${id}
 async function layout(page, cards, stack = {}) {
   await page.goto('/panel/style.css');
   await page.evaluate(({ cards, stack }) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [], pages: [{ id: 'test', title: 'Test', enabled: true,
       widgets: [{ id: 's', type: 'stack', x: 0, y: 0, w: 6, h: 4, options: { interval: 0, ...stack, widgets: cards } }] }] }));
   }, { cards, stack });
@@ -128,7 +128,7 @@ test('outside a stack the call does nothing', async ({ page }) => {
   const errors = []; page.on('pageerror', (e) => errors.push(String(e)));
   await page.goto('/panel/style.css');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [], pages: [{ id: 'test', title: 'Test', enabled: true,
       widgets: [{ id: 'h', type: 'html', x: 0, y: 0, w: 6, h: 4, options: { html: '<p>alone</p>' } }] }] }));
   });

@@ -4,7 +4,7 @@ const { test, expect } = require('@playwright/test');
 async function show(page, display = {}) {
   await page.goto('/panel/style.css');
   await page.evaluate((display) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [],
       display: { idleReturnSec: 0, theme: 'dotmatrix', ...display },
       pages: [{ id: 'theme', title: 'Theme', widgets: [
@@ -100,7 +100,7 @@ test('the Dot matrix theme draws multi-series charts as coloured lines over the 
 test('the Dot matrix theme shows matching dot swatches for a multi-series chart', async ({ page }) => {
   await page.goto('/panel/style.css');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [],
       display: { idleReturnSec: 0, theme: 'dotmatrix' },
       pages: [{ id: 'theme', title: 'Theme', widgets: [
@@ -146,7 +146,7 @@ test('the Dot matrix theme marks the newest sample rather than the column peak',
 test('the Dot matrix theme preserves chosen card surfaces and colours', async ({ page }) => {
   await page.goto('/panel/style.css');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [],
       display: { idleReturnSec: 0, theme: 'dotmatrix' },
       pages: [{ id: 'cards', title: 'Cards', widgets: [
@@ -166,7 +166,7 @@ test('the Dot matrix theme preserves chosen card surfaces and colours', async ({
 test('the Dot matrix theme gives a sub-page gauge its own mask id', async ({ page }) => {
   await page.goto('/panel/style.css');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false },
       shortcuts: [{ id: 'open-sub', label: 'Open', icon: '⚙️', color: '#6b7280', cmd: 'open.exe', subPage: 'sub' }],
       display: { idleReturnSec: 0, theme: 'dotmatrix' },
@@ -287,7 +287,7 @@ test('the Dot matrix theme draws gauges as dotted rings', async ({ page }) => {
 test('the Dot matrix theme keeps the Play icon apart from its disc', async ({ page }) => {
   await page.goto('/panel/style.css');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [],
       display: { idleReturnSec: 0, theme: 'dotmatrix' },
       pages: [{ id: 'm', title: 'M', widgets: [{ id: 'media', type: 'media', x: 0, y: 0, w: 6, h: 3, options: {} }] }] }));

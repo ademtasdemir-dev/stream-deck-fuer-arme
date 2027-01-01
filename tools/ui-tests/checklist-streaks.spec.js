@@ -7,7 +7,7 @@ async function open(page, options, state, display) {
   await page.clock.setFixedTime(NOON);
   await page.goto('/panel/style.css');
   await page.evaluate(({ options, state, display }) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, ...(display ? { display } : {}), pages: [{ id: 'test', title: 'Test', enabled: true, widgets: [{ id: 'cl', type: 'checklist', x: 0, y: 0, w: 12, h: 6, options }] }], shortcuts: [] }));
     if (state) localStorage.setItem('cl:test/cl', JSON.stringify(state));
   }, { options, state, display });
@@ -155,7 +155,7 @@ test('it works inside a Smart Stack', async ({ page }) => {
   await page.clock.setFixedTime(NOON);
   await page.goto('/panel/style.css');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, pages: [{ id: 'test', title: 'Test', enabled: true, widgets: [{ id: 'stk', type: 'stack', x: 0, y: 0, w: 6, h: 6, options: { interval: 0, widgets: [{ id: 'inner', type: 'checklist', enabled: true, options: { items: ['Walk'], streaks: true } }] } }] }], shortcuts: [] }));
   });
   await page.goto('/panel/');

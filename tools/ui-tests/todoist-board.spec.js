@@ -8,7 +8,7 @@ const config = (options = {}, language = 'en') => ({
 
 async function show(page, cfg, answer) {
   await page.goto('/panel/');
-  await page.evaluate((c) => { localStorage.clear(); localStorage.setItem('pb-demo-config', JSON.stringify(c)); }, cfg);
+  await page.evaluate((c) => { localStorage.clear(); localStorage.setItem('ansicht', 'klassisch'); localStorage.setItem('pb-demo-config', JSON.stringify(c)); }, cfg);
   await page.addInitScript((a) => {
     window.todoistCalls = [];
     let real = window.fetch;
@@ -213,7 +213,7 @@ test('Todoist widget options show for Todoist only and the token in Settings is 
 
 test('open failure during an in-flight refresh recovers without stale clobber or stuck polling', async ({ page }) => {
   await page.goto('/panel/');
-  await page.evaluate((c) => { localStorage.clear(); localStorage.setItem('pb-demo-config', JSON.stringify(c)); }, config({ openTodoist: true }));
+  await page.evaluate((c) => { localStorage.clear(); localStorage.setItem('ansicht', 'klassisch'); localStorage.setItem('pb-demo-config', JSON.stringify(c)); }, config({ openTodoist: true }));
   await page.addInitScript(() => {
     const json = (body, status = 200) => new Response(JSON.stringify(body), {
       status,

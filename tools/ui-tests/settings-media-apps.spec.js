@@ -6,7 +6,7 @@ const { test, expect } = require('@playwright/test');
 async function openCard(page, mediaApps) {
   await page.goto('/panel/style.css');
   await page.evaluate((m) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ display: { language: 'en', theme: 'default' }, pages: [], ...(m ? { mediaApps: m } : {}) }));
   }, mediaApps);
   await page.goto('/settings/#s/data/mediaArtwork');
@@ -68,7 +68,7 @@ test('the list stops at 40 apps', async ({ page }) => {
 test('a Now playing widget says next to Source which apps count, with the way to the card', async ({ page }) => {
   await page.goto('/panel/style.css');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ display: { language: 'en', theme: 'default' }, mediaApps: { mode: 'except', apps: ['chrome', 'MSEdge'] },
       pages: [{ id: 'p1', title: 'Music', enabled: true, widgets: [{ id: 'w1', type: 'media', x: 0, y: 0, w: 6, h: 4, options: { source: 'auto' } }] }] }));
   });

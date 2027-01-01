@@ -6,7 +6,7 @@ async function open(page, options, { second = false } = {}) {
   const deck = (id, o) => ({ id, title: id, widgets: [{ id: 'ears', type: 'pc-listen', x: 0, y: 0, w: 6, h: 4, options: o }] });
   await page.goto('/panel/style.css');
   await page.evaluate((pages) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, rules: [], shortcuts: [],
       display: { idleReturnSec: 0, minDwellSec: 0, switchCountdownSec: 0 }, pages }));
   }, second ? [deck('deck', options), deck('music', {})] : [deck('deck', options)]);

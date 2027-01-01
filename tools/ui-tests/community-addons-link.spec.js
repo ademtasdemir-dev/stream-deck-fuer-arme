@@ -7,7 +7,7 @@ const LIST = 'https://github.com/ersinkoc/phonebox/blob/main/docs/COMMUNITY-ADDO
 async function gallery(page, language = 'en') {
   await page.goto('/panel/style.css');
   await page.evaluate((language) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({
       night: { enabled: false }, rules: [], shortcuts: [], display: { language, theme: 'default', idleReturnSec: 0 },
       pages: [{ id: 'home', title: 'Home', widgets: [] }],

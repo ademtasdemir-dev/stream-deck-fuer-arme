@@ -3,7 +3,7 @@ const {test,expect}=require('@playwright/test');
 async function show(page, config={}) {
   await page.goto('/panel/style.css');
   await page.evaluate(config=>{
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config',JSON.stringify({night:{enabled:false},shortcuts:[],display:{idleReturnSec:0},
       pages:[{id:'appearance',title:'Appearance',widgets:[
         {id:'note',type:'note',x:0,y:0,w:6,h:6,options:{text:'Appearance sample'}},
@@ -233,7 +233,7 @@ test('desktop appearance preview applies unsaved changes and Save persists them'
 test('all catalog widgets and Smart Stack children accept the common flat style',async({page})=>{
   await page.goto('/panel/');
   const count=await page.evaluate(async()=>{
-    localStorage.clear();const catalog=await(await fetch('../widgets.json')).json();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');const catalog=await(await fetch('../widgets.json')).json();
     localStorage.setItem('pb-demo-config',JSON.stringify({night:{enabled:false},display:{idleReturnSec:0,appearance:{style:'flat',radius:0,padding:8}},shortcuts:[],
       pages:catalog.map(w=>({id:w.type,title:w.name,widgets:[{...w,id:w.type,x:0,y:0,options:Object.fromEntries((w.options||[]).map(o=>[o.key,o.default]))}]}))}));
     return catalog.length;
@@ -363,7 +363,7 @@ test('compact 4-limit quota percentage text scales with widget fontScale',async(
   };
   await page.goto('/panel/');
   await page.evaluate(()=>{
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config',JSON.stringify({
       night:{enabled:false},shortcuts:[],display:{idleReturnSec:0},
       pages:[{id:'q',title:'Quotas',widgets:[

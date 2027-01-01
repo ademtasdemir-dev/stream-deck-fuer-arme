@@ -15,7 +15,7 @@ async function open(page, weather = { city: 'Testville', lat: 1.5, lon: 2.5, uni
   await page.route('https://api.open-meteo.com/**', (route) => { page.weatherAsked++; return route.fulfill({ json: FORECAST }); });
   await page.goto('/panel/style.css');
   await page.evaluate(([weather, extra]) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({
       night: { enabled: false }, rules: [], shortcuts: [], weather, display: { idleReturnSec: 0 },
       pages: [{ id: 'one', title: 'One', widgets: [{ id: 'n1', type: 'note', x: 0, y: 0, w: 6, h: 6, options: { text: 'Page one' } }, ...extra] }],

@@ -19,7 +19,7 @@ async function layout(page, options, routes = {}) {
   });
   await page.goto('/panel/');
   await page.evaluate((options) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [], pages: [
       { id: 'p', title: 'P', enabled: true, widgets: [{ id: 'a', type: 'pet', x: 0, y: 0, w: 6, h: 6, options }] }] }));
   }, options);

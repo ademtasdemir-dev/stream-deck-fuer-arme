@@ -3,7 +3,7 @@ const { test, expect } = require('@playwright/test');
 async function layout(page, widgets, extra = {}) {
   await page.goto('/panel/style.css');
   await page.evaluate(({ widgets, extra }) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     // Widget interaction tests must not depend on the host's wall-clock night schedule.
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, ...extra, pages: [{ id: 'test', title: 'Test', enabled: true, widgets }], shortcuts: [] }));
   }, { widgets, extra });
@@ -138,7 +138,7 @@ test('compact GPU details keeps watts alongside a secondary temperature without 
 test('the memory widget selects one GPU VRAM while keeping RAM, swap and disks visible', async ({ page }) => {
   await page.goto('/panel/style.css');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     const widget = (type) => ({ id: type, type, x: 0, y: 0, w: 12, h: 6, options: {} });
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, pages: [
       { id: 'system', title: 'System', enabled: true, widgets: [widget('meters')] },

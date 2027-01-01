@@ -26,7 +26,7 @@ async function show(page, display = {}) {
   await installSimulatedInsets(page);
   await page.goto('/panel/style.css');
   await page.evaluate((d) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({
       night: { enabled: false },
       rules: [],

@@ -3,7 +3,7 @@ const { test, expect } = require('@playwright/test');
 
 async function open(page, options, w = 12, h = 6) {
   await page.goto('/panel/style.css');
-  await page.evaluate(([options, w, h]) => { localStorage.clear(); localStorage.setItem('pb-demo-config', JSON.stringify({
+  await page.evaluate(([options, w, h]) => { localStorage.clear(); localStorage.setItem('ansicht', 'klassisch'); localStorage.setItem('pb-demo-config', JSON.stringify({
     night: { enabled: false }, rules: [], shortcuts: [], display: { language: 'en' },
     pages: [{ id: 'gh', title: 'GitHub', enabled: true, widgets: [{ id: 'g', type: 'github', x: 0, y: 0, w, h, options }] }] })); }, [options, w, h]);
   await page.goto('/panel/');

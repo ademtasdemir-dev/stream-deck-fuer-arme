@@ -29,10 +29,13 @@ android {
         applicationId = "dev.ademtasdemir.streamdeckarm"
         minSdk = 21 // Android 5.0; see CONTRIBUTING.md before changing it
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
+
+    // Bilder und Oberfläche der Einstellungsseite braucht nur der PC, sie machen die App sonst unnötig groß
+    androidResources { ignoreAssetsPattern = "!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~:!<dir>bilder:!studio.css:!studio.js:!studio-daten.js" }
 
     signingConfigs {
         val storeFile = signingValue("PHONEBOX_STORE_FILE")

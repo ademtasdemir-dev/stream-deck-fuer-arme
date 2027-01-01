@@ -16,7 +16,7 @@ test.beforeEach(async ({ page }) => {
       workBuddy: { sessions: true, showProgress: true },
       pages: [{ id: 'one', title: 'One', widgets: [{ id: 's', type: 'sessions', x: 0, y: 0, w: 7, h: 6, options: {} }] }],
     });
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('cfg', config);
     localStorage.setItem('pb-demo-config', config);
   });

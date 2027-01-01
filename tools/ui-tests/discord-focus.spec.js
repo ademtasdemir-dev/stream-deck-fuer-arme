@@ -9,7 +9,7 @@ async function show(page, { options, size, discord = { screenShare: true, chat: 
   if (viewport) await page.setViewportSize(viewport);
   await page.goto('/panel/');
   await page.evaluate(({ pages, discord }) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, rules: [], shortcuts: [], discord, pages }));
   }, { pages: [{ id: 'dc', title: 'Discord', enabled: true, widgets: [widget(options, size)] }], discord });
   await page.reload();
@@ -18,7 +18,7 @@ async function show(page, { options, size, discord = { screenShare: true, chat: 
 test('a widget without a saved layout keeps the list layout', async ({ page }) => {
   await page.goto('/panel/');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, rules: [], shortcuts: [],
       pages: [{ id: 'dc', title: 'Discord', enabled: true, widgets: [{ id: 'd', type: 'discord', x: 0, y: 0, w: 6, h: 5, options: { control: true } }] }] }));
   });

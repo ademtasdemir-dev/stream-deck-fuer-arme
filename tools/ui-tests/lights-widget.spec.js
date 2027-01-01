@@ -9,7 +9,7 @@ const config = (options = {}, { lights = LIGHTS, language = 'en', size = { w: 5,
 });
 async function open(page, cfg, at = '/panel/') {
   await page.goto('/panel/');
-  await page.evaluate((c) => { localStorage.clear(); localStorage.setItem('pb-demo-config', JSON.stringify(c)); }, cfg);
+  await page.evaluate((c) => { localStorage.clear(); localStorage.setItem('ansicht', 'klassisch'); localStorage.setItem('pb-demo-config', JSON.stringify(c)); }, cfg);
   await page.goto(at);
   await page.reload();
 }

@@ -10,7 +10,7 @@ const PAGE = { id: 'tall', title: 'Tall', enabled: true, widgets: [
 async function seed(page, tabletRows) {
   await page.goto('/panel/style.css');
   await page.evaluate(({ PAGE, tabletRows }) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-editor-screen', 'phone');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [],
       display: { idleReturnSec: 0, tabletRows }, pages: [PAGE] }));

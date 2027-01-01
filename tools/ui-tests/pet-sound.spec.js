@@ -76,7 +76,7 @@ async function layout(page, options, night = { enabled: false }) {
   });
   await page.goto('/panel/');
   await page.evaluate(({ options, night }) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night, shortcuts: [],
       pages: [{ id: 'p', title: 'P', enabled: true, widgets: [{ id: 'pet', type: 'pet', x: 0, y: 0, w: 6, h: 6, options }] }] }));
   }, { options, night });
@@ -200,7 +200,7 @@ test('what started while it was on a far page is not said when it comes back', a
   await page.goto('/panel/');
   const empty = (id) => ({ id, title: id, enabled: true, widgets: [] });
   await page.evaluate((pages) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [], pages }));
   }, [{ id: 'p', title: 'P', enabled: true, widgets: [{ id: 'pet', type: 'pet', x: 0, y: 0, w: 6, h: 6,
     options: { ...QUIET, reactPc: true, cpuHigh: 100, sound: true } }] }, empty('two'), empty('three')]);

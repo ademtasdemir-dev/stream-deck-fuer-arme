@@ -19,7 +19,7 @@ async function open(page, [width, height], widgets, display = {}) {
   await page.setViewportSize({ width, height });
   await page.goto('/panel/style.css');
   await page.evaluate(({ widgets, display }) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({
       night: { enabled: false }, rules: [], shortcuts: [], display: { idleReturnSec: 0, ...display },
       weather: { city: 'Tallinn', lat: 59.44, lon: 24.75, unit: 'celsius', model: '' },

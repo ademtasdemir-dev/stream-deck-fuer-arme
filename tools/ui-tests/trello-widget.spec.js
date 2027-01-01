@@ -15,7 +15,7 @@ async function open(page, cfg) {
   await page.clock.setFixedTime(morning);
   await page.goto('/panel/');
   await page.evaluate((c) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify(c));
   }, cfg);
   await page.reload();

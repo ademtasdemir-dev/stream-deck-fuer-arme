@@ -10,7 +10,7 @@ async function strokes(page, options) {
   });
   await page.goto('/panel/style.css');
   await page.evaluate((options) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [], rules: [],
       pages: [{ id: 'one', title: 'One', widgets: [{ id: 'g', type: 'stat', x: 0, y: 0, w: 4, h: 3, options: { metric: 'gpu', ...options } }] }] }));
   }, options);

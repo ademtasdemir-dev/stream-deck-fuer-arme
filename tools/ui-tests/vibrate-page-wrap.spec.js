@@ -20,7 +20,7 @@ async function open(page, display = {}) {
   });
   await page.goto('/panel/style.css');
   await page.evaluate(({ pages, display }) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({
       night: { enabled: false }, rules: [], shortcuts: [], pages,
       display: { idleReturnSec: 0, ...display },

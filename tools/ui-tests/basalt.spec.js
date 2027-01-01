@@ -11,7 +11,7 @@ const config = () => ({
 async function open(page) {
   await page.goto('/panel/');
   await page.evaluate((c) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify(c));
   }, config());
   await page.reload();
@@ -89,12 +89,12 @@ test('a page without the widget never asks the agent for basalt data', async ({ 
   const withWidgets = (widgets) => ({ night: { enabled: false }, rules: [], shortcuts: [], display: { language: 'en' }, pages: [{ id: 'one', title: 'One', widgets }] });
   // the positive control: with the widget on the page the boot ask arrives (the demo does not serve it: offline)
   await page.goto('/panel/');
-  await page.evaluate((c) => { localStorage.clear(); localStorage.setItem('pb-demo-config', JSON.stringify(c)); }, withWidgets(config().pages[0].widgets));
+  await page.evaluate((c) => { localStorage.clear(); localStorage.setItem('ansicht', 'klassisch'); localStorage.setItem('pb-demo-config', JSON.stringify(c)); }, withWidgets(config().pages[0].widgets));
   await page.reload();
   await expect(page.locator('.bs-list .empty')).toHaveText('Basalt is offline.');
   expect(await asked()).toBe(true);
   // without it neither the boot nor a bridge refresh asks: every ask keeps the agent polling the engine
-  await page.evaluate((c) => { localStorage.clear(); localStorage.setItem('pb-demo-config', JSON.stringify(c)); }, withWidgets([{ id: 'clock', type: 'clock', x: 0, y: 0, w: 4, h: 4, options: {} }]));
+  await page.evaluate((c) => { localStorage.clear(); localStorage.setItem('ansicht', 'klassisch'); localStorage.setItem('pb-demo-config', JSON.stringify(c)); }, withWidgets([{ id: 'clock', type: 'clock', x: 0, y: 0, w: 4, h: 4, options: {} }]));
   await page.reload();
   await page.waitForTimeout(1200); // the boot asks (setOnline, then the config's first load) have their moment
   await page.evaluate(async () => { const { handleEvent } = await import('/panel/main.js'); handleEvent({ kind: 'refresh' }); });

@@ -42,7 +42,7 @@ test('no choice shows every input in OBS order, a choice filters and orders, and
 test('a choice of only missing names shows the message, in the panel language', async ({ page }) => {
   await page.goto('/panel/style.css');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [], display: { language: 'de' },
       pages: [{ id: 'controls', title: 'Controls', widgets: [
         { id: 'mix', type: 'obs-mixer', x: 0, y: 0, w: 6, h: 6, options: { sources: ['Not a real source'] } },

@@ -8,7 +8,7 @@ test.use({ viewport: { width: 806, height: 360 } });
 async function openOverview(page, language) {
   await page.goto('/panel/style.css');
   await page.evaluate((lang) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     const pages = Array.from({ length: 16 }, (_, i) => ({ id: 'p' + i, title: 'Page ' + (i + 1), enabled: true, widgets: [
       { id: 'n' + i, type: 'note', x: 0, y: 0, w: 6, h: 3, options: { text: 'x', color: '#fbbf24' } },
     ] }));

@@ -6,7 +6,7 @@ const config = (options = {}, language = 'en') => ({ night: { enabled: false }, 
 
 async function show(page, cfg, answer) {
   await page.goto('/panel/');
-  await page.evaluate((c) => { localStorage.clear(); localStorage.setItem('pb-demo-config', JSON.stringify(c)); }, cfg);
+  await page.evaluate((c) => { localStorage.clear(); localStorage.setItem('ansicht', 'klassisch'); localStorage.setItem('pb-demo-config', JSON.stringify(c)); }, cfg);
   // records what the panel asks the demo's agent, and can answer /linear itself
   await page.addInitScript((a) => {
     window.linearCalls = [];

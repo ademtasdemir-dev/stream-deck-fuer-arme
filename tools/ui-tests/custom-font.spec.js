@@ -10,7 +10,7 @@ const loaded = (page) => page.evaluate(() => [...document.fonts].some((f) => f.f
 async function show(page, config = {}) {
   await page.goto('/panel/style.css');
   await page.evaluate((config) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [],
       pages: [{ id: 'p', title: 'P', widgets: [
         { id: 'note', type: 'note', x: 0, y: 0, w: 6, h: 6, options: { text: 'Font sample' } },

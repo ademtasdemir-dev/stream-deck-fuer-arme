@@ -20,6 +20,8 @@ module.exports = defineConfig({
     baseURL: 'http://127.0.0.1:8781/',
     viewport: { width: 780, height: 360 },
     trace: 'retain-on-failure',
+    // die Tests des Originals kennen die alte Anordnung; die neue Oberfläche prüft studio.spec.js
+    storageState: { cookies: [], origins: [{ origin: 'http://127.0.0.1:8781', localStorage: [{ name: 'ansicht', value: 'klassisch' }] }] },
   },
   webServer: {
     command: `${python} "${path.join(root, 'tools', 'pages', 'build.py')}" "${site}" && ${python} "${path.join(__dirname, 'serve.py')}" "${site}" 8781`,

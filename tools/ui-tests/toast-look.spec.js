@@ -6,7 +6,7 @@ async function notify(page, display = {}, payload = { title: 'Build', text: 'don
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/panel/style.css');
   await page.evaluate((extra) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({
       night: { enabled: false }, rules: [], shortcuts: [],
       display: { idleReturnSec: 0, ...extra },

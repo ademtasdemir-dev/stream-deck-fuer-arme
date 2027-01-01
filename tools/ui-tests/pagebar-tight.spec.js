@@ -8,7 +8,7 @@ async function load(page, size, display = {}, pages = DEFAULT_PAGES) {
   await page.setViewportSize(size);
   await page.goto('/panel/style.css');
   await page.evaluate(([pages, display]) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [], pages,
       display: { idleReturnSec: 0, pageBar: 'bar', ...display } }));
   }, [pages, display]);

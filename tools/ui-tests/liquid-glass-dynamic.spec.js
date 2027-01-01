@@ -24,7 +24,7 @@ function collectErrors(page) {
 async function show(page, display = {}, widgets = CARDS, wallpaperRev) {
   await page.goto('/panel/style.css');
   await page.evaluate(({ display, widgets, wallpaperRev }) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({
       night: { enabled: false },
       display: { idleReturnSec: 0, theme: 'liquid-glass', artTint: false, ...display },
@@ -368,7 +368,7 @@ test('unified Liquid Glass covers AI Quotas (.q-card), Shortcuts (.key), Process
   const errors = collectErrors(page);
   await page.goto('/panel/style.css');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({
       night: { enabled: false },
       shortcuts: [
@@ -465,7 +465,7 @@ test('multi-page jump (0 -> 4 -> 0) rebuilds cache for visible page immediately 
   });
   await page.goto('/panel/style.css');
   await page.evaluate((pages) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({
       night: { enabled: false },
       display: { idleReturnSec: 0, theme: 'liquid-glass', artTint: false },

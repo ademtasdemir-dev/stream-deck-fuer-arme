@@ -374,7 +374,7 @@ test('the timers keep their tones: two beeps, or the rising notes when a sequenc
 test('Settings: a tone can be chosen and played only while its sound is on, and Play uses the unsaved choice', async ({ page }) => {
   await stubAudio(page);
   await page.goto('/panel/style.css');
-  await page.evaluate(() => { localStorage.clear(); localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [], rules: [],
+  await page.evaluate(() => { localStorage.clear(); localStorage.setItem('ansicht', 'klassisch'); localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [], rules: [],
     display: { notifySound: true, finishSoundVolume: 50 }, pages: [{ id: 'p', title: 'P', widgets: [] }] })); });
   await page.goto('/settings/#general');
   const tone = (sound) => page.locator(`#${sound}Tone`), playBtn = (sound) => page.locator(`#${sound}TonePlay`);
@@ -435,7 +435,7 @@ test('without Web Audio, each sound and Play stay quiet and the panel and settin
 
 test('the Sound box shows only on notify rules, and a tick is saved in the rule', async ({ page }) => {
   await page.goto('/panel/style.css');
-  await page.evaluate(() => { localStorage.clear(); localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [], display: {}, pages: [{ id: 'p', title: 'P', widgets: [] }],
+  await page.evaluate(() => { localStorage.clear(); localStorage.setItem('ansicht', 'klassisch'); localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [], display: {}, pages: [{ id: 'p', title: 'P', widgets: [] }],
     rules: [{ id: 'a', name: 'A', when: 'always', then: 'notify', text: 'x' }, { id: 'b', name: 'B', when: 'always', then: 'push', key: 'k' }] })); });
   await page.goto('/settings/#rules');
   const box = page.locator('.rule').getByRole('checkbox', { name: 'Sound', exact: true });
@@ -530,7 +530,7 @@ test('custom uploaded notification sound plays on the panel and falls back to th
 test('Settings allows uploading, previewing, and clearing a custom notification sound (#1339)', async ({ page }) => {
   await page.goto('/panel/style.css');
   await page.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({
       night: { enabled: false }, rules: [], shortcuts: [], pages: [{ id: 'p', title: 'P', widgets: [] }],
       display: { finishSound: true, approvalSound: false, notifySound: false, finishTone: 'rising' },

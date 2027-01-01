@@ -12,7 +12,7 @@ async function show(page, size, { width = 900, height = 500, card = CARD, displa
   await page.setViewportSize({ width, height });
   await page.goto('/panel/style.css');
   await page.evaluate(({ approvalTextSize, extra }) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('ansicht', 'klassisch');
     localStorage.setItem('pb-demo-config', JSON.stringify({
       night: { enabled: false }, rules: [], shortcuts: [],
       display: { idleReturnSec: 0, ...extra, ...(approvalTextSize == null ? {} : { approvalTextSize }) },
