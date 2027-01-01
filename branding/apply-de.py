@@ -5,6 +5,7 @@ import json, pathlib, re, sys
 H = pathlib.Path(__file__).resolve().parent; W = H.parent / 'android/app/src/main/assets/www'
 raw, strs = (json.load(open(p, encoding='utf-8')) for p in sys.argv[1:3])
 UI = {
+ 's.cd.connect': 'Spotify verbinden', 's.cd.disconnect': 'Spotify trennen', 's.cd.checkConn': 'Verbindung prüfen', 's.cd.connected': 'Verbunden', 's.cd.notConnected': 'Noch nicht verbunden', 's.cd.registerRedirect': 'Weiterleitungsadresse (Klick kopiert sie):', 's.cd.spotifyConn': 'Spotify verbinden (Warteschlange, Playlists, Favoriten)',
  's.wifi.lead': 'So verbindest du Handy oder Tablet ohne Kabel: Klick auf <b>Gerät per WLAN verbinden</b> und scanne den QR-Code in der App „Stream Deck für Arme“. Beide müssen im selben Netzwerk sein. Fragt Windows nach der Firewall, wähle „Zulassen“.',
  's.wifi.extraHostsHint': 'Nur nötig bei einem zweiten Router. Eine Adresse pro Zeile, höchstens 6.', 's.wifi.newKey': 'Alle WLAN-Geräte trennen', 's.wifi.saveThenRestart': 'Klick auf Speichern und danach oben auf Neu starten', 's.wifi.saveToTurnOff': 'Klick auf Speichern, um WLAN auszuschalten',
  's.wifi.restartToListen': 'Klick oben auf Neu starten, dann ist WLAN an', 's.wifi.restartFirst': 'WLAN ist gerade erst eingeschaltet. Klick zuerst oben auf Neu starten.', 's.wifi.turnOnFirst': 'Schalte zuerst „Verbindung ohne USB-Kabel erlauben“ ein, klick auf Speichern und danach auf Neu starten.',
@@ -50,6 +51,7 @@ UI = {
  's.guide.usbAllow': 'Das Gerät wartet: Tipp bei der Frage zum USB-Debugging auf „Zulassen“.', 's.guide.installing': 'Die App wird installiert. Bestätige es auf dem Gerät, falls es fragt.', 's.guide.lookDeck': 'Steuern',
 }
 PANEL = {
+ 'Connect Spotify in desktop settings': 'Am PC verbinden: Einstellungen › Steuern › Spotify verbinden',
  'Assign controls in the computer’s Control Deck settings': 'Erst am PC einrichten: Einstellungen › Steuerung', 'Assign radio streams in the computer’s Control Deck settings': 'Erst am PC Sender eintragen: Einstellungen › Steuerung',
  'ON AIR': 'ON AIR', 'Off air': 'Nicht auf Sendung', 'Soundboard': 'Soundboard', 'Loading…': 'Lädt …', 'Waiting…': 'Wartet …', 'Application mixer': 'Mixer', 'Application volume': 'Programm-Lautstärke', 'Device volume': 'Geräte-Lautstärke', 'Channel balance': 'Links und rechts',
  'Emergency mute': 'Alles stumm', 'Microphone selection': 'Mikrofon wählen', 'Output selection': 'Ausgabe wählen', 'Audio Devices': 'Audiogeräte', 'Audio devices': 'Audiogeräte', 'Push to talk': 'Sprechtaste', 'Audio profiles': 'Ton-Profile', 'Audio ducking': 'Leiser beim Sprechen', 'Audio levels': 'Pegel', 'Audio Routing': 'Ton verteilen',

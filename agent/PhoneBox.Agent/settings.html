@@ -257,6 +257,9 @@ button.pic-crop:hover { border-color: var(--accent); }
 .pair-steps li { counter-increment: s; position: relative; padding-left: 48px; display: flex; flex-direction: column; gap: 4px; min-height: 34px; }
 .pair-steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-weight: 700; color: #fff; background: #e11d2a; }
 .pair-steps span { color: var(--muted); font-size: 13.5px; line-height: 1.45; }
+.spotify-off { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--warn); color: var(--text); }
+.spotify-steps { margin: 14px 0 18px; }
+.spotify-steps a { color: var(--hi, #ff5a64); }
 .pair-qr { flex: 1 1 260px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
 .pair-qr img { width: min(260px, 100%); aspect-ratio: 1; background: #fff; border-radius: 12px; padding: 6px; }
 .pair-qr.expired img { opacity: .15; }
@@ -1054,6 +1057,7 @@ body.solo #general > h2, body.solo #general > .lead { display: none; }
       <!-- the id stays: the card's address (#s/data/mediaArtwork) and its search words ("artwork") are the ones it had -->
       <div class="card" data-area="data" id="mediaArtworkCard" data-keywords="artwork cover album art now playing media player apps follow ignore spotify browser lyrics lrc kodi libreelec sonos speaker">
         <h3 data-i18n="s.mediaApps.title">Now playing</h3>
+        <p class="hint spotify-off" hidden data-i18n="s.spotify.hidden">Spotify hides its music from Windows.</p>
         <div class="field">
           <label for="mediaAppsMode" data-i18n="s.mediaApps.mode">Apps on this computer</label>
           <select id="mediaAppsMode">
@@ -2456,6 +2460,7 @@ for (const { id, label } of window.PhoneBoxThemes.slice(1)) {
 <script src="../panel/locale-zz-media-look.js"></script>
 <script src="../panel/locale-zz-pair-code.js"></script>
 <script src="../panel/locale-zz-pair-scan.js"></script>
+<script src="../panel/locale-zz-spotify-hilfe.js"></script>
 <script src="../panel/locale-zz-usb-reconnect.js"></script>
 <script src="../panel/locale-zz-usb-trust.js"></script>
 <script src="../panel/locale-zz-processes-group.js"></script>
@@ -2805,6 +2810,12 @@ let cfgVersion = null; // version of the settings file this page loaded; a save 
 let pluginData = null; // Settings › Plugins: the agent's last list, { plugins, limits } (declared here: applyLanguageUi draws it)
 let pluginListSeq = 0; // drops superseded /api/plugins answers (data or failure) and lets Rescan win (#1669)
 let pluginBusy = false; // one plugin upload or change at a time
+let spotifyHidden = false; // Spotify läuft, meldet Windows aber nichts: dann zeigt jede Stelle mit .spotify-off den Hinweis
+async function checkSpotify() {
+  try { const r = await (await fetch('/api/spotify/local')).json(); spotifyHidden = !!(r.running && r.hidden); } catch (_) { }
+  for (const p of document.querySelectorAll('.spotify-off')) p.hidden = !spotifyHidden;
+}
+checkSpotify(); setInterval(() => { if (!document.hidden) checkSpotify(); }, 15000);
 let spotifyOpen = false; // the Spotify connection section stays open across the re-render a save does
 let selKey = 0;
 // the setup guide (see "the setup guide" below): declared here, with the other state, because the first render can run early
@@ -10210,8 +10221,10 @@ function renderControlSettings() {
   const spotify=h('details',{id:'spotifyConn',ontoggle:()=>{spotifyOpen=spotify.open;}},h('summary',{},t('s.cd.spotifyConn')));
   spotify.open=spotifyOpen;
   const redirect=`http://127.0.0.1:${location.port || '8765'}/api/controls/spotify/callback`;
-  const auth=h('p',{class:'hint'},t('s.cd.spotifyAuthHint'));
-  spotify.append(field(t('s.cd.clientId'),c,'spotifyClientId'),field(t('s.cd.deviceId'),c,'spotifyDevice'),auth,
+  const auth=h('ol',{class:'pair-steps spotify-steps'},...[1,2,3,4].map(n=>{const li=h('li',{}); li.append(h('b',{},t('s.spotify.do'+n)),h('span',{},t('s.spotify.do'+n+'Hint'))); return li;}));
+  auth.firstChild.append(h('a',{href:'https://developer.spotify.com/dashboard',target:'_blank',rel:'noopener'},'developer.spotify.com/dashboard'));
+  spotify.append(h('p',{class:'hint'},t('s.spotify.need')),h('p',{class:'hint spotify-off',hidden:!spotifyHidden},t('s.spotify.hidden')),auth);
+  spotify.append(field(t('s.cd.clientId'),c,'spotifyClientId'),field(t('s.cd.deviceId'),c,'spotifyDevice'),
     h('p',{class:'hint'},t('s.cd.registerRedirect')+' ',h('code',{class:'cmdline',id:'spotifyRedirect',title:t('s.wh.clickToCopy'),
       onclick:async(e)=>{
         // "Copied" only when it was; otherwise the address is selected, ready for Ctrl+C

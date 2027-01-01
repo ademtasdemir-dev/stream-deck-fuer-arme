@@ -177,7 +177,11 @@ function dotMatrixChart(canvas, g, w, hh, dpr, series) {
 }
 
 /** Draws series as area charts. series: [{ data, color, max }] */
+/** Eine Farbe als #rrggbb: das Design „Kacheln“ rechnet Farben als rgb(…), und daran lässt sich keine Deckkraft hängen. */
+const plainHex = (c) => { const m = /^rgba?\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)/.exec(c || ''); return m ? '#' + m.slice(1, 4).map((v) => (+v).toString(16).padStart(2, '0')).join('') : c; };
+
 export function chart(canvas, series, opts = {}) {
+  series = series.map((s) => ({ ...s, color: plainHex(s.color) }));
   const box = boxOf(canvas); // drawn with every state, between other widgets' updates
   if (!box[0]) return;
   const [g, w, hh, dpr] = sizeCanvas(canvas, box);

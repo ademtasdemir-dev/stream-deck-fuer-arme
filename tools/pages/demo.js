@@ -1745,6 +1745,7 @@
         return { name, state: folders.length || !errorKind ? 'ok' : 'error', errorKind, unread, folders, checked: now() - 30000, ...(latest ? { latest } : {}) };
       }) });
     }
+    if (path === '/api/spotify/local') return json({ running: true, hidden: location.search.includes('spotify-aus') });
     if (path === '/api/hwinfo' || path === '/api/hwinfo/list') {
       const s = Math.sin(now() / 9000), w = (v, k = 0.04) => Math.round(v * (1 + k * s + 0.02 * Math.sin(now() / 2100 + v)) * 10) / 10;
       const values = { cpuT: [w(61), '°C', 78], cpuL: [w(38), '%', 92], cpuK: [w(84), '%', 100], cpuW: [w(112), 'W', 187], cpuC: [w(5287, 0), 'MHz', 5387], cpuE: [w(2210), 'MHz', 4980], cpuM: [w(66), '°C', 84], cpuD: [0, 'Yes/No', 0], cpuP: [0, 'Yes/No', 0], vcore: [1.25, 'V', 1.34], cpuA: [w(74), 'A', 160],

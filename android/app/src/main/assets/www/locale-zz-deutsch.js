@@ -595,6 +595,13 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
    "Video: programs that switch to it": "Video: bei diesen Programmen"
   },
   "strings": {
+   "s.cd.connect": "Spotify verbinden",
+   "s.cd.disconnect": "Spotify trennen",
+   "s.cd.checkConn": "Verbindung prüfen",
+   "s.cd.connected": "Verbunden",
+   "s.cd.notConnected": "Noch nicht verbunden",
+   "s.cd.registerRedirect": "Weiterleitungsadresse (Klick kopiert sie):",
+   "s.cd.spotifyConn": "Spotify verbinden (Warteschlange, Playlists, Favoriten)",
    "s.wifi.lead": "So verbindest du Handy oder Tablet ohne Kabel: Klick auf <b>Gerät per WLAN verbinden</b> und scanne den QR-Code in der App „Stream Deck für Arme“. Beide müssen im selben Netzwerk sein. Fragt Windows nach der Firewall, wähle „Zulassen“.",
    "s.wifi.extraHostsHint": "Nur nötig bei einem zweiten Router. Eine Adresse pro Zeile, höchstens 6.",
    "s.wifi.newKey": "Alle WLAN-Geräte trennen",
@@ -799,6 +806,7 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
    "s.guide.lookDeck": "Steuern"
   },
   "panel": {
+   "Connect Spotify in desktop settings": "Am PC verbinden: Einstellungen › Steuern › Spotify verbinden",
    "Assign controls in the computer’s Control Deck settings": "Erst am PC einrichten: Einstellungen › Steuerung",
    "Assign radio streams in the computer’s Control Deck settings": "Erst am PC Sender eintragen: Einstellungen › Steuerung",
    "ON AIR": "ON AIR",

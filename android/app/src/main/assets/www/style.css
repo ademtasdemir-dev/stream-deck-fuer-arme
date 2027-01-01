@@ -5119,6 +5119,7 @@ body.controls-top #minBtn { bottom: auto; top: max(28px, calc(env(safe-area-inse
 .hw-warn .t-val { color: var(--warn); }
 .hw-bad .t-val { color: var(--err); }
 .hw-tile.hw-bad { border-color: var(--err); }
+.hw-temp .hw-balken i { background: var(--ok); }
 .hw-warn .hw-balken i { background: var(--warn); }
 .hw-bad .hw-balken i { background: var(--err); }
 @container (max-height: 88px) { .hw-bar .t-sub { display: none; } }

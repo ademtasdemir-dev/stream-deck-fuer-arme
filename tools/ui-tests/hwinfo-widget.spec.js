@@ -28,7 +28,7 @@ test('Zahlen und Einheiten stehen so da, wie man sie liest', async ({ page }) =>
 });
 
 test('rot über der Grenze, bei Minus darunter, und eine eigene Grenze geht vor', async ({ page }) => {
-  await open(page, tiles('cpuT', 'fps1', 'v12', { sensor: 'gpuL', warn: 15 }, { sensor: 'gpuL', warn: '' }), cells({ values: { cpuT: [97, '°C', 99], fps1: [41, 'FPS', 80], v12: [11.2, 'V', 12] } }));
+  await open(page, tiles('cpuT', 'fps1', 'v12', { sensor: 'gpuL', warn: 15 }, { sensor: 'gpuL', warn: '' }), cells({ values: { cpuT: [97, '°C', 99], fps: [160, 'FPS', 200], fps1: [41, 'FPS', 80], v12: [11.2, 'V', 12] } }));
   const w = page.locator('.w-hwtile');
   for (const i of [0, 1, 2, 3]) await expect(w.nth(i)).toHaveClass(/hw-bad/, { timeout: 8000 });
   await expect(w.nth(4)).not.toHaveClass(/hw-bad|hw-warn/);
@@ -84,3 +84,21 @@ for (const [name, size] of [['quer', { width: 915, height: 412 }], ['kleines Han
     }
     expect(errors).toEqual([]);
   });
+
+test('die Kacheln laufen in jedem Design ohne Fehler, mit Kurve', async ({ page }) => {
+  test.setTimeout(240000);
+  await page.goto('/settings/');
+  await page.waitForFunction(() => cfg !== null && document.querySelector('[data-bind="display.theme"]')?.options.length > 3);
+  const ids = await page.evaluate(() => [...document.querySelector('[data-bind="display.theme"]').options].map((o) => o.value));
+  expect(ids.length).toBeGreaterThan(8);
+  const errors = []; page.on('pageerror', (e) => errors.push(e.message));
+  await page.addInitScript((a) => { window.hwAnswer = a; }, cells());
+  for (const theme of ids) {
+    await page.evaluate(([theme, pages]) => localStorage.setItem('pb-demo-config', JSON.stringify({ display: { language: 'de', theme, idleReturnSec: 0 }, pages })), [theme, tiles('cpuT', 'gpuL', 'fps1', 'ssdR', 'ramP', 'gpuH')]);
+    await page.goto('/panel/');
+    await expect(page.locator('.w-hwtile .t-val').first()).not.toHaveText('—', { timeout: 9000 });
+    await page.waitForTimeout(2600); // zweite Messung: ab da wird die Kurve gezeichnet
+    expect(errors, theme).toEqual([]);
+    await expect(page.locator('body'), theme).not.toContainText('SyntaxError');
+  }
+});

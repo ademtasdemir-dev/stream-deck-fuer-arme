@@ -437,7 +437,8 @@ W.media = {
     // a cover that finishes loading after the media went idle (empty artKey) stays hidden, under the placeholder; after
     // the widget was taken away (destroy() empties artKey, and lets go of the colours of its cover) it does not colour
     // the page either
-    img.addEventListener('load', () => { if (!artKey) return; img.classList.add('on'); setArtColor(averageColor(img), img); });
+    let ctl = null, wideKey = ''; // wideKey: das Cover, das so breit wie ein Videobild ist
+    img.addEventListener('load', () => { if (!artKey) return; wideKey = img.naturalWidth >= img.naturalHeight * 1.3 ? artKey : ''; if (!!wideKey !== box.classList.contains('is-video')) ctl?.update('media'); img.classList.add('on'); setArtColor(averageColor(img), img); });
     // a cover that fails to load counts as none: the previous song's colours go too (after the album tint's wait)
     img.addEventListener('error', () => { img.classList.remove('on'); if (artKey) setArtColor(null); });
     const onPhoneSide = (sw = resolved(), m = sw.media) => !!m?.phone || source === 'phone' || sw.swapPhone;
@@ -934,7 +935,7 @@ W.media = {
       } catch (_) {}
     });
 
-    return {
+    return ctl = {
       update(kind) {
         const sw = resolved();
         const m = sw.media;
@@ -979,13 +980,14 @@ W.media = {
         renderPhonePlayers(sw, m);
         const canOpenArt = !!(m?.phone && m.pkg) || ((source === 'phone' || sw.swapPhone) && phoneMediaPlayers().some((p) => p.selected));
         artWrap.classList.toggle('art-openable', canOpenArt);
-        const isVideo = videoMode && !!(m && !m.idle && m.mediaKind === 'video' && !m.phone);
+        // Ein breites Bild ist ein Video (YouTube im Browser meldet sich als Musik): dann das Bild statt Kassette, Platte oder Ring
+        const isVideo = !!(m && !m.idle && !m.phone && ((videoMode && m.mediaKind === 'video') || (wideKey && wideKey === (m.artId ? `c:${m.artId}` : ''))));
         if (box.classList.contains('is-video') !== isVideo) {
           box.classList.toggle('is-video', isVideo);
           if (object) wearObject();
         }
         artWrap.classList.toggle('is-video-frame', isVideo);
-        videoPill.toggleAttribute('hidden', !isVideo);
+        videoPill.toggleAttribute('hidden', !(isVideo && videoMode));
         if (videoSkips) videoSkips.toggleAttribute('hidden', !isVideo);
         if (sourceApp !== m?.app) {
           sourceApp = m?.app;

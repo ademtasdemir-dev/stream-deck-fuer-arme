@@ -1,5 +1,12 @@
 # Änderungen
 
+## 1.2.1 (2027-01-01)
+
+- Fehlermeldung beim Zeichnen der Kurven im Design „Kacheln“ behoben.
+- Balken bei Temperaturen sind grün und werden erst bei Hitze gelb oder rot. FPS werden nur rot, wenn wirklich ein Spiel läuft.
+- Bei YouTube und anderen Videos zeigt der Player das Videobild statt Kassette, Schallplatte oder Ring.
+- Spotify: Hinweis, wenn Spotify seine Musik vor Windows versteckt, und eine klare Anleitung zum Verbinden.
+
 ## 1.2.0 (2027-01-01)
 
 - Alle HWiNFO-Anzeigen aus LAGZERO Studio, im Design von Stream Deck für Arme.

@@ -112,3 +112,25 @@ for (const theme of ['default', 'white', 'instrument', 'terminal', 'neumorphism'
   expect(foot.blend).toBe('normal');
   expect(foot.top).toBeGreaterThan(0.7);
 });
+
+// YouTube im Browser meldet sich als Musik: das breite Bild verrät das Video
+const paint = (card, w, h) => card.locator('img.art').evaluate((img, [w, h]) => new Promise((done) => {
+  const c = Object.assign(document.createElement('canvas'), { width: w, height: h }), g = c.getContext('2d'), f = g.createLinearGradient(0, 0, w, h);
+  f.addColorStop(0, '#1d4ed8'); f.addColorStop(1, '#f97316'); g.fillStyle = f; g.fillRect(0, 0, w, h);
+  img.addEventListener('load', () => setTimeout(done, 150), { once: true }); img.src = c.toDataURL();
+}), [w, h]);
+for (const look of LOOKS) test(`${look}: ein breites Videobild ersetzt das Motiv, ein quadratisches Cover bringt es zurück`, async ({ page }) => {
+  const errors = []; page.on('pageerror', (e) => errors.push(e.message));
+  const card = await open(page, look, 6, 4);
+  await expect(card).toHaveClass(new RegExp('media-look-' + look));
+  await paint(card, 150, 83);
+  await expect(card).not.toHaveClass(new RegExp('media-look-' + look));
+  const box = await card.locator('.art-wrap').boundingBox();
+  expect(box.width / box.height).toBeGreaterThan(1.6);
+  await expect(card.locator('.m-video-pill')).toBeHidden();
+  await expect(card.locator('.art')).toHaveClass(/on/);
+  await card.screenshot({ path: `/tmp/video-${look}.png` });
+  await paint(card, 300, 300);
+  await expect(card).toHaveClass(new RegExp('media-look-' + look));
+  expect(errors).toEqual([]);
+});

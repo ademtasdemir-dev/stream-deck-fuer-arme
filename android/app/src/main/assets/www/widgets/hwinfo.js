@@ -93,9 +93,11 @@ function tile(box, id, o = {}) {
       if (id === 'ramMain') { setText(val, timings() || '—'); setText(unit, ''); setText(sub, subline(id)); }
       else {
         const v = cell ? cell[0] : NaN, [a, b] = cell ? shown(v ?? NaN, cell[1]) : ['—', ''];
-        state = level(v, limit);
+        // ohne laufendes Spiel misst HWiNFO die Bilder irgendeines Programms: dann ist niedrig nicht schlecht
+        state = spec?.group === 'game' && !(data?.values?.fps?.[0] >= 10) ? '' : level(v, limit);
+        box.classList.toggle('hw-temp', cell?.[1] === '°C');
         setText(val, a); setText(unit, b);
-        setText(sub, cell ? subline(id, cell[1], cell[2]) || ' ' : failed ? L('PC antwortet nicht', 'PC does not answer') : why());
+        setText(sub, cell ? subline(id, cell[1], cell[2]) || ' ' : failed ? L('PC antwortet nicht', 'PC does not answer') : why(id));
         if (canvas) { const list = past[id] || []; chart(canvas, [{ data: list, color: state === 'bad' ? color('--err') : c, max: Math.max(full * 0.02, id === 'ssdR' || id === 'ssdW' || id.startsWith('net') || !full ? Math.max(...list, 0) * 1.15 : full) || 1 }]); }
         if (fill) fill.style.width = `${full > 0 && Number.isFinite(v) ? Math.max(0, Math.min(100, v / full * 100)) : 0}%`;
       }
@@ -107,8 +109,9 @@ function tile(box, id, o = {}) {
 }
 
 /** Warum steht da nichts? */
-function why() {
+function why(id) {
   if (!data) return ' ';
+  if (id?.startsWith('claude')) return L('noch keine Protokolle', 'no logs yet');
   if (data.source) return L('misst dein PC nicht', 'not measured by your PC');
   return data.running ? L('HWiNFO: „Shared Memory Support“ einschalten', 'HWiNFO: turn on “Shared Memory Support”') : L('HWiNFO starten', 'Start HWiNFO');
 }
@@ -124,7 +127,7 @@ function details(id, name, limit, full, c) {
   const me = { ids: () => (id === 'ramMain' ? [] : [id]), draw() {
     if (id === 'ramMain') { setText(big, timings() || '—'); canvas.hidden = true; return; }
     const cell = data?.values?.[id];
-    if (!cell) { setText(big, '—'); setText(facts, why()); return; }
+    if (!cell) { setText(big, '—'); setText(facts, why(id)); return; }
     const [a, b] = shown(cell[0] ?? NaN, cell[1]), list = past[id] || [];
     setText(big, a); setText(unit, b);
     canvas.hidden = cell[1] === 'Yes/No' || list.length < 2;
