@@ -67,3 +67,6 @@ acp-sessions/
 !/.wrongstack/
 !/.wrongstack/project.json
 _site/
+
+# Bauergebnis des PC-Programms
+/out/
