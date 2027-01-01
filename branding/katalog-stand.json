@@ -1,0 +1,1476 @@
+{
+"w": [
+{
+"type": "stocks",
+"en": "Stocks",
+"end": "Quotes and intraday charts for your watchlist.",
+"de": "Aktien",
+"ded": "Kurse und Intraday-Charts für deine Beobachtungsliste."
+},
+{
+"type": "guba",
+"en": "Stock forum",
+"end": "Recent East Money forum posts for a stock.",
+"de": "Aktienforum",
+"ded": "Aktuelle East-Money-Forenbeiträge zu einer Aktie."
+},
+{
+"type": "clock",
+"en": "Clock",
+"end": "Big clock and date; optional status line and current weather.",
+"de": "Uhr",
+"ded": "Große Uhr und Datum; optionale Statuszeile und aktuelles Wetter."
+},
+{
+"type": "analog",
+"en": "Analog clock",
+"end": "A classic clock face; optionally for another time zone.",
+"de": "Analoge Uhr",
+"ded": "Ein klassisches Zifferblatt; optional für eine andere Zeitzone."
+},
+{
+"type": "worldclock",
+"en": "World clocks",
+"end": "Time in several time zones.",
+"de": "Weltuhren",
+"ded": "Zeit in mehreren Zeitzonen."
+},
+{
+"type": "calendar",
+"en": "Calendar",
+"end": "This month with today highlighted.",
+"de": "Kalender",
+"ded": "Dieser Monat mit dem heutigen Tag hervorgehoben."
+},
+{
+"type": "agenda",
+"en": "Agenda",
+"end": "Upcoming events from your calendars (Google, Outlook, iCloud… set up in Settings › General). Small: the next event.",
+"de": "Agenda",
+"ded": "Anstehende Termine aus Ihren Kalendern (Google, Outlook, iCloud… eingerichtet in Einstellungen › Allgemein). Klein: der nächste Termin."
+},
+{
+"type": "progress",
+"en": "Time progress",
+"end": "How much of the day, week, month and year has passed.",
+"de": "Zeitfortschritt",
+"ded": "Wie viel des Tages, der Woche, des Monats und des Jahres vergangen ist."
+},
+{
+"type": "countdown",
+"en": "Countdown",
+"end": "Days / hours until a date.",
+"de": "Countdown",
+"ded": "Tage / Stunden bis zu einem Datum."
+},
+{
+"type": "pomodoro",
+"en": "Pomodoro",
+"end": "Focus timer with breaks, long breaks or your own sequence; vibrates when a step ends.",
+"de": "Tomate",
+"ded": "Fokus-Timer mit Pausen, langen Pausen oder eigener Sequenz; vibriert beim Ende eines Schritts."
+},
+{
+"type": "focushistory",
+"en": "Focus history",
+"end": "Finished Pomodoro focus minutes per day over the last seven days.",
+"de": "Fokusverlauf",
+"ded": "Abgeschlossene Pomodoro-Fokusminuten pro Tag in den letzten sieben Tagen."
+},
+{
+"type": "timer",
+"en": "Quick timer",
+"end": "One-tap presets; vibrates when the time is up.",
+"de": "Quick Timer",
+"ded": "One-tap Presets; vibriert, wenn die Zeit abgelaufen ist."
+},
+{
+"type": "alarm",
+"en": "Next alarm",
+"end": "The phone's next alarm (the one in the status bar), with a countdown; tap to open it in the app that set it, + to add an alarm. Phone app only.",
+"de": "Nächster Wecker",
+"ded": "Der nächste Wecker des Telefons (der in der Statusleiste), mit Countdown; tippen öffnet ihn in der App, die ihn gestellt hat, + fügt einen Wecker hinzu. Nur in der Telefon-App."
+},
+{
+"type": "water-intake",
+"en": "Water intake",
+"end": "Log daily water intake and get local reminders until you reach your goal.",
+"de": "Wasseraufnahme",
+"ded": "Erfasse, wie viel Wasser du täglich trinkst, und erhalte Erinnerungen bis zum Tagesziel."
+},
+{
+"type": "stopwatch",
+"en": "Stopwatch",
+"end": "Start, pause and laps; keeps running across restarts.",
+"de": "Stoppuhr",
+"ded": "Start, Pause und Runden; läuft auch nach Neustart weiter."
+},
+{
+"type": "weather",
+"en": "Weather",
+"end": "Current conditions for the configured location.",
+"de": "Wetter",
+"ded": "Aktuelle Bedingungen für den konfigurierten Standort."
+},
+{
+"type": "rain-radar",
+"en": "Rain radar",
+"end": "Animated rain radar for the last two hours around the configured weather location.",
+"de": "Regenradar",
+"ded": "Animiertes Regenradar der letzten zwei Stunden rund um den eingestellten Wetterort."
+},
+{
+"type": "forecast",
+"en": "Forecast",
+"end": "Hourly or daily forecast.",
+"de": "Forecast",
+"ded": "Stündliche oder tägliche Prognose."
+},
+{
+"type": "sun",
+"en": "Sun & moon",
+"end": "Sunrise, sunset, daylight left, UV index and the moon phase.",
+"de": "Sonne & Mond",
+"ded": "Sonnenaufgang, Sonnenuntergang, Tageslicht links, UV-Index und die Mondphase."
+},
+{
+"type": "air",
+"en": "Air quality",
+"end": "European air quality index and pollutants for the configured location.",
+"de": "Luftqualität",
+"ded": "Europäischer Luftqualitätsindex und Schadstoffe für den konfigurierten Standort."
+},
+{
+"type": "stat",
+"en": "Metric tile",
+"end": "One live value with a sparkline.",
+"de": "Metrische Kachel",
+"ded": "Ein Live-Wert mit einer Sparkline."
+},
+{
+"type": "gauge",
+"en": "Gauge",
+"end": "Ring gauge for one metric.",
+"de": "Gauge",
+"ded": "Ringmessgerät für eine metrische Einheit."
+},
+{
+"type": "chart",
+"en": "Chart",
+"end": "90-second history chart.",
+"de": "Chart",
+"ded": "90-Sekunden-Geschichtsdiagramm."
+},
+{
+"type": "meters",
+"en": "Memory & disks",
+"end": "RAM, swap, VRAM and disk usage bars, uptime.",
+"de": "Speicher & Festplatten",
+"ded": "Auslastungsbalken für RAM, Swap, VRAM und Datenträger, Laufzeit."
+},
+{
+"type": "cpu",
+"en": "CPU details",
+"end": "The processor in depth: load, a bar for each core, temperature, power, clock and voltage, as far as the computer reports them.",
+"de": "CPU-Details",
+"ded": "Der Prozessor im Detail: Auslastung, ein Balken pro Kern, Temperatur, Leistung, Takt und Spannung, soweit der Computer sie meldet."
+},
+{
+"type": "gpu",
+"en": "GPU details",
+"end": "One graphics card in depth: load, VRAM, temperatures, power, clocks, fan and driver. NVIDIA, AMD and Intel.",
+"de": "GPU Details",
+"ded": "Eine Grafikkarte in der Tiefe: Last, VRAM, Temperaturen, Leistung, Taktfrequenz, Lüfter und Treiber.NVIDIA, AMD und Intel."
+},
+{
+"type": "topprocs",
+"en": "Top processes",
+"end": "The few heaviest apps, compact. Tap one for its instances.",
+"de": "Top Prozesse",
+"ded": "Die wenigsten schweren Apps, kompakt. Tippen Sie auf eine für seine Instanzen."
+},
+{
+"type": "processes",
+"en": "Processes",
+"end": "Heaviest apps; tap one to end an instance or all of them.",
+"de": "Prozesse",
+"ded": "Schwergewichtigste Apps; tippen Sie auf eine, um eine Instanz oder alle zu beenden."
+},
+{
+"type": "media",
+"en": "Now playing",
+"end": "Track, cover art, controls and volume of what the PC plays, or of the phone's own music.",
+"de": "Jetzt spielt sich",
+"ded": "Titel, Cover, Steuerung und Lautstärke dessen, was der PC abspielt, oder der Musik des Telefons."
+},
+{
+"type": "lyrics",
+"en": "Synced lyrics",
+"end": "The words of the song playing on the computer, the line being sung lit as it plays. With the lookup on, the agent asks LRCLIB (free, no account) for them.",
+"de": "Synchronisierte Songtexte",
+"ded": "Der Text des Songs, der auf dem Computer läuft; die gesungene Zeile wird beim Abspielen hervorgehoben. Mit eingeschalteter Suche fragt der Agent LRCLIB (kostenlos, ohne Konto) nach dem Text."
+},
+{
+"type": "games",
+"en": "Games",
+"end": "The game in front on the computer: live FPS, frame time, lows, a chart and the computer's hardware. The numbers come from the Stream Deck für Arme Games Tab collector by lucasaz (with session and play time) or, on Windows, from RivaTuner Statistics Server (RTSS).",
+"de": "Spiele",
+"ded": "Das Spiel im Vordergrund auf dem Computer: aktuelle FPS, Frametime, Tiefstwerte, ein Diagramm und die Hardware des Computers. Die Werte kommen vom Stream Deck für Arme Games Tab Collector von lucasaz (mit Sitzung und Spielzeit) oder unter Windows vom RivaTuner Statistics Server (RTSS)."
+},
+{
+"type": "volume",
+"en": "Volume",
+"end": "PC volume slider (drag), mute and steps. Vertical when tall.",
+"de": "Volume",
+"ded": "PC-Lautstärkeregler (Ziehen), Stummschaltung und Schritte. Vertikal, wenn hoch."
+},
+{
+"type": "spectrum",
+"en": "Spectrum bars",
+"end": "Live spectrum analyzer of the sound the PC is playing: segmented bars with falling peak caps (Windows and Linux).",
+"de": "Spektrumbalken",
+"ded": "Live-Spektrumanalysator des vom PC abgespielten Sounds: segmentierte Balken mit fallenden Peak Caps ( Windows, Linux )."
+},
+{
+"type": "shortcuts",
+"en": "Shortcut grid",
+"end": "Keys that run commands on the PC.",
+"de": "Shortcut grid",
+"ded": "Tasten, die Befehle auf dem PC ausführen."
+},
+{
+"type": "button",
+"en": "Big button",
+"end": "One shortcut as a large key.",
+"de": "Großer Knopf",
+"ded": "Eine Verknüpfung als große Taste."
+},
+{
+"type": "trackpad",
+"en": "Trackpad",
+"end": "Control the PC cursor, tap to click, hold to drag, edge scroll bar, two fingers to right-click and scroll (Windows, Linux and macOS). On a Mac, three or four fingers swipe like its trackpad, and four or five spread or pinch.",
+"de": "Trackpad",
+"ded": "Steuern Sie den PC-Cursor, tippen Sie zum Klicken, halten Sie zum Ziehen, scrollen Sie die Randleiste, zwei Finger zum Rechtsklick und scrollen (Windows, Linux und macOS).Auf einem Mac wischen drei oder vier Finger wie das Trackpad, und vier oder fünf Finger spreizen oder ziehen."
+},
+{
+"type": "numpad",
+"en": "Numpad",
+"end": "The 17 keys of a PC keypad, sent to the app in front: for spreadsheets, calculators and games with keypad bindings.",
+"de": "Ziffernblock",
+"ded": "Die 17 Tasten eines PC-Ziffernblocks, an die App im Vordergrund gesendet: für Tabellen, Taschenrechner und Spiele mit Ziffernblock-Belegung."
+},
+{
+"type": "docker",
+"en": "Docker",
+"end": "Docker or Podman containers with their state, CPU and memory; tap one to start, stop or restart it (if allowed).",
+"de": "Docker",
+"ded": "Docker- oder Podman-Container mit ihrem Status, CPU und Speicher; tippen Sie auf einen Container, um ihn zu starten, zu stoppen oder neu zu starten (sofern erlaubt)."
+},
+{
+"type": "discord",
+"en": "Discord",
+"end": "The voice channel or call you are in with who is there, mute / deafen / leave, a list of voice channels to join, and recent notifications (needs the Discord app on the PC).",
+"de": "Discord",
+"ded": "Der Sprachkanal oder Anruf, in dem Sie sich befinden mit wer da ist, stummschalten / deafen / verlassen, eine Liste der Sprachkanäle zu verbinden und aktuelle Benachrichtigungen (benötigt die Discord App auf dem PC)."
+},
+{
+"type": "discord-bar",
+"en": "Discord current channel",
+"end": "The voice channel you are in, who is there and mute / deafen / leave (with screen share and chat when they are on) as a bar that fits any size. Outside a voice channel it hides and the widgets next to it take its place.",
+"de": "Discord: aktueller Kanal",
+"ded": "Der Sprachkanal, in dem du bist, wer dort ist und Stummschalten / Taubschalten / Verlassen (mit Bildschirmübertragung und Chat, wenn sie an sind) als Leiste in jeder Größe. Außerhalb eines Sprachkanals blendet sie sich aus, und die Widgets daneben nehmen ihren Platz ein."
+},
+{
+"type": "discord-chat",
+"en": "Discord quick view",
+"end": "Recent messages from the active voice channel or the chat chosen in the Discord widget at a glance, with optional Open in Discord (needs the Discord app on the PC and Show Discord chat turned on).",
+"de": "Discord-Schnellansicht",
+"ded": "Aktuelle Nachrichten aus dem aktiven Sprachkanal oder dem im Discord-Widget gewählten Chat auf einen Blick, optional mit In Discord öffnen (erfordert die Discord-App auf dem PC und aktivierten Discord-Chat)."
+},
+{
+"type": "discord-pings",
+"en": "Discord ping ticker",
+"end": "A compact cycling ticker bar for recent Discord DMs and mentions, with next and clear controls (needs the Discord app on the PC).",
+"de": "Discord-Hinweis-Ticker",
+"ded": "Ein kompakter Laufbalken für aktuelle Discord-Direktnachrichten und Erwähnungen mit Weiter- und Leeren-Tasten (erfordert die Discord-App auf dem PC)."
+},
+{
+"type": "clipboard",
+"en": "Clipboard history",
+"end": "The last 10 texts copied on the computer (Windows), kept in memory only; copies Windows marks as private are skipped. Tap one to copy it again. Nothing is recorded until you switch it on.",
+"de": "Zwischenablage-Verlauf",
+"ded": "Die letzten 10 auf dem Computer kopierten Texte (Windows), nur im Arbeitsspeicher; Kopien, die Windows als privat markiert, werden übersprungen. Tippe auf einen, um ihn erneut zu kopieren. Nichts wird aufgezeichnet, bis du es einschaltest."
+},
+{
+"type": "computer-time",
+"en": "Computer time",
+"end": "How long you used each app on the computer: today's total, the top apps and the last 7 days. Off until you switch it on in Settings › General › Computer time. Windows only.",
+"de": "Computerzeit",
+"ded": "Wie lange du jede App am Computer genutzt hast: die Summe von heute, die meistgenutzten Apps und die letzten 7 Tage. Aus, bis du es unter Einstellungen › Allgemein › Computerzeit einschaltest. Nur Windows."
+},
+{
+"type": "steam",
+"en": "Steam friends",
+"end": "See friends' avatars, online state, last seen time and current game (needs a Steam Web API key; see docs/STEAM.md).",
+"de": "Steam-Freunde",
+"ded": "Avatare, Online-Status, letzte Aktivität und aktuelles Spiel deiner Freunde sehen (Steam-Web-API-Schlüssel erforderlich; siehe docs/STEAM.md)."
+},
+{
+"type": "steam-activity",
+"en": "Steam friend activity",
+"end": "Recent alerts when friends come online, start playing or go offline. Steam chat messages are not available from the public Web API.",
+"de": "Steam-Freundesaktivität",
+"ded": "Aktuelle Meldungen, wenn Freunde online kommen, ein Spiel starten oder offline gehen. Steam-Chats sind über die öffentliche Web-API nicht verfügbar."
+},
+{
+"type": "mail",
+"en": "Mail",
+"end": "Unread mail in your IMAP accounts: a count for each account and folder and, as an option, the latest senders and subjects, read by the computer without marking anything read (set the accounts up in Settings › General › Mail, see docs/MAIL.md).",
+"de": "E-Mail",
+"ded": "Ungelesene Mails in deinen IMAP-Konten: eine Zahl je Konto und Ordner und auf Wunsch die neuesten Absender und Betreffzeilen, gelesen vom Computer, ohne etwas als gelesen zu markieren (Konten unter Einstellungen › Allgemein › Mail einrichten, siehe docs/MAIL.md)."
+},
+{
+"type": "slack",
+"en": "Slack",
+"end": "Unread Slack mentions and direct messages: who wrote, where and when (needs a Slack app of your own and its user token; see docs/SLACK.md).",
+"de": "Slack",
+"ded": "Ungelesene Slack-Erwähnungen und Direktnachrichten: wer geschrieben hat, wo und wann (benötigt eine eigene Slack-App und ihr Benutzer-Token; siehe docs/SLACK.md)."
+},
+{
+"type": "steam-library",
+"en": "Game library",
+"end": "Your installed games: Steam's and the ones found on this computer (Epic, EA, GOG, Ubisoft, Rockstar, the drives), your favorites first, with covers. Read from this computer's own files: no API key or sign-in needed.",
+"de": "Spielebibliothek",
+"ded": "Deine installierten Spiele: die von Steam und die auf diesem Computer gefundenen (Epic, EA, GOG, Ubisoft, Rockstar, die Laufwerke), deine Lieblingsspiele zuerst, mit Covern. Aus den eigenen Dateien dieses Computers gelesen: kein API-Schlüssel und keine Anmeldung nötig."
+},
+{
+"type": "apps",
+"en": "All apps",
+"end": "Applications installed on the computer (Windows, macOS and Linux), with search; tap one to open it or bring it forward.",
+"de": "Alle Apps anzeigen",
+"ded": "Jede Anwendung, die auf dem Computer installiert ist (Windows, macOS, Linux), mit Suche; Tippen Sie auf eine, um sie zu öffnen oder vorzuschlagen."
+},
+{
+"type": "obs",
+"en": "OBS Studio",
+"end": "Live and recording state with timers, the current scene and scene buttons; start / stop and switch scenes from the phone (if allowed).",
+"de": "OBS Studio",
+"ded": "Live- und Aufnahmezustand mit Timern, aktueller Szene und Szenentasten; Start / Stopp und Wechsel von Szenen vom Telefon aus (sofern zulässig)."
+},
+{
+"type": "app-console",
+"en": "App console",
+"end": "Keys and a dial that follow the app in front on the PC: Photoshop gets its brushes, a video editor its cuts. Set the apps and their keys in Settings › General › App console. Windows only.",
+"de": "App-Konsole",
+"ded": "Tasten und ein Drehregler, die der App vorne am PC folgen: Photoshop bekommt seine Pinsel, ein Videoeditor seine Schnitte.Die Apps und ihre Tasten legen Sie in Einstellungen › Allgemein › App-Konsole fest. Windows Nur für Sie."
+},
+{
+"type": "dictate",
+"en": "Dictation",
+"end": "Tap the microphone and speak: the phone's speech recognizer turns it into text, typed into the app in front on the PC.",
+"de": "Diktat",
+"ded": "Tippen Sie auf das Mikrofon und sprechen Sie: Die Spracherkennung des Telefons wandelt es in Text um, der in die App vor dem PC eingegeben wird."
+},
+{
+"type": "command",
+"en": "Command",
+"end": "Runs a command on the computer every N seconds and shows its output (PowerShell on Windows, bash on Linux, zsh on macOS).",
+"de": "Command",
+"ded": "Führt alle N Sekunden einen Befehl auf dem Computer aus und zeigt seine Ausgabe an (PowerShell auf Windows, bash unter Linux, zsh unter macOS)."
+},
+{
+"type": "html",
+"en": "Custom HTML",
+"end": "Your own HTML, CSS and JavaScript in a sandbox, fed with the PC's data through window.phonebox.",
+"de": "Benutzerdefiniertes HTML",
+"ded": "Eigenes HTML, CSS und JavaScript in einer Sandbox, die mit den Daten des PCs über window.phonebox gespeist wird."
+},
+{
+"type": "quotas",
+"en": "AI quotas",
+"end": "AI service usage limits with burn-rate forecast.",
+"de": "AI-Quoten",
+"ded": "KI-Service-Nutzungsgrenzen mit Burn-Rate-Prognose."
+},
+{
+"type": "codexbar",
+"en": "CodexBar",
+"end": "Live AI quotas with rotation, card count and custom intervals.",
+"de": "CodexBar",
+"ded": "Live-KI-Quoten mit Rotation, Kartenzählung und benutzerdefinierten Intervallen."
+},
+{
+"type": "basalt",
+"en": "Basalt",
+"end": "The local Basalt engine's status: the live decode speed and its recent window, the expert map (where each expert lives and where the last request's lookups went), the slot and cache pressure, the request totals and the models. The address is set in Settings › General › Basalt.",
+"de": "Basalt",
+"ded": "Der Status der lokalen Basalt-Engine: die aktuelle Decode-Geschwindigkeit und ihr letztes Fenster, die Experten-Karte (wo jeder Experte lebt und wohin die Abrufe der letzten Anfrage gingen), Slot- und Cache-Last, die Anfrage-Gesamtwerte und die Modelle. Die Adresse wird in Einstellungen › Allgemein › Basalt festgelegt."
+},
+{
+"type": "llama-swap",
+"en": "llama-swap",
+"end": "The local LLM router: which models are loaded, the requests in flight, requests and tokens for today, and the generation speed. The server address is set in Settings › General › llama-swap.",
+"de": "llama-swap",
+"ded": "Der lokale LLM-Router: welche Modelle geladen sind, laufende Anfragen, heutige Anfragen und Token, sowie die Generierungsgeschwindigkeit. Die Serveradresse wird unter Einstellungen › Allgemein › llama-swap festgelegt."
+},
+{
+"type": "quotaring",
+"en": "Quota ring",
+"end": "Up to three AI usage limits as rings or bars with the pace marker.",
+"de": "Quotaring",
+"ded": "Bis zu drei KI-Nutzungsgrenzen als Ringe oder Balken mit Pacemarker."
+},
+{
+"type": "sessions",
+"en": "AI sessions",
+"end": "Claude Code / Codex / Grok / Cursor / OpenCode / Antigravity sessions: working, waiting, idle.",
+"de": "KI-Sessions",
+"ded": "Claude Code / Codex / Grok / Cursor / OpenCode / Antigravity-Sitzungen: arbeiten, warten, im Leerlauf."
+},
+{
+"type": "github",
+"en": "GitHub",
+"end": "Review requests, your pull requests with CI, notifications.",
+"de": "GitHub",
+"ded": "Überprüfungsanfragen, Ihre Pull-Anfragen mit CI , Benachrichtigungen."
+},
+{
+"type": "gitea",
+"en": "Gitea",
+"end": "Review requests, your pull requests with CI and unread notifications from your own Gitea server (read-only; needs a server address and an access token, see docs/GITEA.md).",
+"de": "Gitea",
+"ded": "Überprüfungsanfragen, deine Pull-Anfragen mit CI und die ungelesenen Benachrichtigungen deines eigenen Gitea-Servers (nur lesend; braucht eine Serveradresse und ein Zugriffstoken, siehe docs/GITEA.md)."
+},
+{
+"type": "trello",
+"en": "Task board",
+"end": "View tasks from Trello, GitHub, Microsoft To Do, Jira, Linear or Todoist.",
+"de": "Aufgabenboard",
+"ded": "Aufgaben aus Trello, GitHub, Microsoft To Do, Jira, Linear oder Todoist anzeigen."
+},
+{
+"type": "github-stars",
+"en": "GitHub stars",
+"end": "The star counts of the public GitHub repositories you list, with the change since yesterday and over the last week.",
+"de": "GitHub-Sterne",
+"ded": "Die Sterne der öffentlichen GitHub-Repositorys, die du auflistest, mit der Änderung seit gestern und in der letzten Woche."
+},
+{
+"type": "note",
+"en": "Note",
+"end": "A sticky note.",
+"de": "Anmerkung",
+"ded": "Ein Haftnotiz."
+},
+{
+"type": "checklist",
+"en": "Checklist",
+"end": "Tick things off; optionally starts fresh every day.",
+"de": "Checkliste",
+"ded": "Häkchen Dinge ab; optional beginnt frisch jeden Tag."
+},
+{
+"type": "counter",
+"en": "Counter",
+"end": "Tap to count: coffees, push-ups, interruptions…",
+"de": "Counter",
+"ded": "Tippen Sie zum Zählen: Kaffee, Liegestützen, Unterbrechungen..."
+},
+{
+"type": "pet",
+"en": "Pet",
+"end": "A slime pet that wobbles, blinks and pulls faces. It reacts to your touch, and to AI sessions, the computer's load, GitHub CI and music.",
+"de": "Haustier",
+"ded": "Ein Schleim-Haustier, das wabbelt, blinzelt und Grimassen zieht. Es reagiert auf deine Berührung sowie auf KI-Sitzungen, die Auslastung des Computers, GitHub CI und Musik."
+},
+{
+"type": "breathe",
+"en": "Breathe",
+"end": "Guided breathing; tap to start or stop.",
+"de": "Breathe",
+"ded": "Geführte Atmung; tippen Sie zum Starten oder Stoppen."
+},
+{
+"type": "quote",
+"en": "Quote",
+"end": "A rotating quote; tap for the next one.",
+"de": "Zitat",
+"ded": "Ein rotierendes Zitat; tippen Sie für das nächste."
+},
+{
+"type": "label",
+"en": "Title",
+"end": "A text heading.",
+"de": "Titel",
+"ded": "Eine Textüberschrift."
+},
+{
+"type": "battery",
+"en": "Phone battery",
+"end": "Battery level, charging state and temperature of the panel phone.",
+"de": "Telefon Akku",
+"ded": "Batteriestand, Ladezustand und Temperatur des Panel-Telefons."
+},
+{
+"type": "phoneapps",
+"en": "Apps (this device)",
+"end": "Launchable apps on this device, with search; tap one to open it. The list and icons come from the device and stay on it. Hold one to open its App info.",
+"de": "Apps (dieses Gerät)",
+"ded": "Startbare Apps auf diesem Gerät, mit Suche; tippe auf eine, um sie zu öffnen. Liste und Symbole kommen vom Gerät und bleiben dort. Halte eine gedrückt, um ihre App-Info zu öffnen."
+},
+{
+"type": "pcswitch",
+"en": "Computers",
+"end": "The computers this phone is paired with over Wi-Fi; tap one to switch to it.",
+"de": "Computer",
+"ded": "Die Computer, mit denen dieses Telefon über Wi-Fi gekoppelt ist; tippen Sie auf einen, um zu ihm zu wechseln."
+},
+{
+"type": "batteries",
+"en": "Device batteries",
+"end": "Battery levels of wireless headphones, mice, keyboards and controllers connected to the PC (and the panel phone).",
+"de": "Gerätebatterien",
+"ded": "Batteriestand von drahtlosen Kopfhörern, Mäusen, Tastaturen und Controllern, die mit dem PC (und dem Panel-Telefon) verbunden sind."
+},
+{
+"type": "ha",
+"en": "Home Assistant",
+"end": "Lights, switches, sensors, locks, covers, scenes… from Home Assistant (set up in Settings › General); tap to switch.",
+"de": "Home Assistant",
+"ded": "Beleuchtung, Schalter, Sensoren, Schlösser, Abdeckungen, Szenen usw. von Home Assistant (eingestellt unter „Einstellungen“ > „Allgemein“); tippen Sie zum Umschalten."
+},
+{
+"type": "ha-voice",
+"en": "Home Assistant voice",
+"end": "Tap to speak freely to this user's Home Assistant and show its spoken reply.",
+"de": "Home Assistant-Stimme",
+"ded": "Tippen Sie, um frei mit diesem Home Assistant zu sprechen und die Antwort anzuzeigen."
+},
+{
+"type": "hadash",
+"en": "Home Assistant dashboard",
+"end": "A Home Assistant dashboard as it is, from the server in Settings › General. The phone opens it itself and signs in as a Home Assistant user.",
+"de": "Home-Assistant-Dashboard",
+"ded": "Ein Home-Assistant-Dashboard so, wie es ist, vom Server unter Einstellungen › Allgemein. Das Telefon öffnet es selbst und meldet sich als Home-Assistant-Benutzer an."
+},
+{
+"type": "push",
+"en": "Pushed value",
+"end": "Shows data sent to the agent with POST /api/push/<key> (scripts, CI, Home Assistant…).",
+"de": "Pushed value",
+"ded": "Zeigt Daten an, die mit POST /api/push/ <key> an den Agenten gesendet wurden (Skripte, CI , Home Assistant …)."
+},
+{
+"type": "klipper",
+"en": "Klipper printer",
+"end": "Klipper printers on your network, such as the Snapmaker U1: progress, time left and finish time, layer, each tool head's filament and temperature. Set them up in Settings › General › Klipper printers (see docs/KLIPPER.md).",
+"de": "Klipper-Drucker",
+"ded": "Klipper-Drucker in deinem Netzwerk, etwa der Snapmaker U1: Fortschritt, Restzeit und Fertigstellungszeit, Schicht, Filament und Temperatur jedes Druckkopfs. Richte sie unter Einstellungen › Allgemein › Klipper-Drucker ein (siehe docs/KLIPPER.md)."
+},
+{
+"type": "bambu",
+"en": "Bambu Lab printer",
+"end": "Bambu Lab printers on your network: progress, time left and finish time, layer and temperatures. Set them up in Settings › General › Bambu Lab printers (see docs/BAMBU.md).",
+"de": "Bambu-Lab-Drucker",
+"ded": "Bambu-Lab-Drucker in deinem Netzwerk: Fortschritt, Restzeit und Fertigstellungszeit, Schicht und Temperaturen. Richte sie unter Einstellungen › Allgemein › Bambu-Lab-Drucker ein (siehe docs/BAMBU.md)."
+},
+{
+"type": "truenas",
+"en": "NAS",
+"end": "A TrueNAS or Unraid server on your network, read-only: its uptime and health, its pools' space, its alerts or its disks' temperatures; for TrueNAS also its CPU, memory and network, for Unraid its array, parity check and Docker containers. Also a Proxmox VE server or cluster: its nodes, storages, virtual machines and containers. Set it up in Settings › General › NAS servers (see docs/TRUENAS.md).",
+"de": "NAS",
+"ded": "Ein TrueNAS- oder Unraid-Server in deinem Netzwerk, nur lesend: Laufzeit und Zustand, Belegung seiner Pools, seine Warnungen oder die Temperaturen seiner Datenträger; bei TrueNAS auch CPU, Speicher und Netzwerk, bei Unraid das Array, die Paritätsprüfung und die Docker-Container. Auch ein Proxmox-VE-Server oder -Cluster: seine Knoten, Speicher, virtuellen Maschinen und Container. Einrichten unter Einstellungen › Allgemein › NAS-Server (siehe docs/TRUENAS.md)."
+},
+{
+"type": "octoprint",
+"en": "OctoPrint printer",
+"end": "Printers run by OctoPrint (OctoPi) on your network: progress, time left and finish time, the file and the nozzle, bed and chamber temperatures. Set them up in Settings › General › OctoPrint printers (see docs/OCTOPRINT.md).",
+"de": "OctoPrint-Drucker",
+"ded": "Drucker in deinem Netzwerk, die OctoPrint (OctoPi) steuert: Fortschritt, Restzeit und Endzeit, die Datei sowie Düsen-, Bett- und Bauraumtemperatur. Richte sie unter Einstellungen › Allgemein › OctoPrint-Drucker ein (siehe docs/OCTOPRINT.md)."
+},
+{
+"type": "jellyfin",
+"en": "Jellyfin",
+"end": "Your Jellyfin server: what is playing, what you can continue watching and what was added last, with posters. Read-only. Set it up in Settings › General › Jellyfin (see docs/JELLYFIN.md).",
+"de": "Jellyfin",
+"ded": "Dein Jellyfin-Server: was läuft, was du weiterschauen kannst und was zuletzt hinzugefügt wurde, mit Postern. Nur lesend. Einrichten unter Einstellungen › Allgemein › Jellyfin (siehe docs/JELLYFIN.md)."
+},
+{
+"type": "isp",
+"en": "Internet box",
+"end": "Your internet provider's box, read-only: the connection and its speed, the connected devices and what each one uses, the Ethernet ports, the Wi-Fi, the box's temperatures or its history. For now the Freebox (Free, France). Connect it in Settings › Connections › Internet box (see docs/FREEBOX.md).",
+"de": "Internet-Router",
+"ded": "Der Router deines Internetanbieters, nur lesend: die Verbindung und ihre Geschwindigkeit, die verbundenen Geräte und ihr Verbrauch, die Ethernet-Anschlüsse, das WLAN, die Temperaturen der Box oder ihr Verlauf. Bisher die Freebox (Free, Frankreich). Verbinde sie unter Einstellungen › Verbindungen › Internet-Router (siehe docs/FREEBOX.md)."
+},
+{
+"type": "lights",
+"en": "Lights",
+"end": "Elgato & Philips Hue lights on your network, such as a Key Light: whether each one is on, its brightness and its color temperature, with a switch and sliders if you allow it. Set them up in Settings › Connections › Lights. It also switches the RGB devices of OpenRGB on this computer and loads its profiles.",
+"de": "Lichter",
+"ded": "Elgato & Philips Hue-Lichter in deinem Netzwerk, etwa ein Key Light: ob jedes an ist, seine Helligkeit und seine Farbtemperatur, mit Schalter und Reglern, wenn du es erlaubst. Einrichten unter Einstellungen › Verbindungen › Lichter. Schaltet auch die RGB-Geräte von OpenRGB auf diesem Computer und lädt seine Profile."
+},
+{
+"type": "websites",
+"en": "Website status",
+"end": "Whether your websites are up: each one's state, status code and response time, from a plain HTTP check the computer makes. Set the sites up in Settings › General › Website status (see docs/WEBSITES.md).",
+"de": "Website-Status",
+"ded": "Ob deine Websites erreichbar sind: Zustand, Statuscode und Antwortzeit jeder Seite, aus einer einfachen HTTP-Prüfung des Computers. Richte die Seiten unter Einstellungen › Allgemein › Website-Status ein (siehe docs/WEBSITES.md)."
+},
+{
+"type": "mqtt",
+"en": "MQTT",
+"end": "The MQTT connection's state and the time of its last message, the values your subscriptions put into pushed values and, if you allow it, buttons, toggles and sliders for the actions set on the computer. The broker, the subscriptions and the actions are set in Settings › General › MQTT.",
+"de": "MQTT",
+"ded": "Der Zustand der MQTT-Verbindung und die Zeit ihrer letzten Nachricht, die Werte, die Ihre Abonnements als gepushte Werte ablegen, und, wenn Sie es erlauben, Tasten, Schalter und Schieberegler für die auf dem Computer eingerichteten Aktionen. Broker, Abonnements und Aktionen werden in Einstellungen › Allgemein › MQTT eingerichtet."
+},
+{
+"type": "inbox",
+"en": "Notifications",
+"end": "The latest messages sent with POST /api/notify.",
+"de": "Benachrichtigungen",
+"ded": "Die neuesten Nachrichten, die mit POST /api/notify gesendet wurden."
+},
+{
+"type": "feeds",
+"en": "News feeds",
+"end": "Headlines from your RSS and Atom feeds (set up in Settings › General). With \"Open articles on the PC\" on, a tap opens the article in the PC's browser.",
+"de": "Newsfeeds",
+"ded": "Schlagzeilen aus Ihren RSS- und Atom-Feeds (eingestellt in Einstellungen › Allgemein): Wenn \"Artikel auf dem PC öffnen\" aktiviert ist, wird der Artikel durch Tippen im Browser des PCs geöffnet."
+},
+{
+"type": "hackernews",
+"en": "Hacker News",
+"end": "Top stories, refreshed every 15 minutes.",
+"de": "Hacker News",
+"ded": "Top-Artikel, aktualisiert alle 15 Minuten."
+},
+{
+"type": "exchange",
+"en": "Exchange rates",
+"end": "ECB rates with optional CBR, BCRA and Colombian TRM reference rates, daily change and a 30-day trend.",
+"de": "Wechselkurse und Kurse",
+"ded": "EZB-Referenzkurse mit optionalen CBR-, BCRA- und kolumbianischen TRM-Kursen, Tagesänderung und 30-Tage-Trend."
+},
+{
+"type": "crypto",
+"en": "Crypto prices",
+"end": "Prices with the 24-hour change and a 7-day trend (CoinGecko).",
+"de": "Krypto Preise und Kurse",
+"ded": "Preise mit der 24-Stunden-Änderung und einem 7-Tage-Trend (CoinGecko)."
+},
+{
+"type": "photos",
+"en": "Photo frame",
+"end": "A slideshow of the photos in a folder on the PC (a synced OneDrive, Dropbox or iCloud folder works too); set it up in Settings › General.",
+"de": "Fotorahmen",
+"ded": "Eine Diashow der Fotos in einem Ordner auf dem PC (ein synchronisierter OneDrive-, Dropbox- oder iCloud-Ordner funktioniert auch); Richten Sie sie unter Einstellungen › Allgemein ein."
+},
+{
+"type": "image",
+"en": "Image",
+"end": "A picture or webcam snapshot from a URL, optionally refreshed.",
+"de": "Bild",
+"ded": "Ein Bild oder Webcam-Snapshot von einer URL, optional aktualisiert."
+},
+{
+"type": "camera",
+"en": "Camera",
+"end": "A live picture from an IP camera (RTSP), 5 frames a second by default (1 to 10). Add the camera in Settings › General › Cameras; the computer pulls it with ffmpeg, and its address stays there.",
+"de": "Kamera",
+"ded": "Ein Livebild von einer IP-Kamera (RTSP), standardmäßig 5 Bilder pro Sekunde (1 bis 10). Fügen Sie die Kamera in Einstellungen › Allgemein › Kameras hinzu. Der Computer zieht sie mit ffmpeg und ihre Adresse bleibt dort."
+},
+{
+"type": "onair",
+"en": "On air",
+"end": "Lights up while the microphone or camera is in use (Windows, Linux, macOS), OBS records or streams, or a pushed value is on.",
+"de": "Auf der Luft",
+"ded": "Leuchtet auf, wenn das Mikrofon oder die Kamera verwendet wird (Windows , Linux, macOS), OBS Aufnahmen oder Streams macht oder ein Push-Wert aktiviert ist."
+},
+{
+"type": "wordclock",
+"en": "Word clock",
+"end": "The time in words, to the nearest five minutes: \"quarter past ten\".",
+"de": "Wort Uhr",
+"ded": "Die Zeit in Worten, auf die nächsten fünf Minuten: \"Quarter nach zehn\"."
+},
+{
+"type": "nextup",
+"en": "Next up",
+"end": "Your next calendar event, big, with a countdown; during an event, how much of it is left.",
+"de": "Next up",
+"ded": "Ihr nächstes Kalenderereignis, groß, mit einem Countdown; während eines Ereignisses, wie viel davon noch übrig ist."
+},
+{
+"type": "moon",
+"en": "Moon",
+"end": "Tonight's moon drawn to its phase, how much is lit and the next full or new moon.",
+"de": "Moon",
+"ded": "Heute Nacht Mond gezeichnet auf seine Phase, wie viel ist beleuchtet und der nächste Vollmond oder Neumond."
+},
+{
+"type": "rules",
+"en": "Rules",
+"end": "Your automation rules: which ones hold right now, and a button to pause them all for an hour.",
+"de": "Regeln",
+"ded": "Deine Automatisierungsregeln: Welche Regeln sind gerade aktiv und eine Schaltfläche, um sie alle für eine Stunde anzuhalten."
+},
+{
+"type": "chargecare",
+"en": "Battery care",
+"end": "The phone's battery with the band Battery care keeps it in (Settings › General).",
+"de": "Batteriepflege für iPhone",
+"ded": "Der Akku des Telefons mit dem Band Batteriepflege hält ihn in (Einstellungen › Allgemein)."
+},
+{
+"type": "stack",
+"en": "Smart Stack",
+"end": "Cycle through multiple widgets in a single slot like iOS Smart Stack.",
+"de": "Smart Stack",
+"ded": "Durchsuchen Sie mehrere Widgets in einem einzigen Slot wie iOS Smart Stack."
+},
+{
+"type": "pagebuttons",
+"en": "Page buttons",
+"end": "Buttons that open your pages; the page you are on is highlighted.",
+"de": "Seitentasten",
+"ded": "Tasten, die Ihre Seiten öffnen; die aktuelle Seite ist hervorgehoben."
+},
+{
+"type": "audio-mixer",
+"en": "Application mixer",
+"end": "Individual volume and mute controls for running applications.",
+"de": "Anwendungsmischer",
+"ded": "Individuelle Lautstärke- und Stummschaltungsregler für laufende Anwendungen."
+},
+{
+"type": "app-volume",
+"en": "Application volume",
+"end": "A pinned application audio fader.",
+"de": "Anwendungsvolumen",
+"ded": "Ein angepinnter Anwendungs-Audiofader."
+},
+{
+"type": "device-volume",
+"en": "Device volume",
+"end": "Control a specific output device independently.",
+"de": "Gerätevolumen",
+"ded": "Steuern Sie ein bestimmtes Ausgabegerät unabhängig."
+},
+{
+"type": "audio-balance",
+"en": "Channel balance",
+"end": "Separate left and right channel controls.",
+"de": "Kanalbalance",
+"ded": "Separate linke und rechte Kanal-Regler."
+},
+{
+"type": "equalizer",
+"en": "Equalizer",
+"end": "Ten-band equalizer for everything this computer plays (Linux with PipeWire).",
+"de": "Equalizer",
+"ded": "Zehnband-Equalizer für alles, was dieser Computer wiedergibt (Linux mit PipeWire)."
+},
+{
+"type": "audio-meter",
+"en": "Audio levels",
+"end": "Live endpoint audio meters.",
+"de": "Audiopegel",
+"ded": "Live-Endpunkt-Audiomessgeräte."
+},
+{
+"type": "panic-mute",
+"en": "Emergency mute",
+"end": "Mute computer outputs and microphones with one tap.",
+"de": "Notfall-Stummschaltung",
+"ded": "Stummschalten von Computerausgängen und Mikrofonen mit einem Fingertipp."
+},
+{
+"type": "mics-camera-off",
+"en": "Mics off, camera off",
+"end": "Mute every microphone and stop the OBS virtual camera with one tap; speakers stay as they are.",
+"de": "Mikros aus, Kamera aus",
+"ded": "Schaltet mit einem Tippen alle Mikrofone stumm und stoppt die virtuelle OBS-Kamera; die Lautsprecher bleiben, wie sie sind."
+},
+{
+"type": "microphone",
+"en": "Microphone",
+"end": "Microphone gain, mute and live activity, with a Mute only layout.",
+"de": "Mikrofon",
+"ded": "Mikrofonverstärkung, Stummschaltung und Live-Aktivität, auch mit einem Layout nur für die Stummschaltung."
+},
+{
+"type": "audio-inputs",
+"en": "Microphone selection",
+"end": "Choose the default input device.",
+"de": "Mikrofonauswahl",
+"ded": "Wählen Sie das Standard-Eingabegerät aus."
+},
+{
+"type": "audio-outputs",
+"en": "Output selection",
+"end": "Switch speakers, headphones or HDMI outputs.",
+"de": "Auswahl der Ausgabe",
+"ded": "Schalten Sie Lautsprecher, Kopfhörer oder HDMI-Ausgänge."
+},
+{
+"type": "audio-devices",
+"en": "Audio devices",
+"end": "Output and microphone selection in one card: tap a device to make it the default.",
+"de": "Audiogeräte",
+"ded": "Auswahl von Ausgabe und Mikrofon auf einer Karte: tippen Sie auf ein Gerät, um es als Standard festzulegen."
+},
+{
+"type": "push-to-talk",
+"en": "Push to talk",
+"end": "Hold to open the microphone; release or disconnect restores its previous state.",
+"de": "Push to Talk",
+"ded": "Halten Sie die Taste gedrückt, um das Mikrofon zu öffnen; durch Loslassen oder Trennen wird der vorherige Zustand wiederhergestellt."
+},
+{
+"type": "audio-profiles",
+"en": "Audio profiles",
+"end": "Apply audio profiles saved on the computer.",
+"de": "Audioprofile",
+"ded": "Audioprofile anwenden, die auf dem Computer gespeichert sind."
+},
+{
+"type": "audio-ducking",
+"en": "Audio ducking",
+"end": "Lower application audio while the microphone is active.",
+"de": "Audio Ducking",
+"ded": "Verringern Sie die Anwendungs-Audio, während das Mikrofon aktiv ist."
+},
+{
+"type": "media-sources",
+"en": "Media sources",
+"end": "Choose which media player the Control Deck operates.",
+"de": "Medienquellen",
+"ded": "Wählen Sie, welchen Mediaplayer der Control Deck bedient."
+},
+{
+"type": "media-remote",
+"en": "Media remote",
+"end": "Control a selected player rather than only the system media session.",
+"de": "Media Remote",
+"ded": "Steuern Sie einen ausgewählten Player anstelle nur der System-Media-Session."
+},
+{
+"type": "media-seek",
+"en": "Playback position",
+"end": "Seek within the selected media session.",
+"de": "Wiedergabeposition",
+"ded": "Suchen Sie innerhalb der ausgewählten Mediensitzung."
+},
+{
+"type": "media-modes",
+"en": "Shuffle and repeat",
+"end": "Shuffle and repeat when the selected player supports them.",
+"de": "Shuffle und Wiederholung",
+"ded": "Shuffle und Wiederholung, wenn der ausgewählte Spieler sie unterstützt."
+},
+{
+"type": "media-sleep",
+"en": "Music sleep timer",
+"end": "Fade the selected application during the final 30 seconds, pause playback, then restore its volume.",
+"de": "Musik-Schlaftimer",
+"ded": "Die ausgewählte Anwendung während der letzten 30 Sekunden ausblenden, Wiedergabe anhalten und dann die Lautstärke wiederherstellen."
+},
+{
+"type": "brightness",
+"en": "Display brightness",
+"end": "Brightness of monitors exposing DDC/CI controls.",
+"de": "Display Helligkeit",
+"ded": "Helligkeit von Monitoren, die DDC/ CI-Steuerungen aussetzen."
+},
+{
+"type": "power-plans",
+"en": "Power plans",
+"end": "Choose a computer power plan.",
+"de": "Power-Pläne",
+"ded": "Wählen Sie einen Energiesparplan für den Computer aus."
+},
+{
+"type": "desktops",
+"en": "Virtual desktops",
+"end": "Switch virtual desktops.",
+"de": "Virtuelle Desktops",
+"ded": "Virtuelle Desktops wechseln."
+},
+{
+"type": "system-keys",
+"en": "Lock and displays",
+"end": "Lock the computer or switch its displays off.",
+"de": "Schloss und Displays",
+"ded": "Sperren Sie den Computer oder schalten Sie die Bildschirme aus."
+},
+{
+"type": "power-controls",
+"en": "Power controls",
+"end": "Hold to confirm sleep, hibernate, restart or shutdown; requires desktop opt-in.",
+"de": "Leistungssteuerungen",
+"ded": "Gedrückt halten, um Energie sparen, Ruhezustand, Neu starten oder Herunterfahren zu bestätigen; erfordert Aktivierung am Desktop."
+},
+{
+"type": "pc-listen",
+"en": "Listen to PC audio",
+"end": "Listen to computer audio on the phone; requires desktop opt-in.",
+"de": "PC-Audio hören",
+"ded": "Hören Sie Computer-Audio auf dem Telefon; erfordert Desktop Opt-in."
+},
+{
+"type": "app-dock",
+"en": "Application dock",
+"end": "Launch configured applications and projects.",
+"de": "Anwendungs-Dock",
+"ded": "Starten Sie konfigurierte Anwendungen und Projekte."
+},
+{
+"type": "hotkeys",
+"en": "Keyboard shortcuts",
+"end": "Assigned application keyboard shortcuts.",
+"de": "Tastaturkürzel für Windows",
+"ded": "Zugewiesene Anwendungstastenkürzel."
+},
+{
+"type": "macro-pad",
+"en": "Macro pad",
+"end": "Run configured action chains.",
+"de": "Makropad",
+"ded": "Führen Sie konfigurierte Aktionsketten aus."
+},
+{
+"type": "window-layouts",
+"en": "Window layouts",
+"end": "Apply configured window positions.",
+"de": "Fensterlayouts",
+"ded": "Konfigurierte Fensterpositionen anwenden."
+},
+{
+"type": "project-launcher",
+"en": "Project launcher",
+"end": "Open configured projects and folders.",
+"de": "Projektstarter",
+"ded": "Öffnen Sie konfigurierte Projekte und Ordner."
+},
+{
+"type": "snippets",
+"en": "Text snippets",
+"end": "Type computer-side snippets without exposing their contents to the phone.",
+"de": "Textausschnitte",
+"ded": "Geben Sie computerseitige Snippets ein, ohne ihren Inhalt dem Telefon zu zeigen."
+},
+{
+"type": "presentation",
+"en": "Presentation remote",
+"end": "Configured presentation controls.",
+"de": "Präsentationsfernbedienung",
+"ded": "Konfigurierte Präsentationssteuerelemente."
+},
+{
+"type": "display-profiles",
+"en": "Display profiles",
+"end": "Configured resolution, refresh and monitor arrangement profiles.",
+"de": "Anzeigeprofile",
+"ded": "Konfigurierte Auflösung, Aktualisierung und Überwachung von Arrangementsprofilen."
+},
+{
+"type": "focus-profile",
+"en": "Focus profiles",
+"end": "Run configured work and focus routines.",
+"de": "Fokusprofile",
+"ded": "Führen Sie konfigurierte Arbeits- und Fokusroutinen aus."
+},
+{
+"type": "meeting-controls",
+"en": "Meeting controls",
+"end": "Assigned microphone, camera and sharing shortcuts.",
+"de": "Meeting-Steuerelemente",
+"ded": "Zugewiesene Mikrofon-, Kamera- und Freigabe-Verknüpfungen."
+},
+{
+"type": "discord-controls",
+"en": "Discord controls",
+"end": "Assigned Discord mute and deafen shortcuts.",
+"de": "Discord Steuerungen",
+"ded": "Zugewiesene Discord stumm und deafen Shortcuts."
+},
+{
+"type": "meeting-profile",
+"en": "Meeting profiles",
+"end": "Apply configured meeting routines.",
+"de": "Meeting Profile",
+"ded": "Wenden Sie konfigurierte Meetingroutinen an."
+},
+{
+"type": "task-runner",
+"en": "Build and test",
+"end": "Run configured build and test tasks with status feedback.",
+"de": "Erstellen und testen",
+"ded": "Führen Sie konfigurierte Build- und Testaufgaben mit Statusfeedback aus."
+},
+{
+"type": "dev-servers",
+"en": "Development servers",
+"end": "Start and stop computer-defined development servers.",
+"de": "Entwicklungsserver",
+"ded": "Starten und Beenden computerdefinierter Entwicklungsserver."
+},
+{
+"type": "services",
+"en": "Computer services",
+"end": "Configured service controls, subject to system permissions.",
+"de": "Computerdienstleistungen",
+"ded": "Konfigurierte Dienststeuerelemente, vorbehaltlich der Systemberechtigungen."
+},
+{
+"type": "workflow-runner",
+"en": "GitHub workflows",
+"end": "Start configured GitHub Actions workflows.",
+"de": "GitHub Workflows",
+"ded": "Starten Sie konfigurierte GitHub Actions-Workflows."
+},
+{
+"type": "script-pad",
+"en": "Script pad",
+"end": "Run computer-defined scripts and tasks.",
+"de": "Skriptpad",
+"ded": "Führen Sie computerdefinierte Skripte und Aufgaben aus."
+},
+{
+"type": "soundboard",
+"en": "Soundboard",
+"end": "Play configured local sounds through a selected device.",
+"de": "Resonanzboden",
+"ded": "Konfigurierte lokale Sounds über ein ausgewähltes Gerät abspielen."
+},
+{
+"type": "radio",
+"en": "Internet radio",
+"end": "Play configured radio streams on the computer.",
+"de": "Internetradio",
+"ded": "Konfigurierte Radiostreams auf dem Computer abspielen."
+},
+{
+"type": "playlists",
+"en": "Playlists",
+"end": "Start configured Spotify playlists.",
+"de": "Playlist",
+"ded": "Starten Sie konfigurierte Spotify-Playlists."
+},
+{
+"type": "audio-routing",
+"en": "Application routing",
+"end": "Configured per-application output routing.",
+"de": "Application Routing",
+"ded": "Konfiguriertes Ausgabe-Routing pro Anwendung."
+},
+{
+"type": "external-mixer",
+"en": "External mixer",
+"end": "Configured virtual-mixer controls.",
+"de": "Externer Mischer",
+"ded": "Konfigurierte virtuelle Mixer-Steuerelemente."
+},
+{
+"type": "midi-pad",
+"en": "MIDI pad",
+"end": "Send configured MIDI messages to a MIDI output.",
+"de": "MIDI-Pad",
+"ded": "Senden Sie konfigurierte MIDI-Nachrichten an einen MIDI-Ausgang."
+},
+{
+"type": "osc-pad",
+"en": "OSC pad",
+"end": "Send configured OSC messages.",
+"de": "OSC-Pad",
+"ded": "Senden Sie konfigurierte OSC-Nachrichten."
+},
+{
+"type": "meeting-status",
+"en": "Meeting status",
+"end": "Live microphone, camera and recording indicators.",
+"de": "Status der Besprechung",
+"ded": "Live-Mikrofon, Kamera und Aufnahme Indikatoren."
+},
+{
+"type": "obs-mixer",
+"en": "OBS mixer",
+"end": "Input volume and mute controls.",
+"de": "OBS Mixer",
+"ded": "Lautstärke- und Stummschaltungsregler."
+},
+{
+"type": "obs-scenes",
+"en": "OBS scenes",
+"end": "Switch the program scene.",
+"de": "OBS scenes",
+"ded": "Wechseln Sie die Programmszene."
+},
+{
+"type": "obs-sources",
+"en": "OBS sources",
+"end": "Show or hide sources in the current scene.",
+"de": "OBS-Quellen",
+"ded": "Quellen in der aktuellen Szene ein- oder ausblenden."
+},
+{
+"type": "obs-recording",
+"en": "OBS recording and stream",
+"end": "Recording, pause and stream controls with elapsed time.",
+"de": "OBS Aufnahme und Stream",
+"ded": "Aufnahme-, Pause- und Stream-Steuerelemente mit abgelaufener Zeit."
+},
+{
+"type": "obs-replay",
+"en": "OBS replay buffer",
+"end": "Start, stop and save replay buffer.",
+"de": "OBS Replay Puffer",
+"ded": "Starten, stoppen und speichern Sie den Wiedergabepuffer."
+},
+{
+"type": "obs-transition",
+"en": "OBS transition",
+"end": "Select transition and duration.",
+"de": "OBS transition",
+"ded": "Wählen Sie Übergang und Dauer."
+},
+{
+"type": "obs-camera",
+"en": "OBS virtual camera",
+"end": "Start or stop the virtual camera.",
+"de": "OBS Virtuelle Kamera",
+"ded": "Starten oder stoppen Sie die virtuelle Kamera."
+},
+{
+"type": "media-queue",
+"en": "Spotify queue",
+"end": "What is playing and what comes next on Spotify, with covers; tap a track to play it. Requires connection.",
+"de": "Spotify-Warteschlange",
+"ded": "Was gerade gespielt wird und was als nächstes auf Spotify , mit Covern; tippen Sie auf einen Titel, um ihn abzuspielen."
+},
+{
+"type": "spotify-library",
+"en": "Spotify library",
+"end": "Your Spotify playlists and liked songs; tap a track to play it inside its playlist. Reconnect Spotify once after adding it.",
+"de": "Spotify-Bibliothek",
+"ded": "Deine Spotify-Playlists und Lieblingssongs; tippe auf einen Titel, um ihn in seiner Playlist abzuspielen. Verbinde Spotify nach dem Hinzufügen einmal neu."
+},
+{
+"type": "plex-queue",
+"en": "Plex queue",
+"end": "What is playing and what comes next on a Plex player such as Caldera Amp; tap a track to play it.",
+"de": "Plex-Warteschlange",
+"ded": "Was gerade läuft und was als Nächstes kommt auf einem Plex-Player wie Caldera Amp; tippen Sie auf einen Titel, um ihn abzuspielen."
+},
+{
+"type": "phone-queue",
+"en": "Phone queue",
+"end": "The play queue of the music app on this Android phone, such as Symfonium; tap a track to play it. Uses Show the phone's music in Now playing.",
+"de": "Telefon-Warteschlange",
+"ded": "Die Warteschlange der Musik-App auf diesem Android-Telefon, etwa Symfonium; tippe auf einen Titel, um ihn abzuspielen. Nutzt „Musik des Telefons unter „Wiedergabe“ anzeigen“."
+},
+{
+"type": "plex-playlists",
+"en": "Plex playlists",
+"end": "Start configured Plex playlists on a Plex player.",
+"de": "Plex-Playlists",
+"ded": "Startet konfigurierte Plex-Playlists auf einem Plex-Player."
+},
+{
+"type": "media-favorites",
+"en": "Spotify favorites",
+"end": "Save the current item to your Spotify library.",
+"de": "Spotify Favoriten",
+"ded": "Speichert den aktuellen Gegenstand in Ihrer Spotify Bibliothek."
+},
+{
+"type": "meeting-timer",
+"en": "Meeting timer",
+"end": "Persistent elapsed meeting timer with overtime indication.",
+"de": "Meeting Timer",
+"ded": "Persistenter abgelaufener Meeting-Timer mit Überstundenanzeige."
+},
+{
+"type": "prayer-times",
+"en": "Prayer times",
+"end": "Daily Islamic prayer times calculated offline with a live countdown to the next prayer.",
+"de": "Gebetszeiten",
+"ded": "Tägliche islamische Gebetszeiten, offline berechnet mit Live-Countdown zum nächsten Gebet."
+},
+{
+"type": "hermes-office",
+"en": "Hermes office",
+"end": "The Hermes gateway, your profiles as agents and their kanban boards: who is working, tokens and cost, tasks done and blocked.",
+"de": "Hermes-Büro",
+"ded": "Das Hermes-Gateway, Ihre Profile als Agenten und ihre Kanban-Boards: wer arbeitet, Token und Kosten, erledigte und blockierte Aufgaben."
+},
+{
+"type": "hwtile",
+"en": "PC value",
+"end": "Any value HWiNFO measures on the computer, such as a temperature, a voltage, a fan or FPS. Tap it to see what it means.",
+"de": "",
+"ded": ""
+},
+{
+"type": "hwboard",
+"en": "PC values",
+"end": "A whole set of HWiNFO values, on request always the one that fits the program in front: gaming, AI and coding, video or everyday.",
+"de": "",
+"ded": ""
+}
+],
+"t": [
+{
+"id": "home",
+"en": "Home",
+"de": "Home",
+"end": "Clock, weather, now playing and PC tiles.",
+"ded": "Uhr, Wetter, jetzt spielen und PC-Fliesen."
+},
+{
+"id": "ai",
+"en": "AI quotas",
+"de": "AI-Quoten",
+"end": "Claude, Codex and Grok usage limits.",
+"ded": "Nutzungsgrenzen von Claude, Codex und Grok."
+},
+{
+"id": "codexbar",
+"en": "CodexBar",
+"de": "CodexBar",
+"end": "AI provider quotas, reset times and burn rates from CodexBar.",
+"ded": "KI-Anbieterquoten, Resetzeit und Brennraten von CodexBar ."
+},
+{
+"id": "work",
+"en": "Sessions",
+"de": "Sessions",
+"end": "AI coding sessions and GitHub.",
+"ded": "AI-Coding-Sessions und GitHub ."
+},
+{
+"id": "system",
+"en": "System",
+"de": "System",
+"end": "CPU, GPU, memory and network charts.",
+"ded": "CPU , GPU . Speicher- und Netzwerkcharts."
+},
+{
+"id": "procs",
+"en": "Processes",
+"de": "Prozesse",
+"end": "Heaviest apps, end one instance or all.",
+"ded": "Schwere Apps, beenden Sie eine Instanz oder alle."
+},
+{
+"id": "deck",
+"en": "Shortcuts",
+"de": "Shortcuts",
+"end": "Stream Deck–style keys.",
+"ded": "Stream Deck-Stil Tasten."
+},
+{
+"id": "music",
+"en": "Music",
+"de": "Musik",
+"end": "Big now-playing card with clock and forecast.",
+"ded": "Große Now-Playing Karte mit Uhr und Vorhersage."
+},
+{
+"id": "music-visualizer",
+"en": "Music visualizer",
+"de": "Musikvisualisierung",
+"end": "Now playing, spectrum bars and synced lyrics.",
+"ded": "Aktueller Titel, Spektrumbalken und synchronisierte Liedtexte."
+},
+{
+"id": "clock",
+"en": "Clock",
+"de": "Uhr",
+"end": "Full-screen clock with world clocks.",
+"ded": "Vollbild-Uhr mit Weltuhren."
+},
+{
+"id": "focus",
+"en": "Focus",
+"de": "Focus",
+"end": "Pomodoro timer, note and clock.",
+"ded": "Pomodoro Timer, Notiz und Uhr."
+},
+{
+"id": "world",
+"en": "World",
+"de": "Welt",
+"end": "World clocks, forecast and calendar.",
+"ded": "Weltuhren, Vorhersage und Kalender."
+},
+{
+"id": "dashboard",
+"en": "Dashboard",
+"de": "Dashboard",
+"end": "Gauges, clock, media and a few keys.",
+"ded": "Messgeräte, Uhr, Medien und ein paar Tasten."
+},
+{
+"id": "devops",
+"en": "DevOps",
+"de": "DevOps",
+"end": "Command widgets, sessions and GitHub.",
+"ded": "Befehl Widgets, Sitzungen und GitHub ."
+},
+{
+"id": "feeds",
+"en": "Feeds",
+"de": "Feeds",
+"end": "Values and notifications pushed in through the webhook API.",
+"ded": "Werte und Benachrichtigungen, die über die Webhook-API eingegeben werden."
+},
+{
+"id": "ambient",
+"en": "Ambient",
+"de": "Ambient",
+"end": "Analog clock, sun & moon, air quality, a quote and the week's weather.",
+"ded": "Analoge Uhr, Sonne & Mond, Luftqualität, ein Zitat und das Wetter der Woche."
+},
+{
+"id": "markets",
+"en": "Markets",
+"de": "Märkte",
+"end": "Exchange rates, crypto prices and Hacker News.",
+"ded": "Wechselkurse, Krypto-Preise und Hacker News."
+},
+{
+"id": "daily",
+"en": "Daily",
+"de": "Daily",
+"end": "Checklist, time progress, a quick timer, a stopwatch and a counter.",
+"ded": "Checkliste, Zeitfortschritt, ein Schnelltimer, eine Stoppuhr und ein Zähler."
+},
+{
+"id": "status",
+"en": "Status",
+"de": "Status",
+"end": "Quota rings, phone battery, top processes, volume and sessions.",
+"ded": "Quote Rings, Telefonbatterie, Top-Prozesse, Volumen und Sitzungen."
+},
+{
+"id": "calm",
+"en": "Calm",
+"de": "Calm",
+"end": "Breathing exercise, a clock face and a quote.",
+"ded": "Atemübung, ein Zifferblatt und ein Zitat."
+},
+{
+"id": "nightstand",
+"en": "Nightstand",
+"de": "Nachttisch",
+"end": "The time in words, the moon, tomorrow's weather and the phone's battery.",
+"ded": "Die Zeit in Worten, der Mond, das Wetter morgen und die Batterie des Telefons."
+},
+{
+"id": "planner",
+"en": "Planner",
+"de": "Planner",
+"end": "Next event, this month, the agenda and a daily checklist.",
+"ded": "Nächste Veranstaltung, in diesem Monat, die Agenda und eine tägliche Checkliste."
+},
+{
+"id": "automation",
+"en": "Automation",
+"de": "Automation",
+"end": "Your rules and what they push: on-air sign, webhook values and the notification inbox.",
+"ded": "Ihre Regeln und was sie pushen: On-Air Sign, Webhook Werte und der Benachrichtigungs-Inbox."
+},
+{
+"id": "weekend",
+"en": "Weekend",
+"de": "Wochenende",
+"end": "Weather for the days ahead, music, the moon, the time around the world and a quote.",
+"ded": "Wetter für die kommenden Tage, Musik, der Mond, die Zeit rund um den Globus und ein Zitat."
+},
+{
+"id": "focuswork",
+"en": "Deep work",
+"de": "Deep Work",
+"end": "A focus timer, what is next on the calendar, the AI sessions and your quota.",
+"ded": "Ein Fokus-Timer, was als nächstes im Kalender steht, die KI-Sitzungen und Ihr Kontingent."
+},
+{
+"id": "audio-deck",
+"en": "Audio deck",
+"de": "Audiodeck",
+"end": "Audio deck with configurable controls.",
+"ded": "Audio-Deck mit konfigurierbaren Steuerelementen."
+},
+{
+"id": "stream-deck",
+"en": "Streaming deck",
+"de": "Streaming-Deck",
+"end": "Streaming deck with configurable controls.",
+"ded": "Streaming-Deck mit konfigurierbaren Steuerelementen."
+},
+{
+"id": "meeting-deck",
+"en": "Meeting deck",
+"de": "Meeting Deck",
+"end": "Meeting deck with configurable controls.",
+"ded": "Meeting-Deck mit konfigurierbaren Steuerelementen."
+},
+{
+"id": "development-deck",
+"en": "Development deck",
+"de": "Entwicklungsdeck",
+"end": "Development deck with configurable controls.",
+"ded": "Entwicklungsdeck mit konfigurierbaren Steuerelementen."
+},
+{
+"id": "music-deck",
+"en": "Music deck",
+"de": "Musikdeck",
+"end": "Music deck with configurable controls.",
+"ded": "Musik-Deck mit konfigurierbaren Steuerelementen."
+},
+{
+"id": "system-deck",
+"en": "Computer controls",
+"de": "Computersteuerung",
+"end": "Computer controls with configurable controls.",
+"ded": "Computersteuerung mit konfigurierbaren Steuerelementen."
+},
+{
+"id": "desktop",
+"en": "Apps",
+"de": "Apps",
+"end": "Launchable apps on this device, tap to open. A good first page when the panel is the home screen.",
+"ded": "Startbare Apps auf diesem Gerät, zum Öffnen antippen. Eine gute erste Seite, wenn das Panel der Startbildschirm ist."
+},
+{
+"id": "hermes",
+"en": "Hermes",
+"de": "Hermes",
+"end": "Hermes agents and kanban: who is working, tokens, tasks done and blocked.",
+"ded": "Hermes-Agenten und Kanban: wer arbeitet, Token, erledigte und blockierte Aufgaben."
+},
+{
+"id": "second-brain",
+"en": "Second brain",
+"de": "Zweites Gehirn",
+"end": "Agenda, today's list, a note, mail and a focus timer on one page.",
+"ded": "Agenda, heutige Liste, eine Notiz, Mail und ein Fokus-Timer auf einer Seite."
+},
+{
+"id": "weather",
+"en": "Weather",
+"de": "Wetter",
+"end": "Current weather, sun times, air quality and the daily and hourly forecast.",
+"ded": "Aktuelles Wetter, Sonnenzeiten, Luftqualität sowie Tages- und Stundenvorhersage."
+},
+{
+"id": "truenas",
+"en": "TrueNAS",
+"de": "TrueNAS",
+"end": "A TrueNAS server at a glance: its overview, pools, alerts and disk temperatures.",
+"ded": "Ein TrueNAS-Server auf einen Blick: Übersicht, Pools, Warnungen und Temperaturen der Datenträger."
+}
+]
+}

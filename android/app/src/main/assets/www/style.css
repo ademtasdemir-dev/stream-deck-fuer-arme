@@ -5107,3 +5107,32 @@ body.controls-top #minBtn { bottom: auto; top: max(28px, calc(env(safe-area-inse
 /* one row in a narrow card: the wide picture would leave the title a letter or two */
 @container (max-width: 480px) { .w-media.is-video.media-look-row .art-wrap.is-video-frame { aspect-ratio: 1; } }
 .m-video-skips[hidden] { display: none; }
+
+/* ---------- PC-Wert und PC-Werte (HWiNFO): Kacheln wie beim Messwert, dazu Balken, Warnfarben und die Erklärung ---------- */
+.hw-tile { cursor: pointer; }
+.hw-tile .t-label { overflow: hidden; text-overflow: ellipsis; letter-spacing: .05em; }
+.hw-tile .t-val .hw-long { font-size: clamp(13px, 21cqh, 28px); }
+@container (max-width: 130px) { .hw-tile .t-label { letter-spacing: -.01em; font-size: 9.5px; } }
+@container (max-width: 100px) { .hw-tile .t-label { font-size: 8.5px; } .hw-tile { padding-left: 7px; padding-right: 5px; } }
+.hw-balken { position: absolute; left: clamp(8px, 6cqw, 12px); right: clamp(8px, 6cqw, 12px); bottom: clamp(5px, 7cqh, 10px); height: clamp(4px, 5cqh, 7px); border-radius: 4px; background: var(--line); overflow: hidden; }
+.hw-balken i { display: block; height: 100%; border-radius: 4px; background: var(--c); transition: width .6s; }
+.hw-warn .t-val { color: var(--warn); }
+.hw-bad .t-val { color: var(--err); }
+.hw-tile.hw-bad { border-color: var(--err); }
+.hw-warn .hw-balken i { background: var(--warn); }
+.hw-bad .hw-balken i { background: var(--err); }
+@container (max-height: 88px) { .hw-bar .t-sub { display: none; } }
+@container (max-height: 74px) { .hw-tile .t-sub { display: none; } }
+.w-hwboard { padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 6px; }
+.hw-grid { flex: 1; min-height: 0; display: grid; gap: 6px; grid-auto-rows: minmax(0, 1fr); }
+.hw-k { position: relative; min-width: 0; min-height: 0; overflow: hidden; container-type: size; }
+.hw-sheet { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 70; display: flex; align-items: center; justify-content: center; padding: 14px; background: rgba(0, 0, 0, .62); }
+.hw-card { width: 460px; max-width: 100%; max-height: 100%; overflow: auto; padding: 16px 18px; border-radius: 18px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
+.hw-head { color: var(--c); font-size: 13px; font-weight: 700; letter-spacing: .06em; }
+.hw-big b { font-size: 44px; font-weight: 500; letter-spacing: -0.02em; }
+.hw-big small { margin-inline-start: 5px; font-size: 17px; color: var(--muted); }
+.hw-card canvas { display: block; width: 100%; height: 72px; margin: 4px 0 8px; }
+.hw-facts { display: flex; flex-wrap: wrap; margin: 0 -18px 0 0; }
+.hw-facts span { margin: 0 18px 8px 0; font-size: 14px; }
+.hw-facts small { display: block; font-size: 11px; color: var(--muted); }
+.hw-card p { font-size: 15px; line-height: 1.45; }

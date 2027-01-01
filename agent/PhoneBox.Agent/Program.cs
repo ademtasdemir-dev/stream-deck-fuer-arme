@@ -250,6 +250,8 @@ AddMonitor<TrueNasMonitor>(builder.Services);
 AddMonitor<UnraidMonitor>(builder.Services);
 AddMonitor<ProxmoxMonitor>(builder.Services);
 AddMonitor<WebsiteMonitor>(builder.Services);
+builder.Services.AddSingleton<HwInfo>();
+builder.Services.AddSingleton<ClaudeTokens>();
 AddMonitor<TrelloMonitor>(builder.Services);
 AddMonitor<GitHubTaskLists>(builder.Services);
 AddMonitor<GiteaMonitor>(builder.Services);
@@ -1400,6 +1402,20 @@ app.ForPhone("the Website status widget").MapGet("/api/websites", (WebsiteMonito
 {
     var w = cfg.Get().Websites; // one read: the switch and the sites come from the same save
     return Results.Json(new { enabled = w.Enabled, sites = sites.Snapshot(w) });
+});
+// HWiNFO: die Werte für „PC-Wert“ und „PC-Werte“. x = frei gewählte Sensoren, getrennt mit Komma. claude = nur dann zählen.
+app.ForPhone("the PC value widgets").MapGet("/api/hwinfo", (string? x, bool? claude, HwInfo hw, ComputerState computer, ClaudeTokens tokens) =>
+{
+    var n = claude == true ? tokens.Get() : null;
+    return Results.Json(HwInfo.Answer(hw.Get(), computer.FrontApp(), n?.Five, n?.Week,
+        (x ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries), DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()));
+});
+// Alle Sensoren mit Namen, für die Auswahl in den Einstellungen (nur lokal)
+app.MapGet("/api/hwinfo/list", (HwInfo hw) =>
+{
+    var s = hw.Get();
+    return Results.Json(new { source = s.Source, running = s.Running, known = s.Known.Keys,
+        sensors = s.All.Where(r => r.Id != "" && double.IsFinite(r.Num)).Select(r => new { id = r.Id, hardware = r.Sensor, name = r.Label, unit = r.Unit, value = r.Num }) });
 });
 // The user code goes only to desktop Settings. Never forward the OAuth responses.
 app.MapPost("/api/todo-account/{action}", (string action, Guid? client, Guid? attempt, bool? write, HttpRequest req, MicrosoftTodo todo, CancellationToken ct) =>

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Trägt die deutschen Texte aus widgets-de.txt und der Liste unten in die Sprachdateien des Panels ein.
-Aufruf: apply-de.py raw.json str.json   (raw: Widgets mit en/de, str: Oberflächentexte mit en/de)"""
+Aufruf: apply-de.py branding/katalog-stand.json branding/texte-stand.json   (raw: Widgets mit en/de, str: Oberflächentexte mit en/de)"""
 import json, pathlib, re, sys
 H = pathlib.Path(__file__).resolve().parent; W = H.parent / 'android/app/src/main/assets/www'
 raw, strs = (json.load(open(p, encoding='utf-8')) for p in sys.argv[1:3])

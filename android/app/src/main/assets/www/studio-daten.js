@@ -344,6 +344,18 @@ window.StudioDaten = {
 "Ein Wert mit kleiner Kurve, etwa CPU, Grafikkarte oder Temperatur.",
 "Nur Anzeige."
 ],
+"hwtile": [
+"pc",
+"thermometer",
+"Jeder Wert aus HWiNFO: Temperatur, Spannung, Lüfter, FPS und mehr.",
+"Zeigt Kurve, Höchstwert und was der Wert bedeutet."
+],
+"hwboard": [
+"pc",
+"layout-grid",
+"Viele HWiNFO-Werte auf einmal, auf Wunsch passend zum Programm, das gerade vorne ist.",
+"Zeigt zu jeder Kachel Kurve, Höchstwert und was sie bedeutet."
+],
 "gauge": [
 "pc",
 "circle-dot",

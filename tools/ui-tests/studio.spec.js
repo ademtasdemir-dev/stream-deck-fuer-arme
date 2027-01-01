@@ -78,3 +78,19 @@ test('deutsche Texte aus katalog-de.txt kommen in der Oberfläche an', async ({ 
   const t = await page.evaluate(() => { const o = [...document.querySelectorAll('*')].filter((e) => !e.children.length && e.tagName !== 'SCRIPT' && e.tagName !== 'STYLE').map((e) => e.textContent); return o.filter((x) => /Antigravitation|Resonanzboden|Second Hand|Spurweite|Auf der Luft|nach Preis/.test(x)); });
   expect(t).toEqual([]);
 });
+
+test('PC-Wert: Auswahl mit Suche und Erklärung, ein eigener Sensor wird gespeichert', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('pb-demo-config', JSON.stringify({ display: { language: 'de' }, pages: [{ id: 'a', title: 'A', enabled: true, widgets: [{ id: 'w', type: 'hwtile', x: 0, y: 0, w: 4, h: 3, options: {} }] }] })));
+  const errors = await open(page);
+  await page.locator('#canvas .wb').first().click();
+  const select = page.locator('#inspector select').filter({ has: page.locator('option[value="gpuH"]') });
+  await expect(select).toHaveValue('cpuT');
+  await expect(page.locator('#inspector')).toContainText('So heiß ist der Prozessor');
+  await page.locator('#inspector input[type="search"]').fill('hotspot');
+  await select.selectOption('gpuH');
+  await expect(page.locator('#inspector')).toContainText('Die heißeste Stelle im Grafikchip');
+  await page.locator('#inspector input[type="search"]').fill('vccsa');
+  await select.selectOption('#100/1');
+  expect(await page.evaluate(() => cfg.pages[0].widgets[0].options.sensor)).toBe('#100/1');
+  expect(errors).toEqual([]);
+});

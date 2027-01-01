@@ -249,6 +249,8 @@ public static class Lan
         || path == "/api/truenas" || path == "/api/truenas/icon"
         // the Website status widget: each site's id, name and last result (read-only; never the address; /api/websites/test stays local)
         || path == "/api/websites"
+        // die Widgets „PC-Wert“ und „PC-Werte“: Zahlen aus HWiNFO und der Name des Programms vorne (nur lesen; die Liste aller Sensoren bleibt lokal)
+        || path == "/api/hwinfo"
         // the Task board widget: card titles, due dates, board, list and label names (read-only; never the key, the token or a
         // link), and opening a card on the PC by id, which the agent checks against the widget's own option and its own list
         // Task summaries and opt-in completion of a displayed task. Sign-in stays local.

@@ -1745,6 +1745,19 @@
         return { name, state: folders.length || !errorKind ? 'ok' : 'error', errorKind, unread, folders, checked: now() - 30000, ...(latest ? { latest } : {}) };
       }) });
     }
+    if (path === '/api/hwinfo' || path === '/api/hwinfo/list') {
+      const s = Math.sin(now() / 9000), w = (v, k = 0.04) => Math.round(v * (1 + k * s + 0.02 * Math.sin(now() / 2100 + v)) * 10) / 10;
+      const values = { cpuT: [w(61), '°C', 78], cpuL: [w(38), '%', 92], cpuK: [w(84), '%', 100], cpuW: [w(112), 'W', 187], cpuC: [w(5287, 0), 'MHz', 5387], cpuE: [w(2210), 'MHz', 4980], cpuM: [w(66), '°C', 84], cpuD: [0, 'Yes/No', 0], cpuP: [0, 'Yes/No', 0], vcore: [1.25, 'V', 1.34], cpuA: [w(74), 'A', 160],
+        fanC1: [w(1180), 'RPM', 1640], fanC2: [w(1830), 'RPM', 2050], fan1: [w(900), 'RPM', 1120], fan2: [w(839), 'RPM', 1100], gpuT: [w(66), '°C', 72], gpuH: [w(77), '°C', 86], gpuJ: [w(72), '°C', 80], gpuL: [w(96, 0.02), '%', 100], vramP: [w(71), '%', 88], vramU: [11624, 'MB', 14100], vramF: [4752, 'MB', 14129], gpuW: [w(274), 'W', 318],
+        gpuC: [w(2760, 0.01), 'MHz', 2820], gpuV: [1.03, 'V', 1.06], gpuF: [w(44), '%', 52], gpuR: [w(1510), 'RPM', 1800], gpuR2: [w(1498), 'RPM', 1790], enc: [w(23), '%', 60], dec: [w(7), '%', 30], gpuP: [0, 'Yes/No', 1], gpuTh: [0, 'Yes/No', 0], hpwr: [12.14, 'V', 12.3], ramP: [w(58), '%', 74], ramU: [18870, 'MB', 24000], ramF: [13662, 'MB', 24050],
+        ramC: [1795.6, 'MHz', 1796], virP: [w(47), '%', 60], virF: [24300, 'MB', 35516], pagP: [3.1, '%', 9], pagU: [412, 'MB', 900], tCL: [18, 'T', 18], tRCD: [22, 'T', 22], tRP: [22, 'T', 22], tRAS: [42, 'T', 42], tRC: [64, 'T', 64], tRFC: [630, 'T', 630], tCR: [2, 'T', 2], gear: [1, '', 1], dimm1: [w(44), '°C', 49], dimm2: [w(43), '°C', 48],
+        fps: [w(164), 'FPS', 201], fps1: [w(118), 'FPS', 150], fps01: [w(91), 'FPS', 120], ft: [w(6.1), 'ms', 21], gBusy: [w(5.8), 'ms', 12], cBusy: [w(4.2), 'ms', 11], ssdR: [w(212, 0.6), 'MB/s', 3100], ssdW: [w(38, 0.6), 'MB/s', 2400], ssdA: [w(9), '%', 80], ssdT: [w(47), '°C', 58], ssdT2: [w(71), '°C', 79], ssdL: [88, '%', 88], ssdE: [0, 'Yes/No', 0], ssdN: [0, 'Yes/No', 0], ssdG: [122490, 'GB', 122490],
+        netD: [w(8400, 0.5), 'KB/s', 61000], netU: [w(620, 0.5), 'KB/s', 5200], netDs: [7364, 'MB', 7364], netUs: [597.8, 'MB', 598], v12: [11.9, 'V', 12.1], v5: [4.92, 'V', 5.0], v3: [3.39, 'V', 3.4], mb: [w(36), '°C', 41], pch: [w(58), '°C', 63], whea: [0, '', 0], claude5: [1840000, 'tok', null], claude7: [21300000, 'tok', null] };
+      const names = { fan1: 'Gehäuse3', fan2: 'Gehäuse1' };
+      if (path.endsWith('/list')) return json({ source: 'memory', running: true, known: Object.keys(values), sensors: [{ id: '100/1', hardware: 'DEMO Mainboard', name: 'VCCSA', unit: 'V', value: 1.18 }, { id: '100/2', hardware: 'DEMO Mainboard', name: 'PCH', unit: '°C', value: 58 }] });
+      for (const id of (q?.get('x') || '').split(',').filter(Boolean)) { values['#' + id] = [id === '100/2' ? 58 : 1.18, id === '100/2' ? '°C' : 'V', id === '100/2' ? 61 : 1.2]; names['#' + id] = id === '100/2' ? 'PCH' : 'VCCSA'; }
+      return json({ source: 'memory', running: true, front: 'cod', game: 'cod.exe', at: now(), values, names });
+    }
     if (path === '/api/websites') {
       const c = (await config()).websites || { enabled: true, sites: [{ name: 'Home Assistant' }, { name: 'Jellyfin' }, { name: 'Blog' }] };
       const made = [{ state: 'up', code: 200, ms: 84, errorKind: null }, { state: 'up', code: 200, ms: 142, errorKind: null },

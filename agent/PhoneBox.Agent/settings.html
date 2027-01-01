@@ -2333,6 +2333,7 @@ for (const { id, label } of window.PhoneBoxThemes.slice(1)) {
 <script src="../panel/locale-zz-settings-file.js"></script>
 <script src="../panel/locale-zz-upright-only.js"></script>
 <script src="../panel/locale-zz-websites.js"></script>
+<script src="../panel/widgets/hwinfo-daten.js"></script>
 <script src="../panel/locale-zz-hide-empty.js"></script>
 <script src="../panel/locale-zz-agenda.js"></script>
 <script src="../panel/locale-zz-numpad.js"></script>
@@ -5094,6 +5095,37 @@ function buildOptionField(w, o, onValChange, stack) {
       fill(null);
       load();
       return field(h('div', { class: 'row', style: { gap: '8px' } }, select, h('button', { class: 'btn sm', onclick: load }, t('s.js.refresh'))));
+    }
+    case 'hwsensor': {
+      // Ein Messwert aus HWiNFO: oben die wichtigsten mit Erklärung, darunter alle Sensoren dieses PCs, mit Suche über beides
+      const de = (document.documentElement.lang || '').startsWith('de'), H = window.HWINFO, tell = (x) => H.say(x, de ? 'de' : 'en');
+      let selected = typeof v === 'string' && v ? v : 'cpuT', all = null;
+      const select = h('select', { onchange: (e) => { selected = e.target.value; what(); set(o.key, selected); } });
+      const info = h('span', { class: 'hint' }), note = h('span', { class: 'hint', hidden: true });
+      const search = h('input', { type: 'search', placeholder: de ? 'Suchen, zum Beispiel „Temperatur“' : 'Search, for example “temperature”', 'aria-label': de ? 'Messwert suchen' : 'Search a value', oninput: () => fill() });
+      const what = () => { info.textContent = H.values[selected] ? tell(H.values[selected].what) : ''; };
+      const fill = () => {
+        const words = search.value.toLowerCase().split(/\s+/).filter(Boolean), groups = new Map();
+        const add = (group, id, text) => { if (!groups.has(group)) groups.set(group, []); groups.get(group).push(h('option', { value: id, selected: id === selected }, text)); };
+        for (const x of Object.values(H.values)) if (x.id === selected || words.every((w) => `${tell(H.groups[x.group])} ${tell(x.title)} ${tell(x.what)}`.toLowerCase().includes(w))) add(tell(H.groups[x.group]), x.id, tell(x.title));
+        for (const r of all || []) if ('#' + r.id === selected || words.every((w) => `${r.hardware} ${r.name} ${r.unit}`.toLowerCase().includes(w))) add('HWiNFO · ' + (r.hardware || '—'), '#' + r.id, `${r.name} (${+r.value.toFixed(2)}${r.unit ? ' ' + r.unit : ''})`);
+        const gone = !H.values[selected] && !(all || []).some((r) => '#' + r.id === selected);
+        select.replaceChildren(...(gone ? [h('option', { value: selected, selected: true }, all ? t('s.js.unavailable') + ' ' + selected : selected)] : []), ...[...groups].map(([name, options]) => h('optgroup', { label: name }, ...options)));
+      };
+      let seq = 0;
+      const load = async () => {
+        const mine = ++seq;
+        let r = null;
+        try { r = await (await fetch('/api/hwinfo/list')).json(); } catch (_) { }
+        if (mine !== seq) return;
+        all = Array.isArray(r?.sensors) ? r.sensors : null;
+        note.hidden = !!r?.source;
+        note.textContent = r?.running ? (de ? 'HWiNFO läuft, gibt aber nichts weiter. Setz dort unter „Settings“ den Haken bei „Shared Memory Support“.' : 'HWiNFO runs but shares nothing. Tick “Shared Memory Support” in its settings.')
+          : (de ? 'HWiNFO läuft nicht. Starte es am PC, dann kommen die Werte.' : 'HWiNFO is not running. Start it on the computer.');
+        fill();
+      };
+      fill(); what(); load();
+      return field(h('div', { class: 'row', style: { gap: '8px' } }, search, h('button', { class: 'btn sm', onclick: load }, t('s.js.refresh'))), select, info, note);
     }
     case 'sensor': {
       // One of LibreHardwareMonitor's sensors (#1345), grouped by hardware, with a search over both names. A saved one

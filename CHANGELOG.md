@@ -1,5 +1,12 @@
 # Änderungen
 
+## 1.2.0 (2027-01-01)
+
+- Alle HWiNFO-Anzeigen aus LAGZERO Studio, im Design von Stream Deck für Arme.
+- Neues Widget „PC-Wert“: 82 erklärte Messwerte und dazu jeder andere Sensor aus HWiNFO. Antippen zeigt Kurve, Höchstwert und Bedeutung.
+- Neues Widget „PC-Werte“: zeigt automatisch Gaming, KI + Coding, Video oder Alltag, passend zum Programm vorne.
+- 12 fertige Seiten: Jetzt, Gaming, KI + Coding, Video, Alltag, CPU, GPU, RAM, Lüfter, Strom, SSD und Netz.
+
 ## 1.1.2 (2027-01-01)
 
 - Verbinden per WLAN repariert: Der QR-Code führte zur Original-App PhoneBox statt zu dieser App.

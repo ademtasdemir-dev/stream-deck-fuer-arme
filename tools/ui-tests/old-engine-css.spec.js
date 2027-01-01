@@ -97,7 +97,9 @@ function problems(name, css) {
   return found;
 }
 
-const sheets = () => fs.readdirSync(WWW).filter((n) => n.endsWith('.css')).map((n) => [n, fs.readFileSync(path.join(WWW, n), 'utf8')]);
+// studio.* ist nur die Einstellungsseite am PC (aktuelles Chrome/Edge) und kommt nicht in die App
+const PC_ONLY = /^studio(-daten)?\.(css|js)$/;
+const sheets = () => fs.readdirSync(WWW).filter((n) => n.endsWith('.css') && !PC_ONLY.test(n)).map((n) => [n, fs.readFileSync(path.join(WWW, n), 'utf8')]);
 
 test('the matcher finds what an old engine drops and lets the rewritten forms through', () => {
   expect(problems('t.css', 'a :is(.b, .c) { color: red }')).toHaveLength(1);
@@ -134,6 +136,7 @@ test('the panel\'s code passes no such selector to querySelector, closest or mat
     e.isDirectory() ? (e.name === 'fonts' ? [] : files(path.join(dir, e.name))) : e.name.endsWith('.js') && !e.name.startsWith('locale') ? [path.join(dir, e.name)] : []);
   const found = [];
   for (const file of files(WWW)) {
+    if (PC_ONLY.test(path.basename(file))) continue;
     if (path.basename(file) === 'compat.js') continue; // it asks the engine about :focus-visible, inside a try
     fs.readFileSync(file, 'utf8').split('\n').forEach((line, i) => {
       const code = line.replace(/\/\/.*$/, '');
